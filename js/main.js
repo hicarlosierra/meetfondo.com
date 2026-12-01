@@ -8,7 +8,6 @@
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const mqStage = matchMedia('(min-width: 900px) and (min-height: 600px)'); // Viajes en modo «sticky»
   const mqFine = matchMedia('(hover: hover) and (pointer: fine)');
   const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -269,80 +268,64 @@
 
 
   /* =======================================================================
-     3. Viajes
-        Desktop: la sección se queda fija; cada paso de scroll (con snap suave,
-        la «fricción») sube la tira de tarjetas y marca a la izquierda el tipo
-        de viaje de la tarjeta activa. Clic en un tipo lleva a su primer viaje.
-        Mobile / pantallas bajas: carrusel horizontal sincronizado con los tipos.
+     3. Viajes: catálogo en dos pasos (#viajes)
+        Paso 1: dos tarjetas, una por punto de partida. Al elegir, la tarjeta
+        se abre en la guía de su destino (paso 2) dentro del mismo módulo:
+        en escritorio los dos pasos ocupan la misma caja, así que la página
+        no salta. La URL guarda el paso (#viajes/costa-brava) y el botón atrás
+        del navegador, «Volver» o Escape vuelven al paso 1.
+        Sin JS, las tarjetas son enlaces normales a la página del viaje.
      ======================================================================= */
   (() => {
-    const sec = $('[data-viajes]');
+    const sec = $('[data-cat]');
     if (!sec) return;
-    const strip = $('[data-strip]', sec);
-    const cards = $$('.tcard', strip);
-    const filters = $$('[data-filter]', sec);
-    const n = cards.length;
-    const typeOf = (i) => Number(cards[i].dataset.type || 0);
-    let active = -1;
+    const pick = $('[data-cat-pick]', sec);
+    const guides = $$('[data-cat-guide]', sec);
+    const keyOf = (hash) => { const m = /^#viajes\/([\w-]+)$/.exec(hash || ''); return m && guides.some((g) => g.dataset.catGuide === m[1]) ? m[1] : null; };
+    let current = null, opener = null;
 
-    const setActive = (i) => {
-      if (i === active) return;
-      active = i;
-      cards.forEach((c, k) => c.classList.toggle('is-current', k === i));
-      strip.style.setProperty('--i', i);
-      const t = typeOf(i);
-      filters.forEach((f) => f.setAttribute('aria-pressed', String(Number(f.dataset.filter) === t)));
-    };
-    setActive(0);
-
-    const range = () => sec.offsetHeight - innerHeight;
-    const secTop = () => sec.getBoundingClientRect().top + scrollY;
-
-    let ticking = false;
-    const onScroll = () => {
-      if (!mqStage.matches || ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const p = clamp(-sec.getBoundingClientRect().top / range(), 0, 1);
-        setActive(Math.round(p * (n - 1)));
-        ticking = false;
+    const render = (key, { focus = false } = {}) => {
+      current = key;
+      sec.dataset.step = key ? '2' : '1';
+      pick.inert = !!key;
+      guides.forEach((g) => {
+        const on = g.dataset.catGuide === key;
+        g.inert = !on;
+        g.classList.toggle('is-active', on);
       });
+      // Si el módulo queda fuera de pantalla (sobre todo en móvil, donde los pasos miden distinto), se recoloca
+      const r = sec.getBoundingClientRect();
+      if (r.top < -2 || r.top > innerHeight * 0.5) sec.scrollIntoView({ behavior: smooth(), block: 'start' });
+      if (!focus) return;
+      const target = key ? $(`#cat-${key}-name`, sec) : opener;
+      if (target) target.focus({ preventScroll: true });
     };
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll);
-    onScroll();
-
-    const goTo = (i, { fromOutside = false } = {}) => {
-      if (mqStage.matches) {
-        scrollTo({ top: secTop() + (range() * i) / (n - 1), behavior: smooth() });
-      } else {
-        if (fromOutside) sec.scrollIntoView({ behavior: smooth(), block: 'start' });
-        const pad = parseFloat(getComputedStyle(strip).paddingLeft) || 0;
-        strip.scrollTo({ left: cards[i].offsetLeft - pad, behavior: smooth() });
-        setActive(i);
-      }
+    const open = (key, from) => {
+      if (!key || key === current) return;
+      opener = from || $(`[data-cat-open="${key}"]`, sec);
+      history.pushState({ cat: key }, '', `#viajes/${key}`);
+      render(key, { focus: true });
     };
-    const firstOfType = (t) => Math.max(0, cards.findIndex((c, k) => typeOf(k) === t));
-    filters.forEach((f) => f.addEventListener('click', () => goTo(firstOfType(Number(f.dataset.filter)))));
-    // Solo con teclado (Tab): al hacer clic con el ratón no se mueve la página.
-    // Si no, al abrir la lista de espera de Mar Rojo o Baja California la página saltaba por detrás.
-    cards.forEach((c, i) => c.addEventListener('focus', () => { if (mqStage.matches && i !== active && c.matches(':focus-visible')) goTo(i); }));
+    const close = () => {
+      if (!current) return;
+      if (history.state && history.state.cat) history.back();          // el popstate vuelve al paso 1
+      else { history.replaceState(null, '', '#viajes'); render(null, { focus: true }); }
+    };
 
-    // Enlaces de fuera que llevan a un tipo de viaje («Ya tengo el Open Water»)
-    $$('[data-goto-type]').forEach((a) => a.addEventListener('click', (e) => {
-      e.preventDefault();
-      goTo(firstOfType(Number(a.dataset.gotoType)), { fromOutside: true });
-    }));
+    sec.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-cat-open]');
+      if (card) { e.preventDefault(); open(card.dataset.catOpen, card); return; }
+      if (e.target.closest('[data-cat-back]')) close();
+    });
+    sec.addEventListener('keydown', (e) => { if (e.key === 'Escape' && current && !document.documentElement.classList.contains('wl-open')) close(); });
+    addEventListener('popstate', () => render(keyOf(location.hash), { focus: true }));
+    // Enlaces de fuera que llevan a un viaje («Ya tengo el Open Water» → Mar Rojo)
+    $$('[data-cat-goto]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(a.dataset.catGoto, a); }));
 
-    // Carrusel: la tarjeta activa es la que queda alineada a la izquierda (o la última al llegar al final)
-    strip.addEventListener('scroll', () => requestAnimationFrame(() => {
-      if (mqStage.matches) return;
-      const max = strip.scrollWidth - strip.clientWidth;
-      const step = cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
-      setActive(strip.scrollLeft >= max - 2 ? n - 1 : clamp(Math.round(strip.scrollLeft / step), 0, n - 1));
-    }), { passive: true });
-
-    mqStage.addEventListener('change', () => { strip.scrollLeft = 0; onScroll(); });
+    // Entrada directa con #viajes/costa-brava
+    const first = keyOf(location.hash);
+    render(first);
+    if (first) history.replaceState({ cat: first }, '', location.hash);
   })();
 
 
@@ -388,7 +371,11 @@
     const update = () => {
       if (!mqFine.matches) return;
       for (const it of items) {
-        if (!near(it) && Math.abs(it.cx - it.tx) < 0.2) continue;   // lejos y quieto: no hace falta moverlo
+        const isNear = near(it);
+        // Lejos y quieto: no hace falta moverlo. Al salir de la zona se apunta una última vez
+        // al cursor, para que el óvalo no se quede dentro si el ratón sale de golpe.
+        if (!isNear && !it.wasNear && Math.abs(it.cx - it.tx) < 0.2) continue;
+        it.wasNear = isNear;
         aim(it, px, py);
       }
       if (!raf) raf = requestAnimationFrame(tick);
@@ -761,15 +748,14 @@
     let isOpen = false, lastFocus = null, finished = false;
     // Textos por viaje. '' = Costa Brava («Me interesa», con paso 2).
     // interest: true = viaje con fechas: «Me interesa» en beige, solo paso 1.
-    // El resto: lista de espera (cajón azul), solo paso 1.
+    // Sin interest: lista de espera (cajón azul), solo paso 1. Ahora no hay ninguno; para un viaje sin fechas,
+    // añádelo aquí con top, viaje, title y toast.
     const WL_TRIPS = {
       'mar-rojo': { interest: true, top: 'Mar Rojo&nbsp; / &nbsp;21–28 ago 2027', viaje: 'Viaje para buceadores · Mar Rojo · Agosto 2027 · Me interesa',
         title: 'El Mar Rojo te espera <strong>en el fondo.</strong>',
         intro: '¿Te interesa? Déjanos tus datos y te escribimos para contarte cómo reservar tu plaza y resolver tus dudas.',
         submit: 'Me interesa', note: 'Sin compromiso. Te escribimos nosotros.', count: '01/01',
         toast: 'Gracias. Te escribimos muy pronto con todo lo del Mar Rojo.' },
-      'baja-california': { top: 'Baja California Sur&nbsp; / &nbsp;Fechas por confirmar', viaje: 'Viaje para buceadores · Baja California Sur · Lista de espera',
-        title: 'Baja California te espera <strong>en el fondo.</strong>', toast: 'Estás en la lista de espera de Baja California. Te avisaremos.' },
     };
     const WAIT = { intro: 'Este viaje aún no tiene fechas. Apúntate a la lista de espera y serás de los primeros en saber cuándo abrimos plazas.',
       submit: 'Apúntame a la lista de espera', note: 'Sin compromiso. Te escribiremos en cuanto haya fechas.', count: '01/01' };

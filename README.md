@@ -40,10 +40,10 @@ Es la **Inter 3.19**, la misma que usa Figma, autoalojada en la carpeta de fuent
 - **Mínimos.** Ningún texto baja de 12 px y el texto de lectura no baja de 14 a 16 px.
 - **Alturas según la pantalla.** Las secciones que deben verse enteras se ajustan al alto visible:
   - Hero: 100 % de la pantalla.
-  - Viajes: fija mientras se recorre.
-  - Guía Costa Brava y Campamento: entre 520 y 852 px, y nunca más que la pantalla.
+  - Viajes (catálogo): los dos pasos miden lo mismo, 800 px de Figma y nunca más que la pantalla.
+  - Campamento: entre 520 y 852 px, y nunca más que la pantalla.
 - **Hero.** Regla fija: el hero de la home ocupa siempre exactamente la pantalla visible (100svh) en cualquier pantalla y navegador. Nunca asoma la sección siguiente ni hay que hacer scroll para verlo entero. El wordmark va de margen a margen y se hunde por abajo siempre un 5 %, como en Figma (nunca más). Como mucho ocupa la mitad del alto: en pantallas bajas y anchas se reduce y se centra en vez de cortarse. El claim va justo encima del wordmark.
-- **Viajes.** En desktop (≥ 900 de ancho y ≥ 600 de alto) la sección queda fija y cada paso de scroll activa un destino y mueve la tira de postales. La postal se escala con el alto de la pantalla para verse siempre entera, con la anterior y la siguiente asomando. En móvil, tablet vertical y pantallas bajas se convierte en lista más carrusel.
+- **Viajes (catálogo en dos pasos, 1 dic 2026).** Un solo módulo en la home (sustituye a la antigua tira de postales y a la «Guía Costa Brava»). Paso 1: dos tarjetas, una por punto de partida («Quiero empezar a bucear» → Costa Brava; «Quiero seguir buceando» → Mar Rojo). Paso 2: la tarjeta se abre en la guía del destino: pestaña vertical con el tipo de viaje y «Volver», foto alta, y la foto grande con seis datos del viaje y su mapa en blanco encima (la costa se dibuja y, en el Mar Rojo, la ruta de Hurghada a Tirán), el nombre a gran tamaño y un único «Descubre todos los detalles». En escritorio los dos pasos ocupan la misma caja (la página no salta); en móvil se cambian y el módulo se recoloca arriba. La URL guarda el paso (`#viajes/costa-brava`, `#viajes/mar-rojo`): sirve para enlazar directo, y el botón atrás, «Volver» o Escape vuelven al paso 1. Sin JS, las tarjetas llevan a la página del viaje. Para añadir un destino: una tarjeta `[data-cat-open]` y su guía `[data-cat-guide]` en `index.html` (datos, fotos y mapa); si un tipo tiene más de un destino, habrá que añadir un paginador.
 
 Rangos probados: 360, 390 y 430 (móvil), 844 × 390 (móvil en horizontal), 768 y 1024 (tablet), 1280 × 720, 1366 × 657, 1440 × 780, 1536 × 864, 1920 × 1080 y 2560 × 1440.
 
@@ -53,12 +53,12 @@ Rangos probados: 360, 390 y 430 (móvil), 844 × 390 (móvil en horizontal), 768
 |---|---|---|
 | Cabecera | Fija, sin fondo. Cada elemento se pone blanco o negro según lo que tenga detrás, píxel a píxel cuando pasa por encima del wordmark del hero | Igual |
 | Menú móvil (< 900 px) | (no aplica) | Cabecera con logo, próximo viaje e icono de menú. El menú cae como una cortina; se cierra con la X, con Escape o al elegir un enlace, que baja a su sección. Bloquea el scroll de la página, mantiene el foco dentro y tiñe de azul la barra del navegador |
-| Óvalo de la guía (home) | Óvalo blanco «Apúntame a la lista de espera»: aparece bajo el puntero al entrar en las fotos y lo sigue. Clic: abre el formulario | Fijo como sello en la foto |
+| Óvalo de las fotos del catálogo (home, paso 2) | Óvalo blanco «Me interesa»: entra con el puntero en la foto alta y en la grande y lo sigue, recortado por la foto. Clic: abre el formulario de ese viaje | Fijo como sello en la esquina de la foto |
 | Óvalo del hero del viaje | Igual, en todo el hero. Al bajar, «viaja» hasta la esquina inferior derecha y se queda ahí como botón «Lista de espera», siempre visible | Fijo en el hero; al bajar, botón abajo a la derecha |
 | Formulario «Me interesa» / «Lista de espera» | Cajón a la derecha (592 px). Se abre desde el óvalo, «Cuenta conmigo», el botón de la cabecera o `#lista` en la dirección. Se cierra con la X, Escape o clic fuera. Valida los obligatorios y da las gracias. Costa Brava: beige, con un paso 2 opcional. Mar Rojo: beige, un solo paso. Viajes sin fechas: azul, lista de espera. Los textos de cada viaje están en `WL_TRIPS` (`main.js`); `data-wl-default` en el cajón fija el viaje de la página | Hoja a pantalla completa |
 | Óvalo del footer | Aparece al entrar en el footer con «Llegaste al fondo»; encima de un enlace muestra su nombre. Con teclado se ve al enfocar | Fijo como sello arriba a la derecha |
 | Manifiesto | Dos frases. La foto va siempre detrás del texto: aparece al entrar, sigue al puntero y cambia con la frase que pisas (de gris a negro) | La frase activa cambia con el scroll; foto fija detrás |
-| Viajes | Sección fija. Cada paso de scroll, con snap suave (la «fricción»), sube la siguiente tarjeta y marca su tipo de viaje (Open Water o buceadores). Clic en un tipo lleva a su primer viaje | Tipos arriba y carrusel con snap |
+| Viajes (catálogo) | Paso 1: tarjeta en azul y foto que se acerca al pasar el ratón. Clic: paso 2 con fundido; los datos entran escalonados y el mapa se dibuja | Igual, sin hover; las tarjetas van apiladas y el paso 2 se apila (pestaña, foto con datos, nombre) |
 | Cómo viajamos | Acordeón, una fila abierta cada vez; la abierta en celeste y con el título más grande | Igual |
 | Dónde pasa (viaje) | Carrusel: se arrastra con el ratón o el trackpad y con las flechas; encaja tarjeta a tarjeta | Tarjeta y media a la vista, con snap |
 | Preguntas (viaje) | Acordeón, una abierta cada vez. «Tengo otra pregunta» es un campo: al escribir y pulsar Enter abre WhatsApp con la pregunta (`data-ask` dice de qué viaje) | Igual |
@@ -69,7 +69,7 @@ Rangos probados: 360, 390 y 430 (móvil), 844 × 390 (móvil en horizontal), 768
 Con «reducir movimiento» activado en el sistema, todo queda estático.
 
 Parámetros fáciles de ajustar:
-- Recorrido de cada paso de Viajes: `--step: 60svh` en `styles.css`.
+- Datos y mapas del catálogo: dentro de cada `[data-cat-guide]` en `index.html` (los mapas son SVG de Natural Earth).
 - Número de WhatsApp y dirección del formulario: `FONDO` al principio de `main.js`.
 - Separación entre la foto del Manifiesto y el puntero: `OFFSET` en `main.js`.
 - Velocidad de la cinta: `animation: marquee 45s` en `styles.css`.
@@ -144,7 +144,7 @@ Los enlaces pendientes muestran un aviso «Pendiente» al pulsarlos.
 - Cartas: fotos provisionales (de la web, no de Pablo); la #02 es texto de relleno y lleva fecha de diciembre.
 - Número de WhatsApp (`whatsapp` en `main.js`). Sin número, WhatsApp abre con el texto escrito y deja elegir el contacto.
 - Instagram y textos legales.
-- Baja California Sur: sin fechas ni página, con foto de relleno y lista de espera.
+- Baja California Sur: retirada de la web el 1 dic 2026 (de momento solo Costa Brava para empezar y Mar Rojo para certificados). El cajón azul de «lista de espera» sigue preparado para viajes sin fechas (`WL_TRIPS` en `main.js`).
 - Mar Rojo (info de Joan, 17 nov 2026): las fotos son provisionales, del Figma («Mundo visual»), no del barco ni de la ruta. Por confirmar con Joan: los nombres de las dos inmersiones del día 6 (en el PDF, «Torfa o Fanosa de Fasma»; en la web va «Dos inmersiones, de camino a puerto»), el precio de las sesiones con Pau (30 € en el cartel, 35 € en la hoja de reserva; en la web va 30 €), el nivel recomendado (la web dice Advanced o experiencia parecida, por el Thistlegorm) y si queremos nombrar a Buceo Travel / Viajes Macuvi en la web. Los datos bancarios no se publican: van en el contrato.
-- Revisar contenido: «10 plazas» (guía de la home) frente a «12 personas» (viaje); «seis inmersiones» en el texto del Open Water frente a las 4 inmersiones del gráfico; el título de «Dónde pasa» repite el de «¿Te vienes?».
+- Revisar contenido: «seis inmersiones» en el texto del Open Water frente a las 4 inmersiones del gráfico y del catálogo; el título de «Dónde pasa» repite el de «¿Te vienes?». (El «10 plazas» de la antigua guía de la home ya no está: el catálogo usa las 12 personas de la página del viaje.)
 - Versión en inglés.
