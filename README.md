@@ -148,7 +148,7 @@ Checklist de @koppkev aplicado a toda la web (sin modo oscuro). En `styles.css`,
 3. **Menos ruido.** Tarjetas del catálogo con una sola línea de datos; sobre la foto del catálogo solo las coordenadas; fuera las etiquetas de «Cómo viajamos», los pies de foto de la ficha y la línea pequeña sobre el mar; en Sobre nosotros solo queda el contador grande (01 / 03).
 4. **Tamaños.** Texto de lectura a 18 px en escritorio, suelo de 12 px y un solo tamaño de título de sección.
 5. **Tracking** de los nombres gigantes de viaje a −4 % (antes −0,9 %), con `--tw` recalculado.
-6. **Fotos a sangre:** la franja del buzo de «Cómo viajamos», el mar con coordenadas de cada viaje y «Parar, respirar y disfrutar».
+6. ~~Fotos a sangre~~: probado y descartado; las fotos siguen dentro de márgenes.
 7. **Aire.** Las secciones de color usan el mismo aire que las blancas (`--sec`).
 
 ## Pendiente

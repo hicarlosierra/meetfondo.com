@@ -2520,13 +2520,7 @@ html:not(.js) .cat-guide { display: none; }
   .page-mar-rojo .vhero { --tw: 2.17; }
 }
 
-/* 6 · Fotos a sangre (de borde a borde, sin esquinas) */
-@media (min-width: 900px) {
-  .como__media { margin-inline: calc(-1 * var(--pad-x)); border-radius: 0; }
-}
-.vporque__media { margin-inline: calc(-1 * var(--pad-x)); border-radius: 0; }
-.sopor { padding-bottom: 0; }
-.sopor .sopor__banner { margin-inline: calc(-1 * var(--pad-x)); border-radius: 0; }
+/* 6 · Fotos a sangre: probado el 2 dic y descartado (vuelven a ir dentro de márgenes, con esquinas) */
 
 /* 7 · Mismo aire en todas las secciones de color que en las blancas (--sec: 72 px a 1440, 48 en móvil) */
 .cat-pick { padding-block: var(--sec); }
