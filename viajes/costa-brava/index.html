@@ -3,6 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Al cargar, la página empieza siempre arriba, en el hero: al recargar, al volver a entrar, con atrás/adelante
+       o con un enlace de fuera (también si trae un #…, que se quita de la dirección para que no salte).
+       Única excepción: los enlaces de la propia web a una sección de otra página
+       (p. ej. «Viajes» del footer desde Sobre nosotros → home#viajes). */
+    (function (w, l, h) {
+      try { h.scrollRestoration = 'manual'; } catch (e) {}
+      var nav = w.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+      var keep = false;
+      if (l.hash && (!nav || nav.type === 'navigate') && document.referrer) {
+        try { var r = new URL(document.referrer); keep = r.origin === l.origin && r.pathname !== l.pathname; } catch (e) {}
+      }
+      // Al volver con atrás desde otra página, Safari y Chrome restauran la página tal cual estaba: también arriba
+      w.addEventListener('pageshow', function (e) { if (e.persisted) w.scrollTo(0, 0); });
+      if (keep) return;
+      if (l.hash) { try { h.replaceState(null, '', l.pathname + l.search); } catch (e) {} }
+      w.scrollTo(0, 0);
+    })(window, location, history);
+  </script>
   <title>Campamento Open Water · Costa Brava · Fondo</title>
   <meta name="description" content="Cuatro días en Tossa de Mar para sacarte el Open Water, tu primera certificación. Con casa para todo el grupo, chef in-house y tiempo de verdad fuera del agua. Junio de 2027.">
   <meta name="theme-color" content="#191919" data-default="#191919">
