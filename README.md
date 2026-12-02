@@ -50,6 +50,8 @@ Rangos probados: 360, 390 y 430 (móvil), 844 × 390 (móvil en horizontal), 768
 
 ## Interacciones
 
+**Al cargar, siempre arriba.** Al recargar o al volver a entrar, cada página empieza en el hero, sin animación (la web usa scroll suave y sin esto se veía subir la página). Si la dirección trae un `#…`, se quita. Única excepción: los enlaces de la propia web a una sección de otra página (p. ej. «Viajes» del footer desde Sobre nosotros → `home#viajes`); al recargar ahí, también arriba. Es un script corto al principio del `<head>` de cada página.
+
 | Elemento | Con ratón | Táctil |
 |---|---|---|
 | Cabecera | Fija, sin fondo. Cada elemento se pone blanco o negro según lo que tenga detrás, píxel a píxel cuando pasa por encima del wordmark del hero | Igual |

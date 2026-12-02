@@ -3,6 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Al recargar o al volver a entrar, la página empieza siempre arriba, en el hero.
+       Sin animación (la web usa scroll suave y se veía subir la página). Si el navegador intenta
+       devolverte a donde estabas mientras carga, se vuelve arriba hasta que termina de cargar, salvo
+       que ya hayas empezado a moverte. Si la dirección trae un #…, se quita para que no salte.
+       Única excepción: los enlaces de la propia web a una sección de otra página
+       (p. ej. «Viajes» del footer desde Sobre nosotros → home#viajes). */
+    (function (w, d, l, h) {
+      try { h.scrollRestoration = 'manual'; } catch (e) {}
+      var nav = w.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+      if (l.hash && d.referrer && (!nav || nav.type === 'navigate')) {   // al recargar, nunca se respeta el #
+        try { var r = new URL(d.referrer); if (r.origin === l.origin && r.pathname !== l.pathname) return; } catch (e) {}
+      }
+      if (l.hash) { try { h.replaceState(h.state, '', l.pathname + l.search); } catch (e) {} }
+      var moved = false;
+      var top = function () { if (!moved && (w.scrollY || w.pageYOffset)) w.scrollTo({ top: 0, left: 0, behavior: 'instant' }); };
+      var stop = function () { moved = true; };
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { w.addEventListener(t, stop, { passive: true, once: true }); });
+      top();
+      d.addEventListener('DOMContentLoaded', top);
+      w.addEventListener('load', function () { top(); w.requestAnimationFrame(function () { top(); w.setTimeout(top, 120); }); });
+    })(window, document, location, history);
+  </script>
   <title>¿Y si los locos son ellos? · Cartas desde el fondo</title>
   <meta name="description" content="Hemos perdido cosas. Muchas. Pero todavía no es tarde. Todavía podemos conservar algunas de las que nos hacen humanos.">
   <meta name="theme-color" content="#191919" data-default="#191919">
