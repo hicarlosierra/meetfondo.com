@@ -27,8 +27,8 @@ window.FONDO_LOADER_CONFIG = {
 
   /* --- Tiempos (segundos) ---------------------------------------------- */
   durations: {
-    wordmark:   0.4,                     // "fondo" en reposo (lo justo para leerlo)
-    toIsotype:  0.9,                     // fondo → ánfora
+    wordmark:   0.3,                     // "fondo" en reposo (lo justo para leerlo)
+    toIsotype:  0.75,                    // fondo → ánfora
     isotype:    1.2,                     // ánfora en reposo (solo si la página tarda)
     toWordmark: 0.9                      // ánfora → fondo (solo si la página tarda)
   },
@@ -45,9 +45,9 @@ window.FONDO_LOADER_CONFIG = {
   /* --- Comportamiento como loader -------------------------------------- */
   mode: 'loader',                          // 'loader' (producción) | 'demo' (botones de prueba) | 'loop' (bucle limpio para grabar)
   autoHide: false,                       // false: lo oculta el bloque 4 en cuanto el hero está listo (no espera a window.load)
-  minVisible: 1.55,                      // 0,4 «fondo» + 0,9 transformación + 0,25 para que el ánfora se asiente
+  minVisible: 1.25,                      // 0,3 «fondo» + 0,75 transformación + 0,2 para que el ánfora se asiente (2 dic 2026: antes 1,55)
   endOn: 'isotype',                      // termina siempre en el ánfora: el gesto es «fondo» → ánfora → telón
-  exit: { type: 'slide', duration: 0.8, delay: 0.1 },   // salida del panel: 'slide' (sube como un telón) | 'fade'
+  exit: { type: 'slide', duration: 0.65, delay: 0.05 },  // salida del panel: 'slide' (sube como un telón) | 'fade'
   reducedMotion: 'auto',                 // 'auto' respeta prefers-reduced-motion · true/false lo fuerza
   lockScroll: true                       // bloquea el scroll de la página mientras el loader está visible
 };

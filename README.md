@@ -37,7 +37,7 @@ Es la **Inter 3.19**, la misma que usa Figma, autoalojada en la carpeta de fuent
 
 - **Tamaños fluidos.** Cada tamaño de letra y cada espacio va del valor de Figma mobile (a 390 px de ancho) al de Figma desktop (a 1440 px), sin saltos entre medias. Así coincide con Figma en los dos anchos de referencia y se adapta a tablets y portátiles pequeños.
 - **Por encima de 1440.** Entre 1440 y 1600 de ancho la composición crece en proporción. A partir de 1600 los tamaños se quedan fijos y solo crece el aire. El contenido llega como mucho a 1920 px y los fondos van siempre a sangre.
-- **Mínimos.** Ningún texto baja de 12 px y el texto de lectura no baja de 14 a 16 px.
+- **Mínimos.** Ningún texto baja de 12 px, tampoco en portátiles (entre 900 y 1600 de ancho todo va al 90 % de Figma, así que los tamaños de 12 y 13 llevan un `max(12px, …)`). El texto de lectura va a 18 px en escritorio y a 17 en móvil.
 - **Alturas según la pantalla.** Las secciones que deben verse enteras se ajustan al alto visible:
   - Hero: 100 % de la pantalla.
   - Viajes (catálogo): los dos pasos miden lo mismo, 800 px de Figma y nunca más que la pantalla.
@@ -78,7 +78,7 @@ Parámetros fáciles de ajustar:
 
 Es el loader que hiciste, integrado sin tocar el motor. Va en `js/loader.js`, con el marcado al principio del `<body>` y los estilos en `styles.css`. Fondo beige y logo azul con los tokens de la web (#FAF3EB y #1E57B1).
 
-- **Secuencia (unos 2,5 s):** «fondo» en reposo 0,4 s → se transforma en el ánfora en 0,9 s → el ánfora se asienta 0,25 s → el panel sube como un telón en 0,8 s. Mientras sube, la foto del hero se asienta y «fondo» sube desde abajo. (Hasta el 26 nov 2026 eran unos 3,5 s; se acortó por el feedback de tiempo de carga.)
+- **Secuencia (unos 2 s):** «fondo» en reposo 0,3 s → se transforma en el ánfora en 0,75 s → el ánfora se asienta 0,2 s → el panel sube como un telón en 0,65 s. Mientras sube, la foto del hero se asienta y «fondo» sube desde abajo. (Hasta el 26 nov 2026 eran unos 3,5 s y hasta el 2 dic, unos 2,5 s; se acortó por el feedback de tiempo de carga.)
 - **Tiempo real con un mínimo.** No es un tiempo fijo: sale en cuanto el hero se puede ver bien (Inter cargada y póster o primer fotograma del vídeo listos), sin esperar al resto de la página, pero nunca antes de completar el gesto. Si tarda, el logo sigue transformándose y sale siempre desde el ánfora. Como mucho espera 4 s (`MAX_WAIT`).
 - **Una vez por sesión.** `ONCE` en el `<head>` de `index.html`, en `true`: solo sale la primera vez que alguien entra en cada pestaña; al volver a la home desde otra página ya no aparece. Para volver a verlo, abre la web en una pestaña nueva. Ponlo en `false` si quieres verlo en cada recarga mientras lo ajustas.
 - **Seguridad.** Con «reducir movimiento» pasa a un fundido simple. Si el JS no llega a cargar, el loader se aparta solo a los 9 s.
@@ -135,6 +135,18 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - `.nojekyll` evita que GitHub procese la web con Jekyll: sirve los archivos tal cual.
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
+
+## Limpieza «unslop» (2 dic 2026)
+
+Checklist de @koppkev aplicado a toda la web (sin modo oscuro). En `styles.css`, el bloque «Limpieza unslop» del final lleva cada cambio numerado para poder deshacerlo por separado:
+
+1. **Hover común.** Los enlaces subrayados redibujan el subrayado de izquierda a derecha y la ↗ sale en diagonal y vuelve a entrar (el icono de WhatsApp se balancea). Las filas («Cuenta conmigo», «Me interesa»…) se llenan de azul. El menú del footer se subraya desde la izquierda y los acordeones con un fundido. Solo con ratón; con «reducir movimiento», sin animación.
+2. **Sin eyebrows** que repetían el título: home («Calendario 2027», «Lo que encontrarás…», «Sobre nosotros»), viajes («Qué es el Open Water», «La ruta norte», «Dónde pasa», «Una nota de nuestra parte», «Cómo reservar»), Sobre nosotros («Nuestro propósito», «Por qué Fondo», «Cómo entendemos el buceo») y el «Newsletter» del archivo. Los que nombran una sección siguen para lectores de pantalla.
+3. **Menos ruido.** Tarjetas del catálogo con una sola línea de datos; sobre la foto del catálogo solo las coordenadas; fuera las etiquetas de «Cómo viajamos», los pies de foto de la ficha y la línea pequeña sobre el mar; en Sobre nosotros solo queda el contador grande (01 / 03).
+4. **Tamaños.** Texto de lectura a 18 px en escritorio, suelo de 12 px y un solo tamaño de título de sección.
+5. **Tracking** de los nombres gigantes de viaje a −4 % (antes −0,9 %), con `--tw` recalculado.
+6. **Fotos a sangre:** la franja del buzo de «Cómo viajamos», el mar con coordenadas de cada viaje y «Parar, respirar y disfrutar».
+7. **Aire.** Las secciones de color usan el mismo aire que las blancas (`--sec`).
 
 ## Pendiente
 
