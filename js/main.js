@@ -284,7 +284,7 @@
     const keyOf = (hash) => { const m = /^#viajes\/([\w-]+)$/.exec(hash || ''); return m && guides.some((g) => g.dataset.catGuide === m[1]) ? m[1] : null; };
     let current = null, opener = null;
 
-    const render = (key, { focus = false } = {}) => {
+    const render = (key, { focus = false, scroll = false } = {}) => {
       current = key;
       sec.dataset.step = key ? '2' : '1';
       pick.inert = !!key;
@@ -293,9 +293,12 @@
         g.inert = !on;
         g.classList.toggle('is-active', on);
       });
-      // Si el módulo queda fuera de pantalla (sobre todo en móvil, donde los pasos miden distinto), se recoloca
-      const r = sec.getBoundingClientRect();
-      if (r.top < -2 || r.top > innerHeight * 0.5) sec.scrollIntoView({ behavior: smooth(), block: 'start' });
+      // Al cambiar de paso, si el módulo queda fuera de pantalla (sobre todo en móvil, donde los pasos
+      // miden distinto), se recoloca. Solo cuando lo pide quien llama: nunca al cargar la página sin enlace directo.
+      if (scroll) {
+        const r = sec.getBoundingClientRect();
+        if (r.top < -2 || r.top > innerHeight * 0.5) sec.scrollIntoView({ behavior: scroll === 'instant' ? 'auto' : smooth(), block: 'start' });
+      }
       if (!focus) return;
       const target = key ? $(`#cat-${key}-name`, sec) : opener;
       if (target) target.focus({ preventScroll: true });
@@ -304,12 +307,12 @@
       if (!key || key === current) return;
       opener = from || $(`[data-cat-open="${key}"]`, sec);
       history.pushState({ cat: key }, '', `#viajes/${key}`);
-      render(key, { focus: true });
+      render(key, { focus: true, scroll: true });
     };
     const close = () => {
       if (!current) return;
       if (history.state && history.state.cat) history.back();          // el popstate vuelve al paso 1
-      else { history.replaceState(null, '', '#viajes'); render(null, { focus: true }); }
+      else { history.replaceState(null, '', '#viajes'); render(null, { focus: true, scroll: true }); }
     };
 
     sec.addEventListener('click', (e) => {
@@ -318,13 +321,14 @@
       if (e.target.closest('[data-cat-back]')) close();
     });
     sec.addEventListener('keydown', (e) => { if (e.key === 'Escape' && current && !document.documentElement.classList.contains('wl-open')) close(); });
-    addEventListener('popstate', () => render(keyOf(location.hash), { focus: true }));
+    // Atrás/adelante: solo si cambia el paso del catálogo (volver desde #cartas u otra ancla no lo toca)
+    addEventListener('popstate', () => { const key = keyOf(location.hash); if (key !== current) render(key, { focus: true, scroll: true }); });
     // Enlaces de fuera que llevan a un viaje («Ya tengo el Open Water» → Mar Rojo)
     $$('[data-cat-goto]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(a.dataset.catGoto, a); }));
 
     // Entrada directa con #viajes/costa-brava
     const first = keyOf(location.hash);
-    render(first);
+    render(first, { scroll: first ? 'instant' : false });
     if (first) history.replaceState({ cat: first }, '', location.hash);
   })();
 
