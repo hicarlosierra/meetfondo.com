@@ -49,12 +49,15 @@
   <link rel="stylesheet" href="css/styles.css?v=46a2418b">
   <script>
     /* Antes del primer pintado: decide si se ve el loader.
-       ONCE = true lo enseña solo en la primera visita de cada sesión (recomendado en producción). */
+       ONCE = true lo enseña en la primera visita de cada sesión y cada vez que se recarga la página
+       (así recargar se ve como una carga completa, no como un salto arriba). Al volver a la home
+       desde otra página de la web, no sale. */
     (function (d) {
-      var h = d.documentElement, ONCE = true, seen = false;
+      var h = d.documentElement, ONCE = true, seen = false, reload = false;
       h.classList.add('js');
       try { seen = sessionStorage.getItem('fondo-loader-visto') === '1'; } catch (e) {}
-      if (ONCE && seen) { h.classList.add('no-loader'); return; }
+      try { var nav = performance.getEntriesByType('navigation')[0]; reload = nav ? nav.type === 'reload' : performance.navigation.type === 1; } catch (e) {}
+      if (ONCE && seen && !reload) { h.classList.add('no-loader'); return; }
       h.classList.add('is-loading');
       var m = d.querySelector('meta[name="theme-color"]'); if (m) m.content = '#faf3eb';
     })(document);

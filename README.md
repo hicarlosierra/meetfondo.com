@@ -83,7 +83,7 @@ Es el loader que hiciste, integrado sin tocar el motor. Va en `js/loader.js`, co
 
 - **Secuencia (unos 2 s):** «fondo» en reposo 0,3 s → se transforma en el ánfora en 0,75 s → el ánfora se asienta 0,2 s → el panel sube como un telón en 0,65 s. Mientras sube, la foto del hero se asienta y «fondo» sube desde abajo. (Hasta el 26 nov 2026 eran unos 3,5 s y hasta el 2 dic, unos 2,5 s; se acortó por el feedback de tiempo de carga.)
 - **Tiempo real con un mínimo.** No es un tiempo fijo: sale en cuanto el hero se puede ver bien (Inter cargada y póster o primer fotograma del vídeo listos), sin esperar al resto de la página, pero nunca antes de completar el gesto. Si tarda, el logo sigue transformándose y sale siempre desde el ánfora. Como mucho espera 4 s (`MAX_WAIT`).
-- **Una vez por sesión.** `ONCE` en el `<head>` de `index.html`, en `true`: solo sale la primera vez que alguien entra en cada pestaña; al volver a la home desde otra página ya no aparece. Para volver a verlo, abre la web en una pestaña nueva. Ponlo en `false` si quieres verlo en cada recarga mientras lo ajustas.
+- **Al entrar y al recargar.** `ONCE` en el `<head>` de `index.html`, en `true`: sale la primera vez que alguien entra en cada pestaña y cada vez que recarga la home (así recargar se ve como una carga completa y no como un salto arriba). Al volver a la home desde otra página de la web, no sale. Ponlo en `false` para verlo siempre.
 - **Seguridad.** Con «reducir movimiento» pasa a un fundido simple. Si el JS no llega a cargar, el loader se aparta solo a los 9 s.
 - **Ajustes.** Tiempos, efecto líquido y salida, en el bloque 1 de `js/loader.js`.
 
