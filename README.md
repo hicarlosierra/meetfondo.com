@@ -37,6 +37,7 @@ Es la **Inter 3.19**, la misma que usa Figma, autoalojada en la carpeta de fuent
 
 - **Tamaños fluidos.** Cada tamaño de letra y cada espacio va del valor de Figma mobile (a 390 px de ancho) al de Figma desktop (a 1440 px), sin saltos entre medias. Así coincide con Figma en los dos anchos de referencia y se adapta a tablets y portátiles pequeños.
 - **Por encima de 1440.** Entre 1440 y 1600 de ancho la composición crece en proporción. A partir de 1600 los tamaños se quedan fijos y solo crece el aire. El contenido llega como mucho a 1920 px y los fondos van siempre a sangre.
+- **Sin barra de scroll.** La página no muestra la barra de scroll (en Windows salía siempre a la derecha). Se baja igual con rueda, trackpad, teclado o arrastrando en móvil.
 - **Mínimos.** Ningún texto baja de 12 px, tampoco en portátiles (entre 900 y 1600 de ancho todo va al 90 % de Figma, así que los tamaños de 12 y 13 llevan un `max(12px, …)`). El texto de lectura va a 18 px en escritorio y a 17 en móvil.
 - **Alturas según la pantalla.** Las secciones que deben verse enteras se ajustan al alto visible:
   - Hero: 100 % de la pantalla.

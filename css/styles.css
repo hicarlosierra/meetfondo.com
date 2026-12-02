@@ -2534,3 +2534,8 @@ html:not(.js) .cat-guide { display: none; }
   .cat-pick { padding-block: min(var(--sec), 8vh); padding-block: min(var(--sec), 8svh); }
 }
 .vdonde, .vfaq { padding-block: var(--sec); }
+
+/* Sin barra de scroll en la página (2 dic 2026, petición de Carlos): en Windows salía siempre a la derecha.
+   Se sigue bajando con rueda, trackpad, teclado o arrastrando en móvil. Los carruseles ya la llevaban oculta. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
