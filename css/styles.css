@@ -2652,3 +2652,7 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
   .marquee .oval { width: calc(210 * var(--zu)); }
   .marquee .oval > span { font-size: calc(21 * var(--zu)); }
 }
+
+/* Menú móvil: «Próximos viajes» con los dos viajes, uno debajo del otro (3 dic) */
+.mmenu__trips { margin-top: calc(6 * var(--zu)); }
+.mmenu__trips .mmenu__next { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-top: 0; }
