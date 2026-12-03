@@ -46,7 +46,7 @@
   <link rel="icon" href="assets/favicon.svg?v=fe84fd92" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest?v=fe84fd92">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=fe84fd92">
-  <link rel="stylesheet" href="css/styles.css?v=44b7e1f0">
+  <link rel="stylesheet" href="css/styles.css?v=0eacee79">
   <script>
     /* Antes del primer pintado: decide si se ve el loader.
        ONCE = true lo enseña en la primera visita de cada sesión y cada vez que se recarga la página
@@ -63,7 +63,7 @@
     })(document);
   </script>
   <script src="js/loader.js?v=54cb8408" defer></script>
-  <script src="js/main.js?v=696b4657" defer></script>
+  <script src="js/main.js?v=22b6aee9" defer></script>
 </head>
 <body>
 
@@ -410,16 +410,13 @@
   </section>
 
   <!-- ============ 05 · Cómo viajamos ============ -->
-  <!-- Se navega al bajar (escritorio y móvil): la caja .como__pin se queda fija a pantalla
-       completa y la lista (.como__track) se desliza para dejar la fila abierta en el centro.
-       Cada tramo de scroll abre la siguiente y cierra la anterior, con un snap suave en cada
-       fila. .como__run da el recorrido. Clic en una fila lleva a su tramo. -->
+  <!-- Desktop: la sección se queda fija y cada paso de scroll abre la fila siguiente
+       (con snap suave, como Viajes). Clic en una fila lleva a su paso. A la izquierda,
+       la foto de la fila abierta. En móvil, la foto va dentro de cada fila. -->
   <section class="como" id="como" aria-labelledby="como-title" data-como>
     <figure class="como__media" aria-hidden="true">
       <img src="assets/img/como-banner-1600.webp" srcset="assets/img/como-banner-1600.webp 1600w, assets/img/como-banner-2576.webp 2576w" sizes="(min-width: 900px) 94vw, 1px" alt="" loading="lazy" decoding="async" class="is-on" style="object-position: 50% 36%">
     </figure>
-    <div class="como__pin">
-    <div class="como__track">
     <div class="como__head">
       <h2 class="como__title" id="como-title">Cómo viajamos</h2>
       <p class="como__lead">Lo que encontrarás en todas nuestras experiencias</p>
@@ -432,10 +429,8 @@
           <h3 class="ct__h"><button class="acc__head ct__btn" type="button" aria-expanded="true" aria-controls="ct-01" id="ct-h-01">bucea de forma consciente</button></h3>
         </div>
         <div class="ct__txt">
-          <div class="ct__in">
-            <img class="ct__img" src="assets/img/como-bucea.webp" alt="" loading="lazy" decoding="async">
-            <p class="ct__p"><strong>Aprende a disfrutar del fondo de forma segura, cuidándote a ti y al entorno.</strong><span class="ct__rest" id="ct-01"> Grupos pequeños, instructores con experiencia.</span></p>
-          </div>
+          <img class="ct__img" src="assets/img/como-bucea.webp" alt="" loading="lazy" decoding="async">
+          <p class="ct__p"><strong>Aprende a disfrutar del fondo de forma segura, cuidándote a ti y al entorno.</strong><span class="ct__rest" id="ct-01"> Grupos pequeños, instructores con experiencia.</span></p>
         </div>
         <span class="acc__sign" aria-hidden="true"></span>
       </div>
@@ -446,10 +441,8 @@
           <h3 class="ct__h"><button class="acc__head ct__btn" type="button" aria-expanded="false" aria-controls="ct-02" id="ct-h-02">entiende tu respiración</button></h3>
         </div>
         <div class="ct__txt">
-          <div class="ct__in">
-            <img class="ct__img" src="assets/img/como-respira.webp" alt="" loading="lazy" decoding="async">
-            <p class="ct__p"><strong>Respirar bien es bucear mejor, gastar menos aire y disfrutar más.</strong><span class="ct__rest" id="ct-02"> Prácticas de respiración consciente fuera del agua de la mano de nuestros expertos.</span></p>
-          </div>
+          <img class="ct__img" src="assets/img/como-respira.webp" alt="" loading="lazy" decoding="async">
+          <p class="ct__p"><strong>Respirar bien es bucear mejor, gastar menos aire y disfrutar más.</strong><span class="ct__rest" id="ct-02"> Prácticas de respiración consciente fuera del agua de la mano de nuestros expertos.</span></p>
         </div>
         <span class="acc__sign" aria-hidden="true"></span>
       </div>
@@ -460,10 +453,8 @@
           <h3 class="ct__h"><button class="acc__head ct__btn" type="button" aria-expanded="false" aria-controls="ct-03" id="ct-h-03">disfruta de la mesa</button></h3>
         </div>
         <div class="ct__txt">
-          <div class="ct__in">
-            <img class="ct__img" src="assets/img/como-mesa.webp" alt="" loading="lazy" decoding="async">
-            <p class="ct__p"><strong>En la mesa no entran las prisas.</strong><span class="ct__rest" id="ct-03"> Sumérgete en la gastronomía local de la mano de nuestros chefs y colaboradores de la zona.</span></p>
-          </div>
+          <img class="ct__img" src="assets/img/como-mesa.webp" alt="" loading="lazy" decoding="async">
+          <p class="ct__p"><strong>En la mesa no entran las prisas.</strong><span class="ct__rest" id="ct-03"> Sumérgete en la gastronomía local de la mano de nuestros chefs y colaboradores de la zona.</span></p>
         </div>
         <span class="acc__sign" aria-hidden="true"></span>
       </div>
@@ -474,10 +465,8 @@
           <h3 class="ct__h"><button class="acc__head ct__btn" type="button" aria-expanded="false" aria-controls="ct-04" id="ct-h-04">conoce a gente como tú</button></h3>
         </div>
         <div class="ct__txt">
-          <div class="ct__in">
-            <img class="ct__img" src="assets/img/como-gente.webp" alt="" loading="lazy" decoding="async">
-            <p class="ct__p"><strong>Comparte unos días y llévate a gente para toda la vida.</strong><span class="ct__rest" id="ct-04"> Grupos pequeños de personas con las mismas ganas de mar que tú: bajamos juntos, comemos juntos y alargamos la sobremesa. Muchos viajes acaban en un grupo de WhatsApp que sigue planeando el siguiente.</span></p>
-          </div>
+          <img class="ct__img" src="assets/img/como-gente.webp" alt="" loading="lazy" decoding="async">
+          <p class="ct__p"><strong>Comparte unos días y llévate a gente para toda la vida.</strong><span class="ct__rest" id="ct-04"> Grupos pequeños de personas con las mismas ganas de mar que tú: bajamos juntos, comemos juntos y alargamos la sobremesa. Muchos viajes acaban en un grupo de WhatsApp que sigue planeando el siguiente.</span></p>
         </div>
         <span class="acc__sign" aria-hidden="true"></span>
       </div>
@@ -488,17 +477,12 @@
           <h3 class="ct__h"><button class="acc__head ct__btn" type="button" aria-expanded="false" aria-controls="ct-05" id="ct-h-05">descansa cerca del mar</button></h3>
         </div>
         <div class="ct__txt">
-          <div class="ct__in">
-            <img class="ct__img" src="assets/img/como-descansa.webp" alt="" loading="lazy" decoding="async">
-            <p class="ct__p"><strong>Elegimos dónde dormir y te ayudamos a llegar hasta allí.</strong><span class="ct__rest" id="ct-05"> Seleccionamos los lugares con cariño, priorizando tu descanso y el entorno.</span></p>
-          </div>
+          <img class="ct__img" src="assets/img/como-descansa.webp" alt="" loading="lazy" decoding="async">
+          <p class="ct__p"><strong>Elegimos dónde dormir y te ayudamos a llegar hasta allí.</strong><span class="ct__rest" id="ct-05"> Seleccionamos los lugares con cariño, priorizando tu descanso y el entorno.</span></p>
         </div>
         <span class="acc__sign" aria-hidden="true"></span>
       </div>
     </div>
-    </div>
-    </div>
-    <div class="como__run" aria-hidden="true"></div>
   </section>
 
   <!-- ============ 06 · ¿Te vienes? ============ -->

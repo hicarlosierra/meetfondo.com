@@ -150,15 +150,11 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
 
-## Cómo viajamos: se navega al bajar (3 dic 2026)
+## Cómo viajamos (3 dic 2026)
 
-- Escritorio y móvil: la caja `.como__pin` se queda fija a pantalla completa y la lista (`.como__track`) se desliza para dejar la fila abierta justo en el centro de la pantalla. Cada tramo de scroll (70 % del alto, entre 380 y 680 px: unos cinco toques de rueda) abre la fila siguiente y cierra la anterior; texto, foto y lista se mueven a la vez (0,6 s).
-- La fricción es el propio tramo: mientras lo recorres la página no se mueve. Sin snap ni scroll automático (se probó «un gesto, una fila» y era demasiado sensible: con trackpad o en móvil peleaba con el scroll).
-- Pulsar una fila (o llegar a ella con el tabulador) te lleva a su tramo.
-- Arriba y abajo la lista se funde con el blanco; las filas que ya has pasado van en negro y las que faltan en gris.
-- Con movimiento reducido, o si la fila abierta no cabe en la pantalla (móvil en horizontal), es un acordeón normal de una en una.
+- Acordeón de clic: cada fila se abre al pulsarla y cierra la que estuviera abierta. Al bajar, las filas pasan de gris a negro.
 - Cabecera: «Cómo viajamos» a la izquierda y la entradilla en cursiva «Lo que encontrarás en todas nuestras experiencias» a la derecha (en móvil, debajo del título).
-- js/main.js §17; CSS al final de styles.css. El acordeón general (§6) ya no toca esta tabla.
+- Descartado el 3 dic: que las filas se abrieran solas al bajar (tabla fija con la fila abierta en el centro y tramos de scroll). Se probaron tres versiones y ninguna convenció; vuelve al clic.
 
 ## Botones y enlaces (3 dic 2026)
 

@@ -542,7 +542,7 @@
   /* =======================================================================
      6. Acordeón «Cómo viajamos»: una fila abierta cada vez.
      ======================================================================= */
-  $$('[data-accordion]:not(.ct)').forEach((acc) => {   // «Cómo viajamos» va aparte (17)
+  $$('[data-accordion]').forEach((acc) => {
     const items = $$('.acc__item', acc);
     items.forEach((item) => {
       const btn = $('.acc__head', item);
@@ -1076,86 +1076,23 @@
   });
 
   /* =======================================================================
-     17. Cómo viajamos: se navega al bajar (3 dic 2026, v2)
-         La caja .como__pin se queda fija a pantalla completa (sticky) y la lista
-         (.como__track) se desliza para que la fila abierta quede en el centro de
-         la pantalla. Cada tramo de scroll (70 % del alto de pantalla) abre la
-         fila siguiente y cierra la anterior; mientras recorres el tramo, la
-         página no se mueve: esa es la fricción. No hay snap ni scroll
-         automático: el scroll siempre es tuyo. .como__run da el recorrido.
-         Clic o foco con teclado en una fila: te lleva a su tramo.
-         Con movimiento reducido, o si la fila abierta no cabe en la pantalla
-         (móvil en horizontal), vuelve a ser un acordeón normal de una en una.
+     17. Cómo viajamos (tabla): las filas pasan de gris a negro al bajar.
+         Se abren al pulsar (acordeón general, una abierta cada vez). La foto
+         ancha es fija.
      ======================================================================= */
   $$('[data-como]').forEach((sec) => {
     const acc = $('[data-accordion]', sec);
     const items = $$('.acc__item', acc);
-    const pin = $('.como__pin', sec), track = $('.como__track', sec), run = $('.como__run', sec);
-    if (!pin || !track || !run) return;
     sec.classList.add('is-reveal');
-    let on = false, step = 600, current = -1, ticking = false, centers = [], lastW = 0, lastH = 0;
-    const setOpen = (it, v) => { it.classList.toggle('is-open', v); $('.acc__head', it).setAttribute('aria-expanded', String(v)); };
-    const place = () => { track.style.transform = on && current >= 0 ? `translate3d(0, ${Math.round(pin.clientHeight / 2 - centers[current])}px, 0)` : ''; };
-    const openOnly = (i) => {
-      if (i === current) return;
-      current = i;
-      items.forEach((it, k) => { setOpen(it, k === i); it.classList.toggle('is-reached', !on || k <= i); });
-      sec.classList.toggle('is-past-first', on && i > 0);
-      place();
-    };
-    // Cuánto llevas bajado desde que la caja se quedó fija arriba (negativo: aún no ha llegado)
-    const scrolled = () => pin.offsetHeight - run.getBoundingClientRect().top;
-    const goTo = (i) => scrollTo({ top: scrollY - scrolled() + (i + 0.5) * step, behavior: smooth() });
-
-    const measure = () => {
-      const keep = current >= 0 ? current : Math.max(0, items.findIndex((it) => it.classList.contains('is-open')));
-      sec.classList.add('is-measuring');
-      sec.classList.add('is-scrolly');
-      track.style.transform = 'none';
-      const tTop = track.getBoundingClientRect().top;
-      let tallest = 0;
-      centers = items.map((_, i) => {
-        items.forEach((it, k) => it.classList.toggle('is-open', k === i));
-        const r = items[i].getBoundingClientRect();
-        tallest = Math.max(tallest, r.height);
-        return r.top - tTop + r.height / 2;
-      });
-      const vh = pin.clientHeight;
-      lastW = innerWidth; lastH = vh;
-      on = !mqReduce.matches && tallest <= vh * 0.86;
-      sec.classList.toggle('is-scrolly', on);
-      step = Math.round(Math.min(680, Math.max(380, vh * 0.7)));
-      run.style.height = on ? `${step * items.length}px` : '';
-      current = -1;
-      openOnly(keep);
-      void track.offsetHeight;
-      sec.classList.remove('is-measuring');
-      onScroll();
-    };
-
+    let ticking = false;
     const onScroll = () => {
       ticking = false;
-      if (on) openOnly(Math.min(items.length - 1, Math.max(0, Math.floor(scrolled() / step))));
+      const all = sec.getBoundingClientRect().bottom <= innerHeight + 4;
+      items.forEach((it) => it.classList.toggle('is-reached', all || it.getBoundingClientRect().top < innerHeight * 0.88));
     };
-
-
-    items.forEach((it, i) => {
-      const btn = $('.acc__head', it);
-      btn.addEventListener('click', () => {
-        if (on) { if (i !== current) goTo(i); return; }
-        if (i === current) { setOpen(it, false); current = -1; return; }
-        openOnly(i);
-      });
-      btn.addEventListener('focus', () => { if (on && i !== current && btn.matches(':focus-visible')) goTo(i); });
-    });
-
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-    // Solo si cambia el tamaño de verdad (en móvil, la barra del navegador dispara resize al bajar)
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth === lastW && pin.clientHeight === lastH) return; measure(); }, 150); });
-    mqReduce.addEventListener('change', measure);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-    addEventListener('load', measure);
-    measure();
+    addEventListener('resize', onScroll);
+    onScroll();
   });
 
   /* =======================================================================
