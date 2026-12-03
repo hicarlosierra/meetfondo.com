@@ -272,7 +272,8 @@
 
   /* =======================================================================
      3. Viajes: catálogo en dos pasos (#viajes)
-        Paso 1: dos postales, una por punto de partida. Al elegir, la pestaña de la izquierda
+        Paso 1: dos postales, una por punto de partida. Al pulsar una, su sello
+        se marca y, al terminar el golpe (0,64 s), la pestaña de la izquierda
         barre el módulo y deja la guía del destino (paso 2). El barrido lo hace
         el CSS a partir de data-step y .is-active.
         La URL guarda el destino (#viajes/mar-rojo); el botón atrás, «Volver»
@@ -298,6 +299,7 @@
       current = key;
       sec.dataset.step = key ? '2' : '1';
       pick.inert = !!key;
+      if (!key) $$('.is-stamping', pick).forEach((c) => c.classList.remove('is-stamping'));   // al volver, postales sin marcar
       guides.forEach((g) => { const on = g.dataset.catGuide === key; g.inert = !on; g.classList.toggle('is-active', on); });
       // Si el módulo queda fuera de pantalla (sobre todo en móvil), se recoloca. Nunca al cargar sin enlace directo.
       if (scroll) {
@@ -320,9 +322,19 @@
       else { history.replaceState(null, '', '#viajes'); render(null, { focus: true, scroll: true }); }
     };
 
+    // Al pulsar una postal, su sello se marca (golpe y matasellos, en el CSS) y después arranca el barrido
+    let stamping = false;
+    const stamp = (card) => {
+      if (stamping) return;
+      if (mqReduce.matches) { open(card.dataset.catOpen, card); return; }
+      stamping = true;
+      card.classList.add('is-stamping');
+      setTimeout(() => { stamping = false; open(card.dataset.catOpen, card); }, 640);
+    };
+
     sec.addEventListener('click', (e) => {
       const card = e.target.closest('[data-cat-open]');
-      if (card) { e.preventDefault(); open(card.dataset.catOpen, card); return; }
+      if (card) { e.preventDefault(); stamp(card); return; }
       if (e.target.closest('[data-cat-back]')) close();
     });
     sec.addEventListener('keydown', (e) => { if (e.key === 'Escape' && current && !document.documentElement.classList.contains('wl-open')) close(); });

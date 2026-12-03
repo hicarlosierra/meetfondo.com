@@ -2308,7 +2308,28 @@ html { scrollbar-gutter: stable; }
 .cat-post__title strong { font-weight: 700; }
 .cat-post__note { margin-top: calc(22 * var(--u)); font-weight: 400; font-size: max(12px, calc(18 * var(--u))); line-height: 1.25; letter-spacing: -0.01em; color: var(--azul); }
 .cat-post__addr { margin-top: auto; padding-top: calc(14 * var(--u)); font-weight: 700; font-size: max(11px, calc(12 * var(--u))); line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; }
-.cat-post__right { display: flex; align-items: flex-end; justify-content: flex-end; border-left: 1px solid rgb(25 25 25 / 0.45); }
+.cat-post__right { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; border-left: 1px solid rgb(25 25 25 / 0.45); }
+
+/* El sello: el isotipo a dos tintas. Al pulsar la postal se «marca»: sube, golpea el papel,
+   rebota y deja el matasellos (líneas onduladas); después arranca el barrido (js/main.js) */
+.cat-stamp { position: relative; width: calc(72 * var(--u)); aspect-ratio: 384 / 416; color: var(--azul); }
+.cat-stamp__iso { position: relative; z-index: 1; display: block; width: 100%; height: 100%; transform-origin: 50% 60%; transition: transform 0.45s var(--ease-out); }
+.cat-stamp__mark { position: absolute; z-index: 2; top: 34%; right: 38%; width: calc(112 * var(--u)); height: auto; opacity: 0; pointer-events: none; }
+.cat-post.is-stamping { animation: postal-golpe 0.62s linear both; }
+.cat-post.is-stamping .cat-stamp__iso { animation: sello-golpe 0.62s cubic-bezier(0.3, 0, 0.2, 1) both; }
+.cat-post.is-stamping .cat-stamp__mark { animation: sello-marca 0.3s var(--ease-out) 0.34s both; }
+@keyframes sello-golpe {
+  0% { transform: none; }
+  34% { transform: translateY(-16%) scale(1.28); }
+  56% { transform: scale(0.86); }
+  72% { transform: scale(1.05); }
+  100% { transform: none; }
+}
+@keyframes sello-marca { from { opacity: 1; clip-path: inset(0 0 0 100%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes postal-golpe { 0%, 50% { transform: none; } 58% { transform: scale(0.985); } 100% { transform: none; } }
+@media (hover: hover) and (pointer: fine) {
+  .cat-post:hover .cat-stamp__iso { transform: translateY(-5%) scale(1.05); }
+}
 .cat-post__right .mk { font-weight: 600; font-size: max(13px, calc(18 * var(--u))); line-height: 1; }
 @media (hover: hover) and (pointer: fine) {
   .cat-pick__cards:hover .cat-post:not(:hover) { opacity: 0.5; }
@@ -2425,7 +2446,8 @@ html:not(.js) .cat-guide { display: none; }
 }
 .cat.is-instant *, .cat.is-instant .cat-guide { transition: none !important; }   /* entrada directa con #viajes/…: sin barrido */
 @media (prefers-reduced-motion: reduce) {
-  .cat-pick, .cat-guide, .cat-guide__stage, .cat-guide__stage > *, .cat-guide__rail, .cat-post { transition: none; }
+  .cat-pick, .cat-guide, .cat-guide__stage, .cat-guide__stage > *, .cat-guide__rail, .cat-post, .cat-stamp__iso { transition: none; }
+  .cat-post.is-stamping, .cat-post.is-stamping .cat-stamp__iso, .cat-post.is-stamping .cat-stamp__mark { animation: none; }
   .cat[data-step="2"] .cat-pick { transform: none; }
   .cat[data-step="2"] .cat-guide.is-active .cat-stat, .cat[data-step="2"] .cat-guide.is-active .cat-map__coast, .cat[data-step="2"] .cat-guide.is-active .cat-map__route,
   .cat[data-step="2"] .cat-guide.is-active .cat-map__dot, .cat[data-step="2"] .cat-guide.is-active .cat-map__label, .cat[data-step="2"] .cat-guide.is-active .cat-guide__fine { animation: none; }
