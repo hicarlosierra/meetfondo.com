@@ -2602,3 +2602,47 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 /* Newsletter: primero el email y debajo, a la derecha, «Leer todas las cartas» (3 dic) */
 .news__side .news__all { align-self: flex-end; margin-top: calc(16 * var(--zu)); }
 @media (min-width: 900px) { .news__side .news__desc + .news__desc { margin-bottom: calc(32 * var(--zu)); } }   /* aire entre el texto y el email cuando no sobra alto */
+
+/* =========================================================================
+   Catálogo en móvil a pantalla completa (3 dic 2026)
+   · El módulo mide el alto visible del móvil (100svh). Arriba se deja el hueco
+     de la cabecera, que se esconde y vuelve al subir.
+   · Paso 1: el titular arriba y las postales ocupan todo el alto que queda
+     (más largas, la foto un poco más alta).
+   · Paso 2: la guía cabe entera en la pantalla: barra, foto que se estira y
+     el nombre en una línea. Si la foto queda baja, el mapa se oculta para no
+     pisar las cifras.
+   · Barrido: en móvil la guía entra con transform pegada a la franja (en vez de
+     recortarse con clip-path). Así van siempre juntas al píxel, también en
+     Safari, donde la foto llegaba antes que la franja.
+   ========================================================================= */
+@media (max-width: 899px) {
+  .cat__steps { height: 100vh; height: 100svh; min-height: 560px; }
+  .cat-pick, .cat-guide { min-height: 0; }
+
+  /* Paso 1 */
+  .cat-pick { justify-content: flex-start; gap: 20px; padding: calc(var(--header-h) + 4px) 0 calc(20px + env(safe-area-inset-bottom)); }
+  .cat-pick__cards { flex: 1; min-height: 0; align-items: stretch; }
+  .cat-post { width: min(320px, 80vw); aspect-ratio: auto; }
+  .cat-post__photo { height: 50%; }
+
+  /* Paso 2 */
+  .cat-guide__stage { display: flex; flex-direction: column; gap: calc(10 * var(--zu)); height: 100%;
+    padding: var(--header-h) var(--pad-x) calc(12px + env(safe-area-inset-bottom)); }
+  .cat-guide__bar { flex: none; }
+  .cat-guide__panel { flex: 1; min-height: 0; }
+  .cat-guide__photo { flex: 1; min-height: 0; aspect-ratio: auto; container-type: size; container-name: catfoto; }
+  .cat-guide__foot { flex: none; gap: calc(10 * var(--zu)); padding: calc(16 * var(--zu)) calc(4 * var(--zu)) calc(4 * var(--zu)); }
+  .cat-guide__name { margin-top: calc(4 * var(--zu)); font-size: 13.5cqi; white-space: nowrap; }
+  .cat-guide__more { margin-top: calc(2 * var(--zu)); }
+  @container catfoto (max-height: 440px) { .cat-map { display: none; } }
+  /* La foto de la bahía es una vista entre dos paredes (el mar ocupa la mitad central). Si la foto
+     queda ancha (móviles bajos), se amplía al doble de ancho para que solo se vea el mar */
+  @container catfoto (min-aspect-ratio: 3 / 4) { .cat-guide__img[src*="bahia"] { left: -50%; right: auto; width: 200%; max-width: none; } }
+
+  /* Barrido con transform (franja y guía, la misma curva y el mismo recorrido) */
+  .cat-guide__stage, .cat[data-step="2"] .cat-guide.is-active .cat-guide__stage { clip-path: none; }
+  .cat-guide__stage { transform: translateX(calc(100% + var(--tab))); transition: transform var(--sweep) var(--sweep-ease); }
+  .cat[data-step="2"] .cat-guide.is-active .cat-guide__stage { transform: none; }
+  .cat-guide__stage > *, .cat[data-step="2"] .cat-guide.is-active .cat-guide__stage > * { transform: none; transition: none; }
+}

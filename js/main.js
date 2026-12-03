@@ -307,7 +307,9 @@
       // Si el módulo queda fuera de pantalla (sobre todo en móvil), se recoloca. Nunca al cargar sin enlace directo.
       if (scroll) {
         const r = sec.getBoundingClientRect();
-        if (r.top < -2 || r.top > innerHeight * 0.5) sec.scrollIntoView({ behavior: scroll === 'instant' ? 'auto' : smooth(), block: 'start' });
+        // En móvil el módulo es a pantalla completa: siempre se encaja arriba del todo
+        const off = matchMedia('(max-width: 899px)').matches ? Math.abs(r.top) > 2 : (r.top < -2 || r.top > innerHeight * 0.5);
+        if (off) sec.scrollIntoView({ behavior: scroll === 'instant' ? 'auto' : smooth(), block: 'start' });
       }
       if (!focus) return;
       const target = key ? $(`#cat-${key}-name`, sec) : opener;
