@@ -46,7 +46,7 @@
   <link rel="icon" href="assets/favicon.svg?v=fe84fd92" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest?v=fe84fd92">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=fe84fd92">
-  <link rel="stylesheet" href="css/styles.css?v=3721878f">
+  <link rel="stylesheet" href="css/styles.css?v=be5e734f">
   <script>
     /* Antes del primer pintado: decide si se ve el loader.
        ONCE = true lo enseña en la primera visita de cada sesión y cada vez que se recarga la página
@@ -244,9 +244,10 @@
   </section>
 
   <!-- ============ 03 · Viajes: catálogo en dos pasos (3 dic 2026) ============
-       Paso 1: dos postales planas sobre una foto a sangre, una por punto de partida
-       («Empiezo de cero.» y «Ya tengo el título.»). Al pasar por una, el fondo
-       enseña la foto de su viaje.
+       Paso 1: dos postales en amarillo, una encima de otra, sobre una foto a sangre:
+       «Quiero empezar a bucear» (campamentos para Open Water) y «Quiero seguir
+       explorando» (viajes para buceadores certificados). Al pasar por una, la otra
+       se apaga y el fondo enseña la foto de su viaje.
        Paso 2: la guía del destino (la de antes: foto alta, datos y mapa en blanco
        sobre la foto grande, nombre grande y «Descubre todos los detalles»). Entra con
        un barrido: la pestaña de la izquierda llega desde la derecha, barre el módulo
@@ -256,35 +257,30 @@
   <section class="cat" id="viajes" aria-labelledby="cat-title" data-cat data-step="1">
     <div class="cat__steps">
 
-      <!-- Paso 1 · Dos postales: elige tu punto de partida -->
+      <!-- Paso 1 · Elige tu punto de partida: dos postales en amarillo sobre una foto a sangre -->
       <div class="cat-pick" data-cat-pick>
         <div class="cat-pick__photo" aria-hidden="true">
-          <img class="cat-pick__img is-base" src="assets/img/mar-calma.webp" width="1170" height="780" alt="" loading="lazy" decoding="async">
-          <img class="cat-pick__img" data-cat-peek="costa-brava" src="assets/img/bahia.webp" width="1425" height="952" alt="" loading="lazy" decoding="async">
+          <img class="cat-pick__img is-base" src="assets/img/bahia.webp" width="1425" height="952" alt="" loading="lazy" decoding="async">
           <img class="cat-pick__img" data-cat-peek="mar-rojo" src="assets/img/mr-hero-1440.webp" width="1440" height="1152" alt="" loading="lazy" decoding="async">
         </div>
-        <div class="cat-pick__head">
-          <h2 class="cat-pick__title" id="cat-title">Hay un viaje<br>para ti.</h2>
-          <p class="cat-pick__sub">Elige tu postal.</p>
-        </div>
+        <h2 class="cat-pick__title" id="cat-title"><strong>Hay una experiencia para ti.</strong> Elige tu punto de partida.</h2>
         <div class="cat-pick__cards">
-          <a class="pc pc--pick" href="viajes/costa-brava/" data-cat-open="costa-brava">
-            <span class="pc__photo"><img class="pc__img" src="assets/img/cala.webp" width="764" height="955" alt="" loading="lazy" decoding="async" draggable="false"></span>
-            <span class="pc__back">
-              <span class="pc__top"><span class="pc__name">Empiezo<br><strong>de cero.</strong></span><span class="sello" aria-hidden="true">Jun<br>2027</span></span>
-              <span class="pc__data"><span class="pc__datum"><span class="pc__val">Sin título</span><span class="pc__lab">Nivel</span></span><span class="pc__datum"><span class="pc__val">4 días</span><span class="pc__lab">Duración</span></span><span class="pc__datum"><span class="pc__val">18 m</span><span class="pc__lab">Profundidad</span></span><span class="pc__datum"><span class="pc__val">12 personas</span><span class="pc__lab">Grupo</span></span></span>
-              <span class="pc__foot"><span class="pc__place">Costa Brava, Girona<span class="sr-only">, junio de 2027</span></span><span class="pc__more"><span class="u">Ver el campamento</span><span class="mk mk--x" aria-hidden="true">↗</span></span></span>
+          <a class="cat-post" href="viajes/costa-brava/" data-cat-open="costa-brava">
+            <span class="cat-post__photo"><img src="assets/img/cala.webp" width="764" height="955" alt="" loading="lazy" decoding="async" draggable="false"></span>
+            <span class="cat-post__text">
+              <span class="cat-post__copy"><span class="cat-post__title">Quiero empezar<br><strong>a bucear</strong></span><span class="cat-post__sub">Campamentos para Open Water<span class="sr-only">. Costa Brava, junio de 2027</span></span></span>
+              <span class="sello" aria-hidden="true">Jun<br>2027</span>
             </span>
           </a>
-          <a class="pc pc--pick" href="viajes/mar-rojo/" data-cat-open="mar-rojo">
-            <span class="pc__photo"><img class="pc__img" src="assets/img/mr-banco-1440.webp" width="1440" height="960" alt="" loading="lazy" decoding="async" draggable="false"></span>
-            <span class="pc__back">
-              <span class="pc__top"><span class="pc__name">Ya tengo<br><strong>el título.</strong></span><span class="sello" aria-hidden="true">Ago<br>2027</span></span>
-              <span class="pc__data"><span class="pc__datum"><span class="pc__val">Open Water</span><span class="pc__lab">Nivel mínimo</span></span><span class="pc__datum"><span class="pc__val">7 noches</span><span class="pc__lab">A bordo</span></span><span class="pc__datum"><span class="pc__val">3–4</span><span class="pc__lab">Buceos al día</span></span><span class="pc__datum"><span class="pc__val">990 €</span><span class="pc__lab">Desde</span></span></span>
-              <span class="pc__foot"><span class="pc__place">Mar Rojo, Egipto<span class="sr-only">, agosto de 2027</span></span><span class="pc__more"><span class="u">Ver el viaje</span><span class="mk mk--x" aria-hidden="true">↗</span></span></span>
+          <a class="cat-post" href="viajes/mar-rojo/" data-cat-open="mar-rojo">
+            <span class="cat-post__photo"><img src="assets/img/mr-banco-1440.webp" width="1440" height="960" alt="" loading="lazy" decoding="async" draggable="false"></span>
+            <span class="cat-post__text">
+              <span class="cat-post__copy"><span class="cat-post__title">Quiero seguir<br><strong>explorando</strong></span><span class="cat-post__sub">Viajes para buceadores certificados<span class="sr-only">. Mar Rojo, agosto de 2027</span></span></span>
+              <span class="sello" aria-hidden="true">Ago<br>2027</span>
             </span>
           </a>
         </div>
+        <p class="cat-pick__cal" aria-hidden="true">Calendario 2027</p>
       </div>
 
       <!-- Paso 2 · Costa Brava -->
