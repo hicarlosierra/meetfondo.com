@@ -269,8 +269,7 @@
 
   /* =======================================================================
      3. Viajes: catálogo en dos pasos (#viajes)
-        Paso 1: dos postales, una por punto de partida. Al pasar por una, el
-        fondo enseña la foto de su viaje. Al elegir, la pestaña de la izquierda
+        Paso 1: dos postales, una por punto de partida. Al elegir, la pestaña de la izquierda
         barre el módulo y deja la guía del destino (paso 2). El barrido lo hace
         el CSS a partir de data-step y .is-active.
         La URL guarda el destino (#viajes/mar-rojo); el botón atrás, «Volver»
@@ -327,16 +326,6 @@
     // Atrás/adelante: solo si cambia el paso del catálogo (volver desde #cartas u otra ancla no lo toca)
     addEventListener('popstate', () => { const key = keyOf(location.hash); if (key !== current) render(key, { focus: true, scroll: true }); });
     $$('[data-cat-goto]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(a.dataset.catGoto, a); }));
-
-    // Paso 1: al pasar por una postal, el fondo enseña la foto de su viaje
-    $$('[data-cat-open]', pick).forEach((card) => {
-      const on = () => { pick.dataset.peek = card.dataset.catOpen; };
-      const off = () => { delete pick.dataset.peek; };
-      card.addEventListener('pointerenter', (e) => { if (isMouse(e)) on(); });
-      card.addEventListener('pointerleave', off);
-      card.addEventListener('focus', on);
-      card.addEventListener('blur', off);
-    });
 
     // Entrada directa con #viajes/mar-rojo (sin el barrido)
     const first = keyOf(location.hash);

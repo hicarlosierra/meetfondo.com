@@ -2288,10 +2288,7 @@ html { scrollbar-gutter: stable; }
 .cat[data-step="2"] .cat-pick { transform: translateX(-14%); }
 .cat-pick__photo { position: absolute; inset: 0; overflow: hidden; }
 .cat-pick__photo::after { content: ""; position: absolute; inset: 0; background: rgb(25 25 25 / 0.32); }
-.cat-pick__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.7s var(--ease-out); }
-.cat-pick__img.is-base,
-.cat-pick[data-peek="costa-brava"] [data-cat-peek="costa-brava"],
-.cat-pick[data-peek="mar-rojo"] [data-cat-peek="mar-rojo"] { opacity: 1; }
+.cat-pick__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }   /* fondo fijo: no cambia al pasar por las postales */
 .cat-pick__title { position: relative; z-index: 1; font-weight: 400; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; }
 .cat-pick__title strong { display: block; font-weight: 700; }
 .cat-pick__cards { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 16px; }
@@ -2422,7 +2419,7 @@ html:not(.js) .cat-guide { display: none; }
 }
 .cat.is-instant *, .cat.is-instant .cat-guide { transition: none !important; }   /* entrada directa con #viajes/…: sin barrido */
 @media (prefers-reduced-motion: reduce) {
-  .cat-pick, .cat-guide, .cat-guide__stage, .cat-guide__stage > *, .cat-guide__rail, .cat-pick__img, .cat-post { transition: none; }
+  .cat-pick, .cat-guide, .cat-guide__stage, .cat-guide__stage > *, .cat-guide__rail, .cat-post { transition: none; }
   .cat[data-step="2"] .cat-pick { transform: none; }
   .cat[data-step="2"] .cat-guide.is-active .cat-stat, .cat[data-step="2"] .cat-guide.is-active .cat-map__coast, .cat[data-step="2"] .cat-guide.is-active .cat-map__route,
   .cat[data-step="2"] .cat-guide.is-active .cat-map__dot, .cat[data-step="2"] .cat-guide.is-active .cat-map__label, .cat[data-step="2"] .cat-guide.is-active .cat-guide__fine { animation: none; }
