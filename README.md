@@ -19,6 +19,7 @@ viajes/mar-rojo/index.html    Viaje para buceadores, vida a bordo (Mar Rojo, ago
 sobre-nosotros/index.html     Sobre nosotros
 cartas/index.html             Cartas desde el fondo: archivo de la newsletter
 cartas/<carta>/index.html     Una página de lectura por carta
+404.html                      Página de error: sale en cualquier dirección que no exista
 css/styles.css                Estilos de las tres páginas (mobile first; desktop desde 900 px)
 js/loader.js                  Loader («fondo» → ánfora → telón), solo en la home
 js/main.js                    Interacciones, sin dependencias
@@ -100,6 +101,16 @@ Publicadas (fase de pruebas):
 - #02 «Lo que se oye a veinte metros» (texto de relleno escrito en la misma línea), dic 2026, foto `nadador.webp`.
 
 **Publicar una carta nueva:** copia la carpeta de la última, cambia textos, fecha, número, foto y `og:*`; añade su tarjeta al principio de la rejilla del archivo (después de la azul) y en «Sigue leyendo» de las demás; sube el número y la fecha de la tarjeta azul («la próxima se está escribiendo») y el contador «Todas las cartas»; y cambia las dos tarjetas de la home por las dos últimas.
+
+## Página 404
+
+`404.html`, en la raíz. GitHub Pages la sirve sola en cualquier dirección que no exista (con estado 404), así que todas sus rutas van desde la raíz (`/css/…`, `/assets/…`): con rutas relativas fallaría en direcciones como `/viajes/loquesea/`. Es una página aparte: sus estilos y su script van dentro, no carga `main.js` y no toca `styles.css`.
+
+- **Idea.** Una sola pantalla azul, sin cabecera. Es un profundímetro a escala real: arriba del todo, la superficie; a la derecha, las marcas de 40 m («Límite del buceo recreativo»), 100, 200 y 300 m, a su altura real; abajo, a 404 m, el número gigante, que se hunde un 5 % como el wordmark del hero, con «metros» en pequeño y en Bold, a ras del borde de abajo.
+- **Texto.** «ERROR» encima; titular «Ups, bajaste **demasiado profundo.**»; debajo, «Parece que la página no funciona o te has quedado sin aire. Vuelve a la superficie y sigue desde ahí.»; y el enlace «Volver al inicio», subrayado y sin flecha.
+- **Siempre una pantalla.** Ocupa exactamente el alto visible (100svh) y nunca hace scroll. El número llena el hueco que queda (como mucho, la mitad del alto). En móvil en horizontal, texto a la izquierda y número a la derecha, sin las marcas.
+- **Volver al inicio.** Una cortina beige (la superficie) baja desde arriba hasta llenar la pantalla en 1,1 s y luego va a la home, que arranca también en beige con el loader. Sin JS o con «reducir movimiento», enlace normal.
+- Lleva `noindex` siempre.
 
 ## Escala tipográfica
 
