@@ -2598,3 +2598,7 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 .como .como__lead { font-style: italic; }
 @media (min-width: 900px) { .como .como__lead { text-align: right; } }
 @media (max-width: 899px) { .como .como__head { flex-direction: column; align-items: flex-start; gap: calc(12 * var(--zu)); } }
+
+/* Newsletter: primero el email y debajo, a la derecha, «Leer todas las cartas» (3 dic) */
+.news__side .news__all { align-self: flex-end; margin-top: calc(16 * var(--zu)); }
+@media (min-width: 900px) { .news__side .news__desc + .news__desc { margin-bottom: calc(32 * var(--zu)); } }   /* aire entre el texto y el email cuando no sobra alto */

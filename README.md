@@ -150,6 +150,10 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
 
+## Newsletter de la home (3 dic 2026)
+
+Primero el campo del email y debajo, alineado a la derecha, el enlace «Leer todas las cartas».
+
 ## Home sin «¿Te vienes?» (3 dic 2026)
 
 Quitada la sección «La primera historia de Fondo… ¿te vienes?» con sus cuatro acciones (Cuenta conmigo, Tengo alguna pregunta, Ya tengo el Open Water, Le interesa a un amigo). Después de «Cómo viajamos» va directamente «Cartas desde el fondo».
