@@ -150,11 +150,11 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
 
-## Catálogo en móvil a pantalla completa (3 dic 2026)
+## Catálogo en móvil (3 dic 2026)
 
-- El módulo mide el alto visible del móvil (100svh) en los dos pasos, con el hueco de la cabecera arriba. Al abrir o volver, la página encaja el módulo arriba del todo.
-- Paso 1: el titular arriba y las postales ocupan todo el alto que queda (más largas, con la foto al 50 %).
-- Paso 2: la guía cabe entera: barra, foto que se estira, nombre en una línea y «Descubre todos los detalles». Si la foto queda baja (menos de 440 px), el mapa se oculta para no pisar las cifras. La foto de la bahía (una vista entre dos paredes) se amplía cuando queda apaisada para que solo se vea el mar.
+- Paso 1 a pantalla completa (100svh): el titular arriba, con el hueco de la cabecera, y las postales ocupan todo el alto que queda (más largas, con la foto al 50 %).
+- Paso 2 como estaba: la guía con su alto natural y lo que no cabe se ve al bajar. Se probó ajustarla al alto de la pantalla (foto estirada, mapa oculto en móviles bajos) y no convenció.
+- Mientras se está en el paso 1, la guía escondida no pasa de una pantalla, para que el módulo mida eso y no quede hueco bajo las postales. Al abrir o volver, la página encaja el módulo arriba del todo.
 - Barrido: en móvil la guía entra con transform, pegada a la franja amarilla (la misma curva y el mismo recorrido). Antes se descubría con clip-path y en Safari la foto llegaba antes que la franja.
 
 ## Newsletter de la home (3 dic 2026)
