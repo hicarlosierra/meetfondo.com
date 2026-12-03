@@ -2333,11 +2333,9 @@ html { scrollbar-gutter: stable; }
   .cat-post.is-cursor .cat-cursor { display: block; }
 }
 
-.cat-post__right .mk { font-weight: 600; font-size: max(13px, calc(18 * var(--u))); line-height: 1; }
 @media (hover: hover) and (pointer: fine) {
   .cat-pick__cards:hover .cat-post:not(:hover) { opacity: 0.5; }
   .cat-post:hover .cat-post__title { color: var(--azul); }
-  .cat-post:hover .mk.mk--x { animation: mk-x 0.55s var(--ease-out); }
 }
 
 /* ---------- Paso 2 · Barrido ---------- */
@@ -2462,44 +2460,33 @@ html:not(.js) .cat-guide { display: none; }
    lista de cambios, para poder deshacer uno sin tocar el resto.
    ========================================================================= */
 
-/* 1 · Hover común de enlaces: el subrayado se redibuja de izquierda a derecha
-   y la flecha ↗ sale en diagonal y vuelve a entrar. El subrayado pasa a ser un
-   fondo (mismo grosor y altura que antes) para poder animarlo. */
-.u {
-  text-decoration: none; padding-bottom: 0.2em;
-  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 0.08em;
-}
-@keyframes u-wipe {
-  0%   { background-position: 100% 100%; background-size: 100% 0.08em; }
-  45%  { background-position: 100% 100%; background-size: 0 0.08em; }
-  46%  { background-position: 0 100%; background-size: 0 0.08em; }
-  100% { background-position: 0 100%; background-size: 100% 0.08em; }
-}
-@keyframes mk-x {
-  0%   { transform: none; opacity: 1; }
-  40%  { transform: translate(0.55em, -0.55em); opacity: 0; }
-  41%  { transform: translate(-0.55em, 0.55em); opacity: 0; }
-  100% { transform: none; opacity: 1; }
-}
+/* 1 · Enlaces (3 dic 2026, regla de Carlos; sustituye al hover del 2 dic)
+   · Cabecera, menú y footer: sin subrayar; al pasar, se subrayan.
+   · Cuerpo: subrayados; al pasar (o al pulsar en táctil) se apagan al 50 % y pierden el subrayado.
+     Las filas («Cuenta conmigo», «Me interesa»…) igual: su raya de abajo hace de subrayado.
+   · Flechas: solo «← Volver» y la ↗ de lo que te saca fuera de la web (compartir).
+     WhatsApp lleva su icono. Los enlaces a otras páginas de la web van sin flecha. */
+.u { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.35em; text-decoration-color: currentColor; transition: text-decoration-color 0.3s var(--ease-out); }
+a:has(.u), button:has(.u), .ccard__cta { transition: opacity 0.3s var(--ease-out); }
+.rowlink { transition: opacity 0.3s var(--ease-out), border-color 0.3s var(--ease-out); }
 @keyframes mk-wa { 0%, 100% { transform: none; } 30% { transform: rotate(-14deg) scale(1.08); } 65% { transform: rotate(6deg); } }
 @media (hover: hover) and (pointer: fine) {
-  a:hover .u, button:hover .u { animation: u-wipe 0.65s var(--ease-out); }
-  a:hover .mk.mk--x, a:hover .rowlink__arrow.mk--x { transform: none; animation: mk-x 0.55s var(--ease-out); }
+  a:hover .u, button:hover .u, .ccard:hover .u { text-decoration-color: transparent; }
+  a:has(.u):hover, button:has(.u):hover, .rowlink:hover,
+  .dentro__more:hover, .equipo .cta:hover, .vfaq__intro .cta:hover, .acomp__link:hover, .ccard:hover .ccard__cta { opacity: 0.5; }
+  .rowlink:hover { border-bottom-color: transparent; }
   a:hover .ico-wa { animation: mk-wa 0.6s var(--ease-out); }
-  /* Antes estos enlaces se apagaban de golpe al 60 % */
-  .dentro__more:hover, .equipo .cta:hover, .vfaq__intro .cta:hover, .acomp__link:hover { opacity: 1; }
 }
-/* Filas («Cuenta conmigo», «Me interesa»…): la línea se llena de azul de izquierda a derecha */
-.rowlink { position: relative; transition: color 0.35s var(--ease-out); }
-.rowlink::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--azul);
-  transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.55s var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  .rowlink:hover { color: var(--azul); }
-  .rowlink:hover::after { transform: scaleX(1); }
-}
-/* Menú del footer: subrayado que crece desde la izquierda (como el de la cabecera) */
+a:active .u, button:active .u { text-decoration-color: transparent; }
+a:has(.u):active, button:has(.u):active, .rowlink:active { opacity: 0.5; }
+.rowlink:active { border-bottom-color: transparent; }
+/* Cabecera: solo el subrayado al pasar (sin apagarse) */
+.site-header__nav a:hover, .site-header__next:hover, .site-header__lang:hover { opacity: 1; }
+/* Menú: sin subrayar; al pasar o pulsar, se subraya */
+.mmenu__name, .mmenu__next-text, .mmenu__social a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: transparent; transition: text-decoration-color 0.25s var(--ease-out); }
+.mmenu__nav a:hover .mmenu__name, .mmenu__nav a:active .mmenu__name, .mmenu__next:hover .mmenu__next-text, .mmenu__next:active .mmenu__next-text,
+.mmenu__social a:hover, .mmenu__social a:active { text-decoration-color: currentColor; }
+/* Footer: sin subrayar; al pasar, el subrayado crece desde la izquierda (como antes) */
 .fcol__links a, .footer__legal a {
   background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 0.08em; padding-bottom: 0.1em;
   transition: background-size 0.45s var(--ease-out);
@@ -2510,8 +2497,7 @@ html:not(.js) .cat-guide { display: none; }
 .acc__head:hover .acc__title, .ct__row:hover .ct__btn { text-decoration-color: currentColor; }
 .wl__submit { transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out); }
 @media (prefers-reduced-motion: reduce) {
-  a:hover .u, button:hover .u, a:hover .mk.mk--x, a:hover .rowlink__arrow.mk--x, a:hover .ico-wa { animation: none; }
-  .rowlink::after { transition: none; }
+  a:hover .ico-wa { animation: none; }
 }
 
 /* 2 · Sin eyebrows (ver HTML) */
