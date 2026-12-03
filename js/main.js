@@ -542,7 +542,7 @@
   /* =======================================================================
      6. Acordeón «Cómo viajamos»: una fila abierta cada vez.
      ======================================================================= */
-  $$('[data-accordion]').forEach((acc) => {
+  $$('[data-accordion]:not(.ct)').forEach((acc) => {   // «Cómo viajamos» va aparte (17)
     const items = $$('.acc__item', acc);
     items.forEach((item) => {
       const btn = $('.acc__head', item);
@@ -1076,23 +1076,91 @@
   });
 
   /* =======================================================================
-     17. Cómo viajamos (tabla): las filas pasan de gris a negro al bajar.
-         Se abren al pulsar (acordeón general, una abierta cada vez). La foto
-         ancha es fija.
+     17. Cómo viajamos: se despliega al bajar (3 dic 2026)
+         Escritorio, si la tabla cabe en pantalla: se queda fija (sticky) y cada
+         tramo de scroll abre la fila siguiente y cierra la anterior; .como__run
+         da el recorrido extra (esa es la «fricción»). Clic en una fila: baja o
+         sube hasta su tramo.
+         Móvil, pantallas bajas o movimiento reducido: cada fila se abre al
+         llegar al 72 % de la pantalla y se queda abierta; el clic la abre o la
+         cierra sin tocar las demás.
+         Las filas por las que ya has pasado van en negro; las que faltan, en gris.
      ======================================================================= */
   $$('[data-como]').forEach((sec) => {
     const acc = $('[data-accordion]', sec);
     const items = $$('.acc__item', acc);
+    const pin = $('.como__pin', sec);
+    const run = $('.como__run', sec);
+    const header = $('[data-header]');
+    const mqDesk = matchMedia('(min-width: 900px)');
+    if (!pin || !run) return;
     sec.classList.add('is-reveal');
-    let ticking = false;
+    let pinned = false, step = 300, current = -1, ticking = false;
+    const touched = new Set();
+    const setOpen = (it, on) => { it.classList.toggle('is-open', on); $('.acc__head', it).setAttribute('aria-expanded', String(on)); };
+    const openOnly = (i) => {
+      if (i === current) return;
+      current = i;
+      items.forEach((it, k) => { setOpen(it, k === i); it.classList.toggle('is-reached', k <= i); });
+    };
+    const pinTop = () => parseFloat(sec.style.getPropertyValue('--pin-top')) || 0;
+    // Cuánto llevas bajado desde que la tabla se quedó fija (negativo: aún no ha llegado)
+    const scrolled = () => pinTop() - (run.getBoundingClientRect().top - pin.offsetHeight);
+
+    const measure = () => {
+      const was = items.map((it) => it.classList.contains('is-open'));
+      sec.classList.add('is-measuring');
+      sec.classList.remove('is-pinned');
+      let h = 0;
+      items.forEach((_, i) => { items.forEach((it, k) => it.classList.toggle('is-open', k === i)); h = Math.max(h, pin.offsetHeight); });
+      items.forEach((it, k) => it.classList.toggle('is-open', was[k]));
+      void pin.offsetHeight;
+      sec.classList.remove('is-measuring');
+      const vh = innerHeight, headH = header ? header.offsetHeight : 0;
+      pinned = mqDesk.matches && !mqReduce.matches && h + 32 <= vh;
+      if (pinned) {
+        const top = h + headH + 32 <= vh ? headH + (vh - headH - h) / 2 : (vh - h) / 2;
+        step = Math.round(Math.min(400, Math.max(240, vh * 0.36)));
+        sec.style.setProperty('--pin-top', `${Math.round(top)}px`);
+        sec.style.setProperty('--run', `${Math.round(step * (items.length - 0.4))}px`);
+        current = -1;
+        openOnly(Math.max(0, was.indexOf(true)));
+      }
+      sec.classList.toggle('is-pinned', pinned);
+      onScroll();
+    };
+
     const onScroll = () => {
       ticking = false;
+      if (pinned) { openOnly(Math.min(items.length - 1, Math.max(0, Math.floor(scrolled() / step)))); return; }
+      const line = innerHeight * 0.72;
       const all = sec.getBoundingClientRect().bottom <= innerHeight + 4;
-      items.forEach((it) => it.classList.toggle('is-reached', all || it.getBoundingClientRect().top < innerHeight * 0.88));
+      items.forEach((it) => {
+        if (it.classList.contains('is-reached') || !(all || it.getBoundingClientRect().top < line)) return;
+        it.classList.add('is-reached');
+        if (!touched.has(it)) setOpen(it, true);
+      });
     };
+
+    items.forEach((it, i) => {
+      $('.acc__head', it).addEventListener('click', () => {
+        if (pinned) {
+          if (i !== current) scrollTo({ top: scrollY - scrolled() + (i + 0.35) * step, behavior: smooth() });
+          return;
+        }
+        touched.add(it);
+        it.classList.add('is-reached');
+        setOpen(it, !it.classList.contains('is-open'));
+      });
+    });
+
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-    addEventListener('resize', onScroll);
-    onScroll();
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 150); });
+    mqDesk.addEventListener('change', measure);
+    mqReduce.addEventListener('change', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    addEventListener('load', measure);
+    measure();
   });
 
   /* =======================================================================

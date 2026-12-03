@@ -2589,3 +2589,36 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 .site-header__nav a, .site-header__next, .site-header__lang { min-height: 44px; }
 .vbtn { min-height: 44px; }
 .field__send { min-width: 44px; min-height: 44px; }
+
+/* =========================================================================
+   Cómo viajamos: se despliega al bajar (3 dic 2026)
+   Escritorio (si la tabla cabe en pantalla): la tabla se queda fija mientras
+   bajas y cada tramo de scroll abre la fila siguiente y cierra la anterior
+   (js/main.js, 17). El recorrido extra lo da .como__run (--run).
+   Móvil y pantallas bajas: cada fila se abre al llegar a ella y se queda abierta.
+   En los dos casos el texto se despliega con la altura animada, no de golpe, y la
+   foto crece (escritorio) o se funde (móvil) al mismo ritmo.
+   ========================================================================= */
+.como { overflow-anchor: none; }
+.como__run { display: none; }
+.como.is-pinned .como__pin { position: sticky; top: var(--pin-top, 0px); }
+.como.is-pinned .como__run { display: block; height: var(--run, 0px); }
+
+.ct .ct__txt, .ct .ct__row.is-open .ct__txt { display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows 0.6s var(--ease-out), opacity 0.3s linear, margin-top 0.6s var(--ease-out); }
+.ct .ct__row.is-open .ct__txt { grid-template-rows: 1fr; opacity: 1;
+  transition: grid-template-rows 0.6s var(--ease-out), opacity 0.45s linear 0.15s, margin-top 0.6s var(--ease-out); }
+.ct__in { min-height: 0; overflow: hidden; }
+.ct .ct__row .ct__p { display: block; }
+.ct__rest { display: inline; }
+.ct .ct__row { transition: background-color 0.5s var(--ease-out); }
+.ct__thumb img { transition: width 0.6s var(--ease-out), height 0.6s var(--ease-out), opacity 0.4s linear; }
+@media (max-width: 899px) {
+  .ct .ct__row { transition: background-color 0.5s var(--ease-out), grid-template-columns 0.6s var(--ease-out), column-gap 0.6s var(--ease-out), padding 0.6s var(--ease-out); }
+  .ct .ct__row .ct__txt { margin-top: 0; }
+  .ct .ct__row.is-open .ct__txt { margin-top: calc(16 * var(--zu)); }
+  .ct__row.is-open .ct__thumb { display: block; overflow: hidden; }
+  .ct__row.is-open .ct__thumb img { opacity: 0; }
+}
+.como.is-measuring .ct__row, .como.is-measuring .ct__row * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .ct .ct__row, .ct .ct__row * { transition: none !important; } }

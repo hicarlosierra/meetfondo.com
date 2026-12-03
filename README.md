@@ -150,6 +150,14 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
 
+## Cómo viajamos: se despliega al bajar (3 dic 2026)
+
+- Escritorio, si la tabla cabe en la pantalla (1366 × 768 y más): la tabla se queda fija (sticky, centrada bajo la cabecera) y cada tramo de scroll (36 % del alto de pantalla, entre 240 y 400 px) abre la fila siguiente y cierra la anterior. Ese recorrido extra lo da `.como__run` y es la «fricción». Pulsar una fila te lleva a su tramo.
+- Móvil, pantallas bajas (1280 × 720) o movimiento reducido: cada fila se abre al llegar al 72 % de la pantalla y se queda abierta. Al pulsar, se abre o se cierra solo esa.
+- El texto se despliega con la altura animada (0,6 s) y la foto crece al mismo ritmo; en móvil la miniatura se funde.
+- Las filas por las que ya has pasado van en negro y las que faltan en gris.
+- js/main.js §17; CSS al final de styles.css. El acordeón general (§6) ya no toca esta tabla.
+
 ## Botones y enlaces (3 dic 2026)
 
 Auditoría de todos los elementos clicables. Regla de base: los enlaces llevan a otro sitio, los botones hacen algo, y cada bloque tiene como mucho una acción principal.
