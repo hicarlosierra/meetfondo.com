@@ -2287,7 +2287,7 @@ html { scrollbar-gutter: stable; }
   transition: transform var(--sweep) var(--sweep-ease); }
 .cat[data-step="2"] .cat-pick { transform: translateX(-14%); }
 .cat-pick__photo { position: absolute; inset: 0; overflow: hidden; }
-.cat-pick__photo::after { content: ""; position: absolute; inset: 0; background: rgb(25 25 25 / 0.32); }
+.cat-pick__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 18 28 / 0.62), rgb(10 18 28 / 0.42) 55%, rgb(10 18 28 / 0.5)); }
 .cat-pick__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }   /* fondo fijo: no cambia al pasar por las postales */
 .cat-pick__title { position: relative; z-index: 1; padding: 0 var(--pad-x); font-weight: 400; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; }
 .cat-pick__title strong { display: block; font-weight: 700; }
