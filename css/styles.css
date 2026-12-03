@@ -2287,9 +2287,10 @@ html { scrollbar-gutter: stable; }
   transition: transform var(--sweep) var(--sweep-ease); }
 .cat[data-step="2"] .cat-pick { transform: translateX(-14%); }
 .cat-pick__photo { position: absolute; inset: 0; overflow: hidden; }
-.cat-pick__photo::after { content: ""; position: absolute; inset: 0; background: rgb(25 25 25 / 0.5); }
+.cat-pick__photo::after { content: ""; position: absolute; inset: 0; background: rgb(25 25 25 / 0.32); }
 .cat-pick__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.7s var(--ease-out); }
 .cat-pick__img.is-base,
+.cat-pick[data-peek="costa-brava"] [data-cat-peek="costa-brava"],
 .cat-pick[data-peek="mar-rojo"] [data-cat-peek="mar-rojo"] { opacity: 1; }
 .cat-pick__title { position: relative; z-index: 1; font-weight: 400; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; }
 .cat-pick__title strong { display: block; font-weight: 700; }
