@@ -22,7 +22,10 @@
                Vacío: el formulario se valida y da las gracias, pero no envía nada. */
   const FONDO = {
     whatsapp: '', formEndpoint: '',
-    // Sonidos desde el fondo: audio propio que suena al pulsar el vinilo (ruta desde la raíz)
+    // Sonidos desde el fondo: false lo deja en pausa (oculto, sin vinilo ni ficha) mientras se hacen pruebas.
+    // Todo el código, el audio y el HTML siguen ahí: ponlo en true para recuperarlo tal cual (3 dic 2026).
+    sonidos: false,
+    // Audio propio que suena al pulsar el vinilo (ruta desde la raíz)
     audio: '/assets/audio/sonidos-desde-el-fondo.mp3',
     // Playlist de «Sonidos desde el fondo» (enlace de Spotify). Vacío: avisa de que está pendiente.
     playlist: '',
@@ -1063,7 +1066,7 @@
      ======================================================================= */
   (() => {
     const box = $('[data-header] [data-sonido]');
-    if (!box || !FONDO.audio) return;
+    if (!box || !FONDO.sonidos || !FONDO.audio) return;   // en pausa: el botón se queda oculto (sin .has-sonido)
     const btn = box;
     const header = $('[data-header]');
     const spin = $('[data-spin]', box);

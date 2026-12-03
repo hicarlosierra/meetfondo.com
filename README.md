@@ -164,6 +164,8 @@ Checklist de @koppkev aplicado a toda la web (sin modo oscuro). En `styles.css`,
 
 ## Pendiente
 
+- Sonidos desde el fondo (el vinilo): en pausa desde el 3 dic 2026 mientras se hacen pruebas. Está oculto, no borrado: para recuperarlo, `sonidos: true` en los ajustes del principio de `js/main.js`.
+
 Los enlaces pendientes muestran un aviso «Pendiente» al pulsarlos.
 
 - Conectar el formulario de la lista de espera (`formEndpoint` en `main.js`) y los de newsletter (home, footer y tarjeta azul de las cartas).
