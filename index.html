@@ -46,7 +46,7 @@
   <link rel="icon" href="assets/favicon.svg?v=fe84fd92" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest?v=fe84fd92">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=fe84fd92">
-  <link rel="stylesheet" href="css/styles.css?v=5e036253">
+  <link rel="stylesheet" href="css/styles.css?v=8887081a">
   <script>
     /* Antes del primer pintado: decide si se ve el loader.
        ONCE = true lo enseña en la primera visita de cada sesión y cada vez que se recarga la página
@@ -244,10 +244,10 @@
   </section>
 
   <!-- ============ 03 · Viajes: catálogo en dos pasos (3 dic 2026) ============
-       Paso 1: dos postales en vertical, en amarillo, una al lado de otra, sobre una foto a sangre:
-       «Quiero empezar a bucear» (campamentos para Open Water) y «Quiero seguir
-       explorando» (viajes para buceadores certificados). Al pasar por una, la otra
-       se apaga; el fondo se queda quieto.
+       Paso 1: dos postales de papel, una al lado de otra, sobre el mar a sangre. Cada una
+       con su foto y, en el dorso, tres niveles de mensaje: el título («Quiero empezar
+       a bucear.»), la nota en azul («Porque…») y la «dirección» en mayúsculas (el tipo
+       de viaje y dónde). Al pasar por una, la otra se apaga; el fondo se queda quieto.
        Paso 2: la guía del destino (la de antes: foto alta, datos y mapa en blanco
        sobre la foto grande, nombre grande y «Descubre todos los detalles»). Entra con
        un barrido: la pestaña de la izquierda llega desde la derecha, barre el módulo
@@ -266,16 +266,24 @@
         <div class="cat-pick__cards">
           <a class="cat-post" href="viajes/costa-brava/" data-cat-open="costa-brava">
             <span class="cat-post__photo"><img src="assets/img/cala.webp" width="764" height="955" alt="" loading="lazy" decoding="async" draggable="false"></span>
-            <span class="cat-post__text">
-              <span class="cat-post__copy"><span class="cat-post__title">Quiero empezar<br><strong>a bucear</strong></span><span class="cat-post__sub">Campamentos para Open Water<span class="sr-only">. Costa Brava, junio de 2027</span></span></span>
-              <span class="sello" aria-hidden="true">Jun<br>2027</span>
+            <span class="cat-post__back">
+              <span class="cat-post__left">
+                <span class="cat-post__title">Quiero empezar<br><strong>a bucear.</strong></span>
+                <span class="cat-post__note">Porque la primera vez no puede ser con cualquiera.</span>
+                <span class="cat-post__addr">Campamentos Open Water en el Mediterráneo.<span class="sr-only"> Costa Brava, junio de 2027.</span></span>
+              </span>
+              <span class="cat-post__right"><span class="mk mk--x" aria-hidden="true">↗</span></span>
             </span>
           </a>
           <a class="cat-post" href="viajes/mar-rojo/" data-cat-open="mar-rojo">
-            <span class="cat-post__photo"><img src="assets/img/mr-banco-1440.webp" width="1440" height="960" alt="" loading="lazy" decoding="async" draggable="false"></span>
-            <span class="cat-post__text">
-              <span class="cat-post__copy"><span class="cat-post__title">Quiero seguir<br><strong>explorando</strong></span><span class="cat-post__sub">Viajes para buceadores certificados<span class="sr-only">. Mar Rojo, agosto de 2027</span></span></span>
-              <span class="sello" aria-hidden="true">Ago<br>2027</span>
+            <span class="cat-post__photo"><img src="assets/img/mr-hero-1440.webp" width="1440" height="1152" alt="" loading="lazy" decoding="async" draggable="false"></span>
+            <span class="cat-post__back">
+              <span class="cat-post__left">
+                <span class="cat-post__title">Quiero seguir<br><strong>explorando.</strong></span>
+                <span class="cat-post__note">Porque cuando ya sabes bucear, empieza lo bueno.</span>
+                <span class="cat-post__addr">Viajes para buceadores certificados en el Mar Rojo.<span class="sr-only"> Mar Rojo, agosto de 2027.</span></span>
+              </span>
+              <span class="cat-post__right"><span class="mk mk--x" aria-hidden="true">↗</span></span>
             </span>
           </a>
         </div>
