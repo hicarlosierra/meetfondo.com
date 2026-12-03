@@ -2314,7 +2314,7 @@ html { scrollbar-gutter: stable; }
 
 /* El sello: con ratón, el puntero se convierte en el isotipo a dos tintas al pasar por una
    postal (.cat-cursor, lo mueve js/main.js). Al pulsar, el sello se queda marcado donde
-   estaba (.cat-print: golpe y matasellos de líneas onduladas) y arranca el barrido.
+   estaba (.cat-print: el golpe) y arranca el barrido.
    En táctil o con teclado, el sello cae sobre la postal (.cat-print.is-drop). */
 .cat-post { position: relative; }
 .cat-cursor, .cat-print { position: absolute; left: 0; top: 0; z-index: 3; width: calc(84 * var(--u)); aspect-ratio: 384 / 416; color: var(--azul); pointer-events: none; }
@@ -2324,12 +2324,9 @@ html { scrollbar-gutter: stable; }
 .cat-print { transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)); }
 .cat-print .cat-iso { animation: sello-golpe 0.42s cubic-bezier(0.3, 0, 0.2, 1) both; }
 .cat-print.is-drop .cat-iso { animation: sello-cae 0.55s cubic-bezier(0.3, 0, 0.2, 1) both; }
-.cat-print__mark { position: absolute; z-index: 2; top: 34%; right: 38%; width: calc(112 * var(--u)); height: auto; opacity: 0; animation: sello-marca 0.3s var(--ease-out) 0.14s both; }
-.cat-print.is-drop .cat-print__mark { animation-delay: 0.24s; }
 .cat-post.is-stamping { animation: postal-golpe 0.42s linear both; }
 @keyframes sello-golpe { 0% { transform: scale(1.12); } 34% { transform: scale(0.86); } 62% { transform: scale(1.05); } 100% { transform: none; } }
 @keyframes sello-cae { 0% { opacity: 0; transform: translateY(-14%) scale(1.5); } 40% { opacity: 1; transform: scale(0.86); } 66% { transform: scale(1.05); } 100% { transform: none; } }
-@keyframes sello-marca { from { opacity: 1; clip-path: inset(0 0 0 100%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 @keyframes postal-golpe { 0%, 20% { transform: none; } 32% { transform: scale(0.985); } 100% { transform: none; } }
 @media (hover: hover) and (pointer: fine) {
   .js .cat-post { cursor: none; }
@@ -2453,8 +2450,7 @@ html:not(.js) .cat-guide { display: none; }
 .cat.is-instant *, .cat.is-instant .cat-guide { transition: none !important; }   /* entrada directa con #viajes/…: sin barrido */
 @media (prefers-reduced-motion: reduce) {
   .cat-pick, .cat-guide, .cat-guide__stage, .cat-guide__stage > *, .cat-guide__rail, .cat-post { transition: none; }
-  .cat-post.is-stamping, .cat-print .cat-iso, .cat-print__mark { animation: none; }
-  .cat-print__mark { opacity: 1; }
+  .cat-post.is-stamping, .cat-print .cat-iso { animation: none; }
   .cat[data-step="2"] .cat-pick { transform: none; }
   .cat[data-step="2"] .cat-guide.is-active .cat-stat, .cat[data-step="2"] .cat-guide.is-active .cat-map__coast, .cat[data-step="2"] .cat-guide.is-active .cat-map__route,
   .cat[data-step="2"] .cat-guide.is-active .cat-map__dot, .cat[data-step="2"] .cat-guide.is-active .cat-map__label, .cat[data-step="2"] .cat-guide.is-active .cat-guide__fine { animation: none; }

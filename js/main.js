@@ -326,10 +326,8 @@
     };
 
     // El sello: con ratón, el puntero se convierte en el isotipo al pasar por una postal. Al pulsar,
-    // el sello se queda marcado donde estaba (golpe y matasellos, en el CSS) y después arranca el barrido.
+    // el sello se queda marcado donde estaba (el golpe, en el CSS) y después arranca el barrido.
     // En táctil o con teclado, el sello cae sobre la postal (donde se tocó, o arriba a la derecha).
-    const MARK = '<svg class="cat-print__mark" viewBox="0 0 124 50" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false">'
-      + [10, 20, 30, 40].map((y) => `<path d="M2 ${y} q 6 -5 12 0${' t 12 0'.repeat(9)}"/>`).join('') + '</svg>';
     let stamping = false;
     const at = (el, x, y) => { el.style.setProperty('--x', `${x}px`); el.style.setProperty('--y', `${y}px`); };
     $$('.cat-post', pick).forEach((card) => {
@@ -355,7 +353,7 @@
       const print = document.createElement('span');
       print.className = `cat-print${mouse ? '' : ' is-drop'}`;
       print.setAttribute('aria-hidden', 'true');
-      print.innerHTML = MARK + $('.cat-iso', card).outerHTML;
+      print.innerHTML = $('.cat-iso', card).outerHTML;
       at(print, x, y);
       card.append(print);
       card.classList.add('is-stamping');
