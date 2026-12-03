@@ -348,7 +348,7 @@
       const mouse = card.classList.contains('is-cursor');
       let x, y;
       if (e.detail > 0 && (e.clientX || e.clientY)) { x = e.clientX - r.left; y = e.clientY - r.top; }
-      else { x = r.width * 0.78; y = r.height * 0.64; }   // sin puntero (teclado): el sello cae a la derecha del titular
+      else { x = r.width * 0.83; y = r.height * 0.7; }   // sin puntero (teclado): el sello cae en la columna derecha de la postal
       card.classList.remove('is-cursor');
       const print = document.createElement('span');
       print.className = `cat-print${mouse ? '' : ' is-drop'}`;
@@ -1076,87 +1076,106 @@
   });
 
   /* =======================================================================
-     17. Cómo viajamos: se despliega al bajar (3 dic 2026)
-         Escritorio, si la tabla cabe en pantalla: se queda fija (sticky) y cada
-         tramo de scroll abre la fila siguiente y cierra la anterior; .como__run
-         da el recorrido extra (esa es la «fricción»). Clic en una fila: baja o
-         sube hasta su tramo.
-         Móvil, pantallas bajas o movimiento reducido: cada fila se abre al
-         llegar al 72 % de la pantalla y se queda abierta; el clic la abre o la
-         cierra sin tocar las demás.
-         Las filas por las que ya has pasado van en negro; las que faltan, en gris.
+     17. Cómo viajamos: se navega al bajar (3 dic 2026, v2)
+         La caja .como__pin se queda fija a pantalla completa (sticky) y la lista
+         (.como__track) se desliza para que la fila abierta quede en el centro de
+         la pantalla. Cada tramo de scroll abre la fila siguiente y cierra la
+         anterior. La fricción: al soltar el scroll dentro del recorrido, la
+         página se asienta suave en el centro de la fila siguiente en la
+         dirección en la que ibas (un gesto, una fila), o vuelve a la actual si
+         apenas te moviste. Antes de la primera y después de la última no
+         frena, para poder salir. .como__run da el recorrido (n × tramo).
+         Clic o foco con teclado en una fila: te lleva a su tramo.
+         Con movimiento reducido, o si la fila abierta no cabe en la pantalla
+         (móvil en horizontal), vuelve a ser un acordeón normal de una en una.
      ======================================================================= */
   $$('[data-como]').forEach((sec) => {
     const acc = $('[data-accordion]', sec);
     const items = $$('.acc__item', acc);
-    const pin = $('.como__pin', sec);
-    const run = $('.como__run', sec);
-    const header = $('[data-header]');
-    const mqDesk = matchMedia('(min-width: 900px)');
-    if (!pin || !run) return;
+    const pin = $('.como__pin', sec), track = $('.como__track', sec), run = $('.como__run', sec);
+    if (!pin || !track || !run) return;
     sec.classList.add('is-reveal');
-    let pinned = false, step = 300, current = -1, ticking = false;
-    const touched = new Set();
-    const setOpen = (it, on) => { it.classList.toggle('is-open', on); $('.acc__head', it).setAttribute('aria-expanded', String(on)); };
+    let on = false, step = 300, current = -1, ticking = false, centers = [], settleT = 0, touching = false;
+    const setOpen = (it, v) => { it.classList.toggle('is-open', v); $('.acc__head', it).setAttribute('aria-expanded', String(v)); };
+    const place = () => { track.style.transform = on && current >= 0 ? `translate3d(0, ${Math.round(pin.clientHeight / 2 - centers[current])}px, 0)` : ''; };
     const openOnly = (i) => {
       if (i === current) return;
       current = i;
-      items.forEach((it, k) => { setOpen(it, k === i); it.classList.toggle('is-reached', k <= i); });
+      items.forEach((it, k) => { setOpen(it, k === i); it.classList.toggle('is-reached', !on || k <= i); });
+      sec.classList.toggle('is-past-first', on && i > 0);
+      place();
     };
-    const pinTop = () => parseFloat(sec.style.getPropertyValue('--pin-top')) || 0;
-    // Cuánto llevas bajado desde que la tabla se quedó fija (negativo: aún no ha llegado)
-    const scrolled = () => pinTop() - (run.getBoundingClientRect().top - pin.offsetHeight);
+    // Cuánto llevas bajado desde que la caja se quedó fija arriba (negativo: aún no ha llegado)
+    const scrolled = () => pin.offsetHeight - run.getBoundingClientRect().top;
+    const goTo = (i) => scrollTo({ top: scrollY - scrolled() + (i + 0.5) * step, behavior: smooth() });
 
     const measure = () => {
-      const was = items.map((it) => it.classList.contains('is-open'));
+      const keep = current >= 0 ? current : Math.max(0, items.findIndex((it) => it.classList.contains('is-open')));
       sec.classList.add('is-measuring');
-      sec.classList.remove('is-pinned');
-      let h = 0;
-      items.forEach((_, i) => { items.forEach((it, k) => it.classList.toggle('is-open', k === i)); h = Math.max(h, pin.offsetHeight); });
-      items.forEach((it, k) => it.classList.toggle('is-open', was[k]));
-      void pin.offsetHeight;
+      sec.classList.add('is-scrolly');
+      track.style.transform = 'none';
+      const tTop = track.getBoundingClientRect().top;
+      let tallest = 0;
+      centers = items.map((_, i) => {
+        items.forEach((it, k) => it.classList.toggle('is-open', k === i));
+        const r = items[i].getBoundingClientRect();
+        tallest = Math.max(tallest, r.height);
+        return r.top - tTop + r.height / 2;
+      });
+      const vh = pin.clientHeight;
+      on = !mqReduce.matches && tallest <= vh * 0.86;
+      sec.classList.toggle('is-scrolly', on);
+      step = Math.round(Math.min(380, Math.max(240, vh * 0.4)));
+      run.style.height = on ? `${step * items.length}px` : '';
+      current = -1;
+      openOnly(keep);
+      void track.offsetHeight;
       sec.classList.remove('is-measuring');
-      const vh = innerHeight, headH = header ? header.offsetHeight : 0;
-      pinned = mqDesk.matches && !mqReduce.matches && h + 32 <= vh;
-      if (pinned) {
-        const top = h + headH + 32 <= vh ? headH + (vh - headH - h) / 2 : (vh - h) / 2;
-        step = Math.round(Math.min(400, Math.max(240, vh * 0.36)));
-        sec.style.setProperty('--pin-top', `${Math.round(top)}px`);
-        sec.style.setProperty('--run', `${Math.round(step * (items.length - 0.4))}px`);
-        current = -1;
-        openOnly(Math.max(0, was.indexOf(true)));
-      }
-      sec.classList.toggle('is-pinned', pinned);
       onScroll();
     };
 
     const onScroll = () => {
       ticking = false;
-      if (pinned) { openOnly(Math.min(items.length - 1, Math.max(0, Math.floor(scrolled() / step)))); return; }
-      const line = innerHeight * 0.72;
-      const all = sec.getBoundingClientRect().bottom <= innerHeight + 4;
-      items.forEach((it) => {
-        if (it.classList.contains('is-reached') || !(all || it.getBoundingClientRect().top < line)) return;
-        it.classList.add('is-reached');
-        if (!touched.has(it)) setOpen(it, true);
-      });
+      if (on) openOnly(Math.min(items.length - 1, Math.max(0, Math.floor(scrolled() / step))));
     };
 
+    // Asentar: un gesto, una fila (ver arriba). «d» es cuánto te has movido desde la última
+    // vez que la página estuvo quieta, así se sabe hacia dónde ibas.
+    let restY = scrollY, startY = scrollY, idle = true;
+    const settle = () => {
+      idle = true;
+      restY = scrollY;
+      if (!on || touching || mqReduce.matches) return;
+      const s = scrolled(), n = items.length, pos = s / step - 0.5;   // pos = k en el centro de la fila k
+      if (pos < -0.5 || pos > n - 0.5) return;                         // fuera del recorrido: libre
+      const d = scrollY - startY;
+      let t = Math.round(pos);
+      if (d > 32) t = Math.floor(pos) + 1;
+      else if (d < -32) t = Math.ceil(pos) - 1;
+      if (t > n - 1 || t < 0) return;                                 // pasada la última o antes de la primera: sales
+      const target = scrollY - s + (t + 0.5) * step;
+      restY = target;
+      if (Math.abs(target - scrollY) > 2) scrollTo({ top: target, behavior: 'smooth' });
+    };
+    addEventListener('scroll', () => {
+      if (idle) { idle = false; startY = restY; }
+      clearTimeout(settleT); settleT = setTimeout(settle, 170);
+    }, { passive: true });
+    addEventListener('touchstart', () => { touching = true; clearTimeout(settleT); }, { passive: true });
+    addEventListener('touchend', () => { touching = false; clearTimeout(settleT); settleT = setTimeout(settle, 220); }, { passive: true });
+
     items.forEach((it, i) => {
-      $('.acc__head', it).addEventListener('click', () => {
-        if (pinned) {
-          if (i !== current) scrollTo({ top: scrollY - scrolled() + (i + 0.35) * step, behavior: smooth() });
-          return;
-        }
-        touched.add(it);
-        it.classList.add('is-reached');
-        setOpen(it, !it.classList.contains('is-open'));
+      const btn = $('.acc__head', it);
+      btn.addEventListener('click', () => {
+        if (on) { if (i !== current) goTo(i); return; }
+        if (i === current) { setOpen(it, false); current = -1; return; }
+        openOnly(i);
       });
+      btn.addEventListener('focus', () => { if (on && i !== current && btn.matches(':focus-visible')) goTo(i); });
     });
 
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 150); });
-    mqDesk.addEventListener('change', measure);
     mqReduce.addEventListener('change', measure);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     addEventListener('load', measure);
