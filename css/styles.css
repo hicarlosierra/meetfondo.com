@@ -305,14 +305,6 @@ html:not(.js) .site-header__menu { display: none; }   /* sin JS se queda el men�
 .tevienes { padding: max(calc(48 * var(--zw)), min(48px, calc(49.7829px - 0.4571vw))) var(--pad-x); padding: max(calc(48 * var(--zw)), min(48px, calc(49.7829px - 0.4571cqi))) var(--pad-x); }
 .tevienes__text { max-width: calc(1028 * var(--zu)); font-weight: 400; font-size: var(--t-titulo); line-height: 1.12; letter-spacing: -0.015em; }
 .tevienes__links { margin-top: clamp(32px, max(calc(27.84px + 1.0667vw), 3vw), calc(48 * var(--zw))); margin-top: clamp(32px, max(calc(27.84px + 1.0667cqi), 3cqi), calc(48 * var(--zw))); }
-.rowlink {
-  display: flex; justify-content: space-between; align-items: center; gap: calc(16 * var(--zu)); width: 100%; min-height: clamp(64px, max(calc(63.7029px + 0.0762vw), 4.5vw), calc(72 * var(--zw))); min-height: clamp(64px, max(calc(63.7029px + 0.0762cqi), 4.5cqi), calc(72 * var(--zw))); text-align: left;
-  border-bottom: 1px solid currentColor; font-weight: 500; font-size: clamp(18px, max(calc(16.6629px + 0.3429vw), 1.5vw), calc(24 * var(--zw))); font-size: clamp(18px, max(calc(16.6629px + 0.3429cqi), 1.5cqi), calc(24 * var(--zw))); line-height: 1.2; letter-spacing: -0.015em; text-transform: uppercase;
-}
-.rowlink__arrow { flex: none; text-transform: none; letter-spacing: 0; }
-@media (min-width: 900px) {
-  .rowlinks { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--g); }
-}
 
 /* =========================================================================
    08 · Newsletter
@@ -726,7 +718,6 @@ html.is-loading .hero__title { transform: translateY(18%); }
 .acomp__label { font-weight: 600; font-size: max(12px, calc(12 * var(--zu))); line-height: calc(15 * var(--zu)); letter-spacing: 0.08em; }
 .acomp__title { margin-top: calc(13 * var(--zu)); max-width: 10em; font-weight: 500; font-size: var(--t-titulo); line-height: 1; letter-spacing: -0.035em; }
 .acomp__text { margin: calc(20 * var(--zu)) 0 calc(44 * var(--zu)); font-size: calc(16 * var(--zu)); line-height: 1.5; }
-.acomp__link { display: flex; align-items: center; gap: 0.3em; margin-top: auto; padding-top: calc(20 * var(--zu)); border-top: 1px solid var(--negro); font-size: clamp(20px, max(calc(19.4057px + 0.1524vw), 1.5vw), calc(24 * var(--zw))); font-size: clamp(20px, max(calc(19.4057px + 0.1524cqi), 1.5cqi), calc(24 * var(--zw))); line-height: 1; letter-spacing: -0.035em; }
 .vficha__photo { margin: 0; display: flex; flex-direction: column; }
 .vficha__photo img { width: 100%; aspect-ratio: 332 / 529; object-fit: cover; border-radius: var(--r); }
 .vficha__photo figcaption { margin-top: calc(16 * var(--zu)); font-size: calc(16 * var(--zu)); line-height: 1.4; }
@@ -760,7 +751,6 @@ html.is-loading .hero__title { transform: translateY(18%); }
    WhatsApp con la pregunta escrita. */
 .vfaq { display: grid; row-gap: calc(32 * var(--zu)); padding: clamp(56px, max(calc(44.7086px + 2.8952vw), 6vw), calc(96 * var(--zw))) var(--pad-x); padding: clamp(56px, max(calc(44.7086px + 2.8952cqi), 6cqi), calc(96 * var(--zw))) var(--pad-x); background: var(--azul); color: var(--beige); }
 .vfaq__title { font-weight: 500; font-size: clamp(32px, max(calc(27.84px + 1.0667vw), 3vw), calc(48 * var(--zw))); font-size: clamp(32px, max(calc(27.84px + 1.0667cqi), 3cqi), calc(48 * var(--zw))); line-height: 1.04; letter-spacing: -0.03em; }
-.vfaq__intro .cta { margin-top: clamp(16px, max(calc(13.92px + 0.5333vw), 1.5vw), calc(24 * var(--zw))); margin-top: clamp(16px, max(calc(13.92px + 0.5333cqi), 1.5cqi), calc(24 * var(--zw))); }
 .vfaq ::selection { background: var(--beige); color: var(--azul); }
 .acc--faq { border: 0; }
 .acc--faq .acc__item { border-top: 0; border-bottom: 1px solid var(--beige); }
@@ -1015,8 +1005,6 @@ html.wl-open { overflow: hidden; }   /* solo en <html>: en <body> la sección de
 .tevienes { padding: calc(48 * var(--zu)) var(--pad-x) clamp(48px, max(calc(44.4343px + 0.9143vw), 4vw), calc(64 * var(--zw))); padding: calc(48 * var(--zu)) var(--pad-x) clamp(48px, max(calc(44.4343px + 0.9143cqi), 4cqi), calc(64 * var(--zw))); }
 .tevienes__text { max-width: calc(1232 * var(--zu)); font-size: clamp(22px, max(calc(19.4743px + 0.6476vw), 2vw), calc(32 * var(--zw))); font-size: clamp(22px, max(calc(19.4743px + 0.6476cqi), 2cqi), calc(32 * var(--zw))); line-height: 1.25; letter-spacing: -0.035em; }
 .tevienes__links { margin-top: clamp(32px, max(calc(25.1657px + 1.7524vw), 3.5vw), calc(56 * var(--zw))); margin-top: clamp(32px, max(calc(25.1657px + 1.7524cqi), 3.5cqi), calc(56 * var(--zw))); }
-.rowlink { min-height: calc(64 * var(--zu)); font-weight: 400; font-size: calc(16 * var(--zu)); line-height: 1.5; letter-spacing: 0; text-transform: none; }
-@media (min-width: 900px) { .rowlinks { column-gap: calc(24 * var(--zu)); } }
 
 /* ---------- Home · Newsletter ---------- */
 .news { --cartaw: clamp(calc(232 * var(--zu)), 64cqi, calc(280 * var(--zu))); padding: clamp(12px, max(calc(5.76px + 1.6vw), 2vw), calc(32 * var(--zw))) var(--pad-x); padding: clamp(12px, max(calc(5.76px + 1.6cqi), 2cqi), calc(32 * var(--zw))) var(--pad-x); }
@@ -1107,7 +1095,6 @@ html.wl-open { overflow: hidden; }   /* solo en <html>: en <body> la sección de
 .facts__label { font-weight: 500; line-height: calc(16 * var(--zu)); letter-spacing: 0; }
 .facts__value { margin-top: calc(10 * var(--zu)); font-size: clamp(24px, max(calc(22.2171px + 0.4571vw), 2vw), calc(32 * var(--zw))); font-size: clamp(24px, max(calc(22.2171px + 0.4571cqi), 2cqi), calc(32 * var(--zw))); line-height: 1.25; letter-spacing: -0.035em; }
 .facts__note { margin-top: 2px; line-height: calc(20 * var(--zu)); }
-.vresumen__links .rowlink { min-height: calc(56 * var(--zu)); }
 @media (min-width: 900px) { .vresumen__text { max-width: calc(539 * var(--zu)); } }
 
 /* Perfil del viaje */
@@ -1155,7 +1142,6 @@ html.wl-open { overflow: hidden; }   /* solo en <html>: en <body> la sección de
 .acomp__label { line-height: calc(16 * var(--zu)); letter-spacing: 0; }
 .acomp__title { margin-top: calc(12 * var(--zu)); font-size: clamp(24px, max(calc(22.2171px + 0.4571vw), 2vw), calc(32 * var(--zw))); font-size: clamp(24px, max(calc(22.2171px + 0.4571cqi), 2cqi), calc(32 * var(--zw))); line-height: 1.25; letter-spacing: -0.035em; }
 .acomp__text { margin: calc(4 * var(--zu)) 0 calc(44 * var(--zu)); }
-.acomp__link { font-size: calc(16 * var(--zu)); line-height: 1.5; letter-spacing: 0; }
 .vficha__photo img { aspect-ratio: 318 / 529; }
 .vficha__photo figcaption { margin-top: calc(23 * var(--zu)); font-size: calc(14 * var(--zu)); line-height: calc(20 * var(--zu)); }
 @media (min-width: 900px) {
@@ -1168,7 +1154,6 @@ html.wl-open { overflow: hidden; }   /* solo en <html>: en <body> la sección de
 /* Preguntas */
 .vfaq { padding: clamp(56px, max(calc(50.0571px + 1.5238vw), 5vw), calc(80 * var(--zw))) var(--pad-x) clamp(56px, max(calc(41.7px + 3.6667vw), 6.5625vw), calc(105 * var(--zw))); padding: clamp(56px, max(calc(50.0571px + 1.5238cqi), 5cqi), calc(80 * var(--zw))) var(--pad-x) clamp(56px, max(calc(41.7px + 3.6667cqi), 6.5625cqi), calc(105 * var(--zw))); }
 .vfaq__title { font-size: clamp(32px, max(calc(27.84px + 1.0667vw), 3vw), calc(48 * var(--zw))); font-size: clamp(32px, max(calc(27.84px + 1.0667cqi), 3cqi), calc(48 * var(--zw))); line-height: 1.083; letter-spacing: -0.035em; }
-.vfaq__intro .cta { margin-top: clamp(16px, max(calc(8.5714px + 1.9048vw), 2.5vw), calc(40 * var(--zw))); margin-top: clamp(16px, max(calc(8.5714px + 1.9048cqi), 2.5cqi), calc(40 * var(--zw))); }
 .acc--faq .acc__head { min-height: calc(78 * var(--zu)); }
 .acc--faq .acc__title, .acc--faq .acc__item.is-open .acc__title { padding: calc(21 * var(--zu)) 0 calc(23 * var(--zu)); font-size: clamp(20px, max(calc(19.4057px + 0.1524vw), 1.5vw), calc(24 * var(--zw))); font-size: clamp(20px, max(calc(19.4057px + 0.1524cqi), 1.5cqi), calc(24 * var(--zw))); line-height: 1.417; letter-spacing: 0; }
 .acc--faq .acc__sign { margin: 0; width: calc(13 * var(--zu)); height: calc(13 * var(--zu)); }
@@ -1271,11 +1256,10 @@ html.wl-open { overflow: hidden; }   /* solo en <html>: en <body> la sección de
 .dentro__title { font-size: var(--h3); line-height: 1.04; letter-spacing: -0.02em; }
 .dentro__pair { margin-top: clamp(24px, max(calc(22.2171px + 0.4571vw), 2vw), calc(32 * var(--zw))); margin-top: clamp(24px, max(calc(22.2171px + 0.4571cqi), 2cqi), calc(32 * var(--zw))); }
 .dentro__caption { font-size: var(--bmd); line-height: 1.34; letter-spacing: 0.01em; max-width: 34em; }
-.dentro__more, .equipo .cta, .vfaq__intro .cta, .acomp__link {
+.dentro__more, .equipo .cta {
   font-weight: 600; font-size: var(--blg); line-height: 1.2; letter-spacing: 0.01em;
 }
-.dentro__more:hover, .equipo .cta:hover, .vfaq__intro .cta:hover, .acomp__link:hover { opacity: 0.6; }
-.acomp__link { border-top: 0; padding-top: 0; }
+.dentro__more:hover, .equipo .cta:hover { opacity: 0.6; }
 
 .manifiesto__text { font-size: clamp(calc(32 * var(--zu)), min(var(--h2), 8.6vh), calc(64 * var(--zu))); font-size: clamp(calc(32 * var(--zu)), min(var(--h2), 8.6svh), calc(64 * var(--zu))); line-height: 0.96; letter-spacing: -0.04em; }
 
@@ -1289,7 +1273,6 @@ html.wl-open { overflow: hidden; }   /* solo en <html>: en <body> la sección de
 
 .tevienes__text { max-width: calc(1040 * var(--zu)); font-weight: 500; font-size: var(--h6); line-height: 1.14; letter-spacing: 0; }
 .tevienes__links { margin-top: clamp(32px, max(calc(27.84px + 1.0667vw), 3vw), calc(48 * var(--zw))); margin-top: clamp(32px, max(calc(27.84px + 1.0667cqi), 3cqi), calc(48 * var(--zw))); }
-.rowlink { min-height: clamp(64px, max(calc(63.7029px + 0.0762vw), 4.5vw), calc(72 * var(--zw))); min-height: clamp(64px, max(calc(63.7029px + 0.0762cqi), 4.5cqi), calc(72 * var(--zw))); font-size: var(--blg); line-height: 1.2; letter-spacing: 0.01em; }
 
 .news { padding-block: clamp(24px, max(calc(6.1714px + 4.5714vw), 5vw), calc(80 * var(--zw))); padding-block: clamp(24px, max(calc(6.1714px + 4.5714cqi), 5cqi), calc(80 * var(--zw))); }
 .news__eyebrow { font-size: var(--bmd); line-height: 1.34; }
@@ -2468,18 +2451,15 @@ html:not(.js) .cat-guide { display: none; }
      WhatsApp lleva su icono. Los enlaces a otras páginas de la web van sin flecha. */
 .u { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.35em; text-decoration-color: currentColor; transition: text-decoration-color 0.3s var(--ease-out); }
 a:has(.u), button:has(.u), .ccard__cta { transition: opacity 0.3s var(--ease-out); }
-.rowlink { transition: opacity 0.3s var(--ease-out), border-color 0.3s var(--ease-out); }
 @keyframes mk-wa { 0%, 100% { transform: none; } 30% { transform: rotate(-14deg) scale(1.08); } 65% { transform: rotate(6deg); } }
 @media (hover: hover) and (pointer: fine) {
   a:hover .u, button:hover .u, .ccard:hover .u { text-decoration-color: transparent; }
-  a:has(.u):hover, button:has(.u):hover, .rowlink:hover,
-  .dentro__more:hover, .equipo .cta:hover, .vfaq__intro .cta:hover, .acomp__link:hover, .ccard:hover .ccard__cta { opacity: 0.5; }
-  .rowlink:hover { border-bottom-color: transparent; }
+  a:has(.u):hover, button:has(.u):hover,
+  .dentro__more:hover, .equipo .cta:hover, .ccard:hover .ccard__cta { opacity: 0.5; }
   a:hover .ico-wa { animation: mk-wa 0.6s var(--ease-out); }
 }
 a:active .u, button:active .u { text-decoration-color: transparent; }
-a:has(.u):active, button:has(.u):active, .rowlink:active { opacity: 0.5; }
-.rowlink:active { border-bottom-color: transparent; }
+a:has(.u):active, button:has(.u):active { opacity: 0.5; }
 /* Cabecera: solo el subrayado al pasar (sin apagarse) */
 .site-header__nav a:hover, .site-header__next:hover, .site-header__lang:hover { opacity: 1; }
 /* Menú: sin subrayar; al pasar o pulsar, se subraya */
@@ -2537,3 +2517,73 @@ a:has(.u):active, button:has(.u):active, .rowlink:active { opacity: 0.5; }
    Se sigue bajando con rueda, trackpad, teclado o arrastrando en móvil. Los carruseles ya la llevaban oculta. */
 html { scrollbar-width: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* =========================================================================
+   Sistema de acciones (3 dic 2026, auditoría de botones)
+   Cinco piezas y una regla: cada bloque tiene como mucho UNA acción principal.
+   · Botón principal (.btn--primary): la conversión («Me interesa», «Cuenta
+     conmigo», «Quiero reservar mi plaza»). Óvalo azul relleno, texto blanco.
+     Sobre foto, su versión es el óvalo grande «Me interesa» que sigue al cursor.
+   · Botón secundario (.btn--secondary): la alternativa a la principal o una
+     acción con peso propio (WhatsApp, compartir). Óvalo con borde, sin relleno.
+   · Enlace (.link): ir a más contenido de la web. Texto subrayado; al pasar,
+     al 50 % y sin subrayado. Sin flecha (salvo «← Volver» y la ↗ de compartir).
+   · Navegación (cabecera, menú, footer): sin subrayar; se subraya al pasar.
+   · Controles (flechas del carrusel, cerrar, menú, acordeones, enviar): iconos
+     o filas propias, siempre con 44 px de zona táctil como mínimo.
+   Forma: el óvalo de la marca (border-radius: 50%). Única excepción: el botón
+   de enviar a todo el ancho del formulario, que es una pastilla (un óvalo tan
+   ancho se deforma). Alto: 48 px (por encima de los 44 px de WCAG 2.5.5).
+   Iconos: WhatsApp lleva su icono; compartir, ↗; volver, ←. Nada más.
+   ========================================================================= */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  min-height: 48px; padding: 0 32px; border-radius: 50%;
+  font-family: var(--font); font-weight: 600; font-size: 16px; line-height: 1.1; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap;
+  transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), transform 0.2s var(--ease-out);
+}
+.btn .ico-wa { width: 1.15em; height: 1.15em; flex: none; }
+.btn .mk { font-weight: 500; }
+.btn--primary { background: var(--azul); color: var(--blanco); }
+.btn--secondary { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { background: var(--negro); }
+  .btn--secondary:hover { background: var(--negro); color: var(--blanco); box-shadow: inset 0 0 0 1.5px var(--negro); }
+  .btn--on-dark:hover { background: var(--blanco); color: var(--azul); box-shadow: inset 0 0 0 1.5px var(--blanco); }
+  .btn:hover .ico-wa { animation: mk-wa 0.6s var(--ease-out); }
+}
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible, .link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.btn:focus-visible { border-radius: 50%; }
+
+/* Enlace: un solo tamaño y peso en toda la web (gana a los estilos antiguos de .cta) */
+body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-height: 44px; font-weight: 600; font-size: 16px; line-height: 1.2; letter-spacing: -0.01em; }
+
+/* Grupo de acciones: principal, secundaria y enlaces, en una fila que baja de línea si no cabe */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.actions .link { margin-left: 8px; }
+@media (max-width: 899px) { .actions .link { margin-left: 0; } .actions .btn { flex: 0 0 auto; } }
+.vresumen__links, .vpasos__links { margin-top: calc(32 * var(--zu)); }
+.acomp__btn { align-self: flex-start; margin-top: auto; }
+.vfaq__btn { margin-top: clamp(16px, max(calc(8.5714px + 1.9048vw), 2.5vw), calc(40 * var(--zw))); }
+.letter__share .btn { font-size: 16px; }
+
+/* Botón fijo «Me interesa» (viajes): es la acción principal, así que va en azul.
+   Mientras «vuela» desde el óvalo del hero sale en blanco y se tiñe al llegar (js/main.js, 12) */
+.dock-pill { background: var(--azul); color: var(--blanco); box-shadow: 0 calc(6 * var(--zu)) calc(20 * var(--zu)) rgb(25 25 25 / 0.12); min-height: 48px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; font-size: 16px; }
+.dock-pill.is-flying { background: var(--blanco); color: var(--azul); }
+/* Mismo tamaño que cualquier botón principal, en una línea también en móvil */
+.dock-pill, .dock-pill.dock-pill { display: inline-flex; align-items: center; justify-content: center; width: auto; height: 48px; aspect-ratio: auto; padding: 0 32px; white-space: nowrap; }
+.dock-pill > span, .dock-pill.dock-pill > span { display: inline; padding: 0; font-size: 16px; line-height: 1; letter-spacing: -0.01em; }
+.dock-pill__br { display: none; }
+@media (hover: hover) and (pointer: fine) { .dock-pill:hover { background: var(--negro); color: var(--blanco); } }
+
+/* Enviar del formulario: misma familia que el principal */
+@media (hover: hover) and (pointer: fine) { .wl__submit:hover { background: var(--negro); } }
+.wl__submit { font-size: 16px; font-weight: 600; transition: background-color 0.25s var(--ease-out), transform 0.2s var(--ease-out); }
+.wl__submit:active { transform: scale(0.985); }
+
+/* Zona táctil mínima de 44 px en navegación y controles */
+.site-header__nav a, .site-header__next, .site-header__lang { min-height: 44px; }
+.vbtn { min-height: 44px; }
+.field__send { min-width: 44px; min-height: 44px; }

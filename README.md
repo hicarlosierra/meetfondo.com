@@ -150,6 +150,24 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
 
+## Botones y enlaces (3 dic 2026)
+
+Auditoría de todos los elementos clicables. Regla de base: los enlaces llevan a otro sitio, los botones hacen algo, y cada bloque tiene como mucho una acción principal.
+
+| Nivel | Clase | Aspecto | Cuándo |
+|---|---|---|---|
+| Principal | `.btn.btn--primary` | Óvalo azul relleno, texto blanco, 48 px de alto, 16 px semibold. Al pasar, negro | La conversión: «Me interesa», «Cuenta conmigo», «Quiero reservar mi plaza». Una por bloque |
+| Secundario | `.btn.btn--secondary` (+ `.btn--on-dark` sobre azul) | Óvalo con borde de 1,5 px, sin relleno. Al pasar, se rellena | La alternativa a la principal o una acción con peso propio: WhatsApp, compartir |
+| Enlace | `.link` + `<span class="u">` | Texto subrayado, 16 px semibold. Al pasar, al 50 % y sin subrayado | Ir a más contenido: «Leer todas las cartas», «Descubre todos los detalles», «Tengo alguna pregunta» (#preguntas) |
+| Navegación | cabecera, menú, footer | Sin subrayar; se subraya al pasar | Moverse por la web |
+| Controles | `.vbtn`, cerrar, menú, acordeones, enviar | Iconos o filas propias | Siempre con 44 px de zona táctil |
+
+- Forma: el óvalo de la marca (`border-radius: 50%`). Única excepción, el enviar del formulario a todo el ancho, que es una pastilla.
+- Iconos: WhatsApp lleva el suyo; compartir, ↗; volver, ←. Nada más.
+- El óvalo grande «Me interesa» del hero y el botón fijo (`.dock-pill`) son el mismo botón principal: el fijo sale en blanco al «volar» desde el óvalo y se tiñe de azul al llegar (`is-flying`, js/main.js §12). En móvil va en una línea, como los demás.
+- Zona táctil: 48 px los botones y 44 px como mínimo todo lo demás (WCAG 2.2, criterio 2.5.5).
+- Las filas con línea (`.rowlink`) y `.acomp__link` desaparecen: ahora son botones o enlaces del sistema.
+
 ## Limpieza «unslop» (2 dic 2026)
 
 Checklist de @koppkev aplicado a toda la web (sin modo oscuro). En `styles.css`, el bloque «Limpieza unslop» del final lleva cada cambio numerado para poder deshacerlo por separado:
