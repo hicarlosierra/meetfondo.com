@@ -2633,3 +2633,11 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 /* Catálogo: «Calendario 2027» es la etiqueta de menos peso de la pantalla (3 dic):
    12 px fijos (el mínimo de la web), peso medio y al 55 % */
 @media (min-width: 900px) { .cat-pick__cal { font-weight: 500; font-size: 12px; letter-spacing: 0.08em; opacity: 0.55; } }
+
+/* Cómo viajamos: el título a la izquierda y la entradilla en cursiva a la derecha (3 dic).
+   En móvil, la entradilla va debajo del título */
+.como .como__head { align-items: flex-end; }
+.como .como__title { text-align: left; }
+.como .como__lead { font-style: italic; }
+@media (min-width: 900px) { .como .como__lead { text-align: right; } }
+@media (max-width: 899px) { .como .como__head { flex-direction: column; align-items: flex-start; gap: calc(12 * var(--zu)); } }

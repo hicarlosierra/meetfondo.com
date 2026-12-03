@@ -157,6 +157,7 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - Pulsar una fila (o llegar a ella con el tabulador) te lleva a su tramo.
 - Arriba y abajo la lista se funde con el blanco; las filas que ya has pasado van en negro y las que faltan en gris.
 - Con movimiento reducido, o si la fila abierta no cabe en la pantalla (móvil en horizontal), es un acordeón normal de una en una.
+- Cabecera: «Cómo viajamos» a la izquierda y la entradilla en cursiva «Lo que encontrarás en todas nuestras experiencias» a la derecha (en móvil, debajo del título).
 - js/main.js §17; CSS al final de styles.css. El acordeón general (§6) ya no toca esta tabla.
 
 ## Botones y enlaces (3 dic 2026)
