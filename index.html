@@ -46,7 +46,7 @@
   <link rel="icon" href="assets/favicon.svg?v=fe84fd92" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest?v=fe84fd92">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=fe84fd92">
-  <link rel="stylesheet" href="css/styles.css?v=2a297be7">
+  <link rel="stylesheet" href="css/styles.css?v=0f5c5fcc">
   <script>
     /* Antes del primer pintado: decide si se ve el loader.
        ONCE = true lo enseña en la primera visita de cada sesión y cada vez que se recarga la página
@@ -63,7 +63,7 @@
     })(document);
   </script>
   <script src="js/loader.js?v=54cb8408" defer></script>
-  <script src="js/main.js?v=084e61b4" defer></script>
+  <script src="js/main.js?v=f39545d3" defer></script>
 </head>
 <body>
 
@@ -243,123 +243,210 @@
     <a class="dentro__more" href="sobre-nosotros/"><span class="u">Conoce más sobre nuestra filosofía</span><span class="mk mk--x" aria-hidden="true">↗</span></a>
   </section>
 
-  <!-- ============ 03 · Viajes: catálogo en dos pasos ============
-       Paso 1: eliges tu punto de partida (dos tarjetas). Paso 2: la tarjeta se
-       abre en la guía del destino, dentro del mismo módulo: foto grande con los
-       datos del viaje y su mapa encima, nombre a gran tamaño y un único
-       «Descubre todos los detalles». Las fotos del paso 2 abren «Me interesa»
-       (con el óvalo que sigue al cursor). Sin JS, las tarjetas llevan a la
-       página del viaje. URL del paso 2: #viajes/costa-brava, #viajes/mar-rojo.
+  <!-- ============ 03 · Viajes: catálogo en dos pasos (3 dic 2026, Figma «Paso 1 postal» y «Paso 2 postales») ============
+       Paso 1: la colección. Un grupito de postales por punto de partida (la postal
+       de cabecera y los lomos de sus destinos). Al pasar por un grupo, la foto de
+       fondo enseña su primer destino; al pulsarlo, se abre.
+       Paso 2: la pestaña azul barre el módulo de derecha a izquierda y se queda fija
+       a la izquierda con lo que elegiste. Detrás, una postal por destino de ese tipo
+       (por fecha): se pasan con las flechas, arrastrando, con el teclado o desde el
+       calendario, y la foto de fondo cambia con cada una. La foto de la postal abre
+       «Me interesa» (óvalo que sigue al cursor) y «Ver el viaje» lleva a su página.
+       Sin JS, cada grupo lleva a la página de su primer viaje. URL del paso 2: #viajes/<destino>.
+       La Herradura y Baja California llevan datos de ejemplo (3 dic 2026).
        Lógica en js/main.js (3. Viajes). -->
   <section class="cat" id="viajes" aria-labelledby="cat-title" data-cat data-step="1">
     <div class="cat__steps">
-      <!-- Paso 1 · Elige tu punto de partida -->
+
+      <!-- Paso 1 · La colección: un grupito de postales por punto de partida -->
       <div class="cat-pick" data-cat-pick>
-        <div class="cat-pick__head">
-          <h2 class="cat-pick__title" id="cat-title"><strong>Hay un viaje para ti.</strong><br>Elige tu punto de partida.</h2>
-          <div class="cat-pick__help">
-            <p>Experiencias desde cero inmersiones.</p>
-            <a class="cat-pick__any" href="#" data-wa="Hola, no sé por dónde empezar. ¿Me ayudáis a elegir viaje?"><span class="u">No sé por dónde empezar</span><span class="sr-only"> (abre WhatsApp)</span><svg class="mk ico-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg></a>
-          </div>
+        <div class="cat-pick__photo" aria-hidden="true">
+          <img class="cat-pick__img is-base" src="assets/img/mar-calma.webp" width="1170" height="780" alt="" loading="lazy" decoding="async">
+          <img class="cat-pick__img" data-cat-peek="empezar" src="assets/img/bahia.webp" width="1425" height="952" alt="" loading="lazy" decoding="async">
+          <img class="cat-pick__img" data-cat-peek="seguir" src="assets/img/mr-banco-1440.webp" width="1440" height="960" alt="" loading="lazy" decoding="async">
         </div>
-        <div class="cat-pick__cards">
-        <a class="cat-card" href="viajes/costa-brava/" data-cat-open="costa-brava" aria-controls="viaje-costa-brava">
-          <span class="cat-card__media"><img class="cat-card__img" src="assets/img/postal-costa-brava.webp" width="736" height="920" alt="" loading="lazy" decoding="async"></span>
-          <span class="cat-card__title">Quiero empezar<br><strong>a bucear</strong></span>
-          <span class="cat-card__dest">Costa Brava · Jun 2027 · Sin certificación</span>
-          <span class="cat-card__link"><span class="u">Ver el campamento</span><span class="mk mk--x" aria-hidden="true">↗</span></span>
-        </a>
-        <a class="cat-card" href="viajes/mar-rojo/" data-cat-open="mar-rojo" aria-controls="viaje-mar-rojo">
-          <span class="cat-card__media"><img class="cat-card__img" src="assets/img/mr-banco-1440.webp" width="1440" height="960" alt="" loading="lazy" decoding="async"></span>
-          <span class="cat-card__title">Quiero seguir<br><strong>buceando</strong></span>
-          <span class="cat-card__dest">Mar Rojo · Ago 2027 · Con certificación</span>
-          <span class="cat-card__link"><span class="u">Ver el viaje</span><span class="mk mk--x" aria-hidden="true">↗</span></span>
-        </a>
+        <div class="cat-pick__head">
+          <h2 class="cat-pick__title" id="cat-title">Hay un viaje<br>para ti.</h2>
+          <p class="cat-pick__sub">Elige tu grupo de postales y ábrelo.</p>
+        </div>
+        <div class="cat-sets">
+          <a class="cat-set" href="viajes/costa-brava/" data-cat-open="empezar">
+            <span class="cat-set__card">
+              <span class="cat-set__photo"><img src="assets/img/cala.webp" width="764" height="955" alt="" loading="lazy" decoding="async"></span>
+              <span class="cat-set__back">
+                <span class="cat-set__top"><span class="cat-set__num" aria-hidden="true">01</span><span class="sello" aria-hidden="true">Jun<br>2027</span></span>
+                <span class="cat-set__msg">Empiezo<br><strong>de cero.</strong></span>
+                <span class="cat-set__meta"><span class="u">Sin título · 2 destinos</span><span class="mk mk--x" aria-hidden="true">↗</span><span class="sr-only">: Costa Brava y La Herradura</span></span>
+              </span>
+            </span>
+            <span class="cat-set__spines" aria-hidden="true">
+              <span class="cat-spine"><span class="cat-spine__img"><img src="assets/img/cala.webp" width="764" height="955" alt="" loading="lazy" decoding="async"></span><span class="cat-spine__label">Costa Brava</span></span>
+              <span class="cat-spine"><span class="cat-spine__img"><img src="assets/img/barcas-rocas.webp" width="736" height="981" alt="" loading="lazy" decoding="async"></span><span class="cat-spine__label">La Herradura</span></span>
+            </span>
+          </a>
+          <a class="cat-set" href="viajes/mar-rojo/" data-cat-open="seguir">
+            <span class="cat-set__card">
+              <span class="cat-set__photo"><img src="assets/img/mr-hero-1440.webp" width="1440" height="1152" alt="" loading="lazy" decoding="async"></span>
+              <span class="cat-set__back">
+                <span class="cat-set__top"><span class="cat-set__num" aria-hidden="true">02</span><span class="sello" aria-hidden="true">Ago<br>2027</span></span>
+                <span class="cat-set__msg">Ya tengo<br><strong>el título.</strong></span>
+                <span class="cat-set__meta"><span class="u">Con título · 2 destinos</span><span class="mk mk--x" aria-hidden="true">↗</span><span class="sr-only">: Mar Rojo y Baja California</span></span>
+              </span>
+            </span>
+            <span class="cat-set__spines" aria-hidden="true">
+              <span class="cat-spine"><span class="cat-spine__img"><img src="assets/img/mr-hero-1440.webp" width="1440" height="1152" alt="" loading="lazy" decoding="async"></span><span class="cat-spine__label">Mar Rojo</span></span>
+              <span class="cat-spine"><span class="cat-spine__img"><img src="assets/img/baja-california.webp" width="900" height="1200" alt="" loading="lazy" decoding="async"></span><span class="cat-spine__label">Baja California</span></span>
+            </span>
+          </a>
         </div>
       </div>
-      <!-- Paso 2 · Costa Brava -->
-      <article class="cat-guide" id="viaje-costa-brava" data-cat-guide="costa-brava" aria-labelledby="cat-costa-brava-name">
-        <div class="cat-guide__tab">
-          <p class="cat-guide__type">Campamento Open Water</p>
-          <button class="cat-guide__back" type="button" data-cat-back><span class="mk" aria-hidden="true">←</span><span class="u">Volver</span></button>
-        </div>
-        <div class="cat-guide__tall" data-follow-area>
-          <a class="cat-guide__hit" href="viajes/costa-brava/#lista" data-waitlist="" aria-label="Me interesa: campamento Open Water en la Costa Brava"></a>
-          <img src="assets/img/barcas-rocas.webp" width="736" height="981" alt="" loading="lazy" decoding="async">
-          <span class="oval oval--light cat-guide__oval" data-follow aria-hidden="true"><span>Me<br>interesa</span></span>
-        </div>
-        <div class="cat-guide__panel">
-          <div class="cat-guide__photo" data-follow-area>
-            <a class="cat-guide__hit" href="viajes/costa-brava/#lista" data-waitlist="" aria-label="Me interesa: campamento Open Water en la Costa Brava"></a>
-            <img class="cat-guide__img" src="assets/img/bahia.webp" width="1425" height="952" alt="" loading="lazy" decoding="async">
-            <div class="cat-guide__data">
-              <dl class="cat-guide__stats">
-            <div class="cat-stat" style="--i:0"><dt>Duración</dt><dd>4<small>días</small></dd></div>
-            <div class="cat-stat" style="--i:1"><dt>Inmersiones</dt><dd>4<small>en el mar</small></dd></div>
-            <div class="cat-stat" style="--i:2"><dt>Profundidad máx.</dt><dd>18<small>m</small></dd></div>
-            <div class="cat-stat" style="--i:3"><dt>Grupo</dt><dd>12<small>personas</small></dd></div>
-            <div class="cat-stat" style="--i:4"><dt>Desde Barcelona</dt><dd>&lt;2<small>h</small></dd></div>
-            <div class="cat-stat" style="--i:5"><dt>Cuándo</dt><dd>Jun<small>2027</small></dd></div>
-              </dl>
-              <div class="cat-map"><svg class="cat-map__svg" viewBox="0 0 277 300" fill="none" aria-hidden="true" focusable="false"><path class="cat-map__coast" d="M196.4,0L196.1,0.9L197.1,6.9L197.1,12.9L200.9,17.7L205.6,21.3L211.2,20.1L216.9,20.1L220.7,24.9L222.6,24.9L225.4,22.5L228.2,23.1L234.9,27.3L229.2,39.9L227.3,43.4L227.3,48.8L224.5,51.2L222.6,53.0L220.7,56.6L216.0,54.8L206.5,56.6L198.0,53.0L196.1,50.0L191.4,50.6L185.7,56.6L182.9,64.4L182.0,77.0L182.0,85.3L183.9,91.9L187.6,96.7L197.1,102.1L201.8,108.6L207.5,117.6L207.5,121.8L203.7,125.3L202.7,130.1L204.6,135.5L205.6,142.6L206.5,145.0L207.5,146.8L212.2,151.0L213.1,154.0L212.2,160.5L205.6,171.8L202.7,180.7L198.0,185.5L191.4,196.2L182.0,195.6L172.5,202.8L169.7,212.3L162.1,217.0L138.5,235.4L133.8,243.2L125.3,244.9L119.6,246.7L112.1,248.5L109.2,249.1L108.3,249.7L104.5,253.8L103.6,255.0L102.6,258.0L99.8,258.6L96.9,258.0L93.2,266.3L60.1,280.5L18.8,300" pathLength="1"/><circle class="cat-map__dot" cx="134" cy="241.4" r="4.5"/><text class="cat-map__label" x="124" y="233.4" text-anchor="end">Tossa de Mar</text></svg></div>
-              <div class="cat-guide__fine" aria-hidden="true">
-            <p>41°43′N · 2°56′E</p>
+
+      <!-- Paso 2 · Campamentos Open Water -->
+      <article class="cat-type" data-cat-type="empezar" aria-label="Campamentos Open Water">
+        <div class="cat-type__stage">
+          <div class="cat-type__bgs" aria-hidden="true">
+            <img class="cat-type__bg is-on" data-cat-bg="costa-brava" src="assets/img/bahia.webp" width="1425" height="952" alt="" loading="lazy" decoding="async">
+            <img class="cat-type__bg" data-cat-bg="la-herradura" src="assets/img/sn-pantalan.webp" width="900" height="1125" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="cat-type__inner">
+            <div class="cat-type__bar"><button class="cat-type__barback" type="button" data-cat-back><span class="mk" aria-hidden="true">←</span><span class="u">Volver</span></button><p>Campamento Open Water</p></div>
+            <p class="cat-type__kicker">Aprende a <br>bucear en…</p>
+            <ul class="cat-deck" role="list" data-cat-deck>
+              <li class="pc" data-cat-dest="costa-brava">
+                <div class="pc__photo" data-follow-area>
+                  <a class="pc__hit" href="viajes/costa-brava/#lista" data-waitlist="" aria-label="Me interesa: campamento Open Water en la Costa Brava"></a>
+                  <img class="pc__img" src="assets/img/cala.webp" width="764" height="955" alt="" loading="lazy" decoding="async" draggable="false">
+                  <span class="oval oval--light pc__oval" data-follow aria-hidden="true"><span>Me<br>interesa</span></span>
+                </div>
+                <div class="pc__back">
+                  <div class="pc__top">
+                    <h3 class="pc__name" id="cat-costa-brava-name" tabindex="-1">Costa Brava</h3>
+                    <span class="sello" aria-hidden="true">Jun<br>2027</span>
+                  </div>
+                  <div class="pc__body">
+                    <div class="pc__left">
+                      <dl class="pc__data"><div><dt>Duración</dt><dd>4 días</dd></div><div><dt>Inmersiones</dt><dd>4</dd></div><div><dt>Profundidad</dt><dd>18 m</dd></div><div><dt>Personas</dt><dd>12</dd></div></dl>
+                      <p class="pc__place">Tossa de Mar, Girona<span class="sr-only">, junio de 2027</span></p>
+                    </div>
+                    <div class="pc__right"><a class="pc__more" href="viajes/costa-brava/"><span class="u">Ver el viaje</span><span class="mk mk--x" aria-hidden="true">↗</span></a></div>
+                  </div>
+                </div>
+              </li>
+              <li class="pc" data-cat-dest="la-herradura">
+                <div class="pc__photo" data-follow-area>
+                  <a class="pc__hit" href="#" data-waitlist="la-herradura" aria-label="Me interesa: campamento Open Water en La Herradura"></a>
+                  <img class="pc__img" src="assets/img/barcas-rocas.webp" width="736" height="981" alt="" loading="lazy" decoding="async" draggable="false">
+                  <span class="oval oval--light pc__oval" data-follow aria-hidden="true"><span>Me<br>interesa</span></span>
+                </div>
+                <div class="pc__back">
+                  <div class="pc__top">
+                    <h3 class="pc__name" id="cat-la-herradura-name" tabindex="-1">La Herradura</h3>
+                    <span class="sello" aria-hidden="true">Sep<br>2027</span>
+                  </div>
+                  <div class="pc__body">
+                    <div class="pc__left">
+                      <dl class="pc__data"><div><dt>Duración</dt><dd>4 días</dd></div><div><dt>Inmersiones</dt><dd>4</dd></div><div><dt>Profundidad</dt><dd>18 m</dd></div><div><dt>Personas</dt><dd>12</dd></div></dl>
+                      <p class="pc__place">Almuñécar, Granada<span class="sr-only">, septiembre de 2027</span></p>
+                    </div>
+                    <div class="pc__right"><a class="pc__more" href="#" data-waitlist="la-herradura"><span class="u">Me interesa</span><span class="mk mk--x" aria-hidden="true">↗</span></a></div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+            <div class="cat-nav">
+              <p class="cat-nav__title">Calendario 2027</p>
+              <ol class="cat-nav__list">
+                <li><button type="button" data-cat-go="costa-brava" aria-current="true">Jun · Costa Brava</button></li>
+                <li><button type="button" data-cat-go="la-herradura">Sep · La Herradura</button></li>
+              </ol>
+              <p class="cat-nav__now" aria-hidden="true"><strong data-cat-now>Jun · Costa Brava</strong><span data-cat-count>1 de 2</span></p>
+              <div class="cat-nav__arrows">
+                <button class="cat-arrow" type="button" data-cat-prev aria-label="Destino anterior" disabled><span aria-hidden="true">←</span></button>
+                <button class="cat-arrow" type="button" data-cat-next aria-label="Destino siguiente"><span aria-hidden="true">→</span></button>
               </div>
             </div>
-            <span class="oval oval--light cat-guide__oval" data-follow aria-hidden="true"><span>Me<br>interesa</span></span>
+            <p class="sr-only" aria-live="polite" data-cat-live></p>
           </div>
-          <div class="cat-guide__foot">
-            <div class="cat-guide__titles">
-              <p class="cat-guide__kicker">Aprende a bucear en</p>
-              <h3 class="cat-guide__name" id="cat-costa-brava-name" tabindex="-1">Costa Brava</h3>
-            </div>
-            <div class="cat-guide__actions">
-              <p class="cat-guide__meta">Campamento Open Water · Jun 2027</p>
-              <a class="cat-guide__more" href="viajes/costa-brava/"><span class="u">Descubre todos los detalles</span><span class="mk mk--x" aria-hidden="true">↗</span></a>
-            </div>
+        </div>
+        <div class="cat-type__rail">
+          <div class="cat-type__tab">
+            <p class="cat-type__name">Campamento Open Water</p>
+            <button class="cat-type__back" type="button" data-cat-back><span class="mk" aria-hidden="true">←</span><span class="u">Volver</span></button>
           </div>
         </div>
       </article>
-      <!-- Paso 2 · Mar Rojo -->
-      <article class="cat-guide" id="viaje-mar-rojo" data-cat-guide="mar-rojo" aria-labelledby="cat-mar-rojo-name">
-        <div class="cat-guide__tab">
-          <p class="cat-guide__type">Viaje para buceadores</p>
-          <button class="cat-guide__back" type="button" data-cat-back><span class="mk" aria-hidden="true">←</span><span class="u">Volver</span></button>
-        </div>
-        <div class="cat-guide__tall" data-follow-area>
-          <a class="cat-guide__hit" href="viajes/mar-rojo/#lista" data-waitlist="mar-rojo" aria-label="Me interesa: una semana a bordo en el Mar Rojo"></a>
-          <img src="assets/img/mr-a-bordo.webp" width="1083" height="1452" alt="" loading="lazy" decoding="async">
-          <span class="oval oval--light cat-guide__oval" data-follow aria-hidden="true"><span>Me<br>interesa</span></span>
-        </div>
-        <div class="cat-guide__panel">
-          <div class="cat-guide__photo" data-follow-area>
-            <a class="cat-guide__hit" href="viajes/mar-rojo/#lista" data-waitlist="mar-rojo" aria-label="Me interesa: una semana a bordo en el Mar Rojo"></a>
-            <img class="cat-guide__img" src="assets/img/mr-hero-1440.webp" srcset="assets/img/mr-hero-1440.webp 1440w, assets/img/mr-hero-2560.webp 2560w" sizes="(min-width: 900px) 62vw, 92vw" width="1440" height="1152" alt="" loading="lazy" decoding="async">
-            <div class="cat-guide__data">
-              <dl class="cat-guide__stats">
-            <div class="cat-stat" style="--i:0"><dt>Noches a bordo</dt><dd>7</dd></div>
-            <div class="cat-stat" style="--i:1"><dt>Días de buceo</dt><dd>6</dd></div>
-            <div class="cat-stat" style="--i:2"><dt>Inmersiones</dt><dd>3–4<small>al día</small></dd></div>
-            <div class="cat-stat" style="--i:3"><dt>Desde</dt><dd>990<small>€ + tasas</small></dd></div>
-            <div class="cat-stat" style="--i:4"><dt>Cuándo</dt><dd>21–28<small>ago</small></dd></div>
-            <div class="cat-stat" style="--i:5"><dt>Ruta</dt><dd>Norte</dd></div>
-              </dl>
-              <div class="cat-map"><svg class="cat-map__svg" viewBox="0 0 277 300" fill="none" aria-hidden="true" focusable="false"><path class="cat-map__coast" d="M277,75.0L276.3,74.5L274.5,75.7L273.3,74.5L272.7,73.8L272.2,72.3L271.6,71.7L270.4,69.2L269.8,69.8L268.6,70.7L268.0,71.7L265.7,70.1L265.1,71.0L265.1,72.9L264.5,74.5L263.4,75.1L261.0,76.0L260.4,77.0L260.4,77.9L263.4,80.7L263.4,81.9L262.2,82.3L261.6,82.9L260.4,81.9L259.2,85.1L259.2,87.6L258.1,89.1L254.6,89.4L255.1,88.8L255.7,88.2L254.6,86.9L254.0,84.1L253.4,81.9L253.4,77.3L252.2,76.0L248.1,77.9L249.3,75.7L248.1,74.5L250.4,70.7L252.2,69.5L253.4,68.8L253.4,67.9L254.6,67.3L255.7,66.0L256.9,65.4L255.7,64.2L256.3,63.2L256.9,62.6L258.1,62.0L259.2,61.7L259.2,62.6L258.1,62.6L259.8,63.9L261.0,64.2L262.2,63.5L262.2,61.7L261.6,60.4L260.4,59.2L260.4,57.9L261.6,57.0L263.4,56.7L263.4,55.4L263.4,53.5L264.5,45.1L266.3,46.1L266.9,43.9L266.3,44.5L264.5,43.9L268.0,40.7L271.0,34.5L273.9,27.9L275.7,19.2L277,17.1M239.5,0L239.9,1.3L238.1,4.8L234.6,7.6L231.1,11.0L232.3,12.3L229.9,13.5L228.7,15.7L227.0,24.2L226.4,26.1L224.6,29.2L224.1,31.4L221.7,36.1L221.1,38.2L221.1,41.4L221.7,43.9L222.3,45.7L223.5,47.9L223.5,48.9L222.3,52.0L223.5,54.8L225.2,57.3L227.0,60.4L228.7,62.0L228.7,62.9L228.7,64.2L228.7,65.1L227.6,66.0L227.6,68.5L226.4,74.8L224.1,80.1L227.0,85.4L224.6,98.2L225.8,99.7L221.1,100.3L219.9,101.0L219.4,101.9L218.8,103.8L218.2,105.3L216.4,106.6L215.3,109.4L214.1,109.7L212.3,110.0L210.6,110.6L208.8,110.9L208.8,111.9L210.0,112.5L208.8,115.3L207.0,120.6L205.3,122.4L204.1,122.4L204.1,121.5L202.3,120.9L201.2,120.3L200.0,121.2L199.4,125.2L197.7,127.4L198.8,129.6L197.1,131.8L193.5,133.0L191.8,133.6L190.0,133.6L190.0,136.4L190.6,137.7L196.5,137.7L196.5,138.6L195.3,138.6L195.3,140.2L196.5,140.8L197.1,141.7L197.7,143.9L195.9,143.0L196.5,143.9L196.5,145.1L195.3,145.1L194.7,143.6L191.8,139.9L188.9,136.4L187.1,135.2L185.9,134.6L183.0,133.6L167.7,131.8L163.6,129.3L152.5,115.9L151.9,115.3L150.7,115.6L141.3,106.9L139.0,105.9L137.2,105.6L134.9,107.2L133.1,102.2L132.0,103.5L130.2,101.6L124.3,96.9L123.2,96.3L122.0,95.0L121.4,93.5L120.2,91.9L119.1,91.3L116.1,90.7L116.1,86.0L108.5,81.3L108.5,77.9L106.1,76.0L103.2,72.3L101.5,68.2L101.5,65.4L100.9,64.8L99.7,63.9L99.1,62.9L98.5,64.2L97.3,64.2L96.8,63.2L95.0,61.7L92.7,52.0L91.5,50.7L90.3,51.4L89.1,48.9L85.6,43.2L83.9,40.1L62.7,27.3L61.6,25.4L56.9,18.5L53.9,15.7L52.2,13.2L52.2,12.3L41.6,4.5L39.9,2.9L39.3,1.3L38.8,0M0,19.8L0.0,20.7M0,22.0L5.8,27.0L9.4,31.1L8.8,34.8L9.9,36.1L11.1,37.9L12.3,40.4L12.3,42.0L12.9,42.6L17.0,47.9L24.6,56.0L26.4,60.1L28.1,61.0L29.9,62.0L31.1,62.9L32.2,65.4L31.6,67.3L32.2,68.8L35.2,69.2L38.1,70.7L43.4,77.3L46.9,79.5L46.9,80.4L46.9,81.9L46.9,83.2L46.3,84.8L48.1,85.7L49.8,86.3L51.6,85.7L52.8,88.5L56.3,90.1L63.9,92.2L75.1,102.8L79.2,110.6L80.9,112.5L82.1,114.3L85.6,122.8L86.2,124.9L86.2,126.2L86.8,127.4L87.4,131.2L88.5,132.4L88.5,133.6L87.4,133.6L85.0,133.6L83.3,129.6L79.2,127.1L75.1,125.6L71.5,123.7L70.4,123.7L69.2,126.2L69.2,127.7L69.2,129.0L70.4,131.2L73.3,134.3L75.1,136.8L75.6,139.5L76.8,140.8L79.2,140.2L81.5,138.9L82.7,139.5L82.7,142.0L82.1,144.5L80.9,147.0L79.2,148.9L79.7,149.5L80.9,150.7L81.5,151.4L84.4,153.5L85.6,153.8L86.2,154.5L87.4,157.9L88.5,159.1L88.5,160.4L86.8,158.8L82.7,153.8L81.5,153.8L81.5,155.1L82.1,156.3L82.7,157.9L81.5,157.9L80.3,154.2L77.4,154.5L74.5,157.0L72.7,160.4L76.2,162.2L79.2,166.0L83.9,174.0L83.3,175.3L82.7,176.8L82.7,178.4L82.7,180.5L85.6,182.4L92.7,185.8L95.0,188.0L95.6,189.5L95.6,193.6L96.2,195.4L97.3,197.0L100.3,200.1L101.5,201.9L102.0,205.7L103.2,213.7L104.4,216.2L109.7,221.5L116.1,225.8L123.2,228.9L126.1,231.4L128.4,234.5L129.0,236.3L128.4,243.4L127.8,244.1L126.7,245.0L126.1,245.9L126.1,246.8L127.3,248.4L127.3,249.6L127.3,253.6L128.4,256.7L129.6,259.2L133.1,261.4L135.5,264.2L138.4,268.2L139.6,271.3L137.2,271.0L137.2,273.7L138.4,276.2L141.9,280.8L143.1,283.6L145.4,288.9L146.6,291.3L149.0,293.2L151.3,294.4L153.1,295.7L154.2,297.8L154.7,300M156.0,185.5L159.5,186.8L160.7,189.9L161.3,193.3L163.0,195.4L163.0,196.7L161.9,196.4L159.5,196.1L156.6,192.6L156.0,191.7L152.5,190.5L150.7,189.5L149.6,187.7L147.8,186.4L143.7,188.3L142.5,187.1L141.3,184.9L140.8,182.7L141.3,181.8L142.5,180.9L143.7,180.5L145.4,180.5L149.0,180.9L150.1,181.8L151.3,182.7L153.1,184.0L153.7,184.6L156.0,185.5M273.9,103.1L273.9,110.0L269.8,112.2L265.7,110.9L262.8,108.1L265.7,102.8L273.9,103.1M249.9,103.5L252.8,105.6L255.7,108.4L255.7,109.7L249.9,110.3L244.0,110.0L239.3,108.1L235.8,103.8L235.8,101.0L235.2,97.2L234.6,96.0L235.2,95.0L235.8,96.0L236.4,94.4L237.0,93.2L238.1,92.5L239.3,92.2L241.6,93.5L242.8,94.4L243.4,96.0L239.3,96.6L237.5,97.5L237.0,99.7L237.5,100.3L238.1,101.3L241.1,101.6L245.8,100.6L247.5,100.0L248.7,100.3L249.3,101.6L249.9,102.8" pathLength="1"/><path class="cat-map__route" d="M124.2,231.8C124.2,231.8,147.8,184.2,143.4,172.5C140.6,165.0,123.5,165.7,122.2,159.7C120.5,152.4,131.8,133.9,141.8,130.2C154.3,125.5,180.9,150.0,195.5,145C210.3,139.8,229.7,98.9,229.7,98.9" pathLength="1"/><circle class="cat-map__dot" cx="124.2" cy="231.8" r="4.5"/><circle class="cat-map__dot" cx="143.4" cy="172.5" r="3"/><circle class="cat-map__dot" cx="122.2" cy="159.7" r="3"/><circle class="cat-map__dot" cx="141.8" cy="130.2" r="3"/><circle class="cat-map__dot" cx="195.5" cy="145" r="3"/><circle class="cat-map__dot" cx="229.7" cy="98.9" r="4.5"/><text class="cat-map__label" x="114.2" y="235.8" text-anchor="end">Hurghada</text><text class="cat-map__label" x="219.7" y="90.9" text-anchor="end">Tirán</text></svg></div>
-              <div class="cat-guide__fine" aria-hidden="true">
-            <p>27°48′N · 33°55′E</p>
+
+      <!-- Paso 2 · Viajes para buceadores -->
+      <article class="cat-type" data-cat-type="seguir" aria-label="Viajes para buceadores">
+        <div class="cat-type__stage">
+          <div class="cat-type__bgs" aria-hidden="true">
+            <img class="cat-type__bg is-on" data-cat-bg="mar-rojo" src="assets/img/mr-banco-1440.webp" width="1440" height="960" alt="" loading="lazy" decoding="async">
+            <img class="cat-type__bg" data-cat-bg="baja-california" src="assets/img/nadador.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="cat-type__inner">
+            <div class="cat-type__bar"><button class="cat-type__barback" type="button" data-cat-back><span class="mk" aria-hidden="true">←</span><span class="u">Volver</span></button><p>Viaje para buceadores</p></div>
+            <p class="cat-type__kicker">Sigue <br>buceando en…</p>
+            <ul class="cat-deck" role="list" data-cat-deck>
+              <li class="pc" data-cat-dest="mar-rojo">
+                <div class="pc__photo" data-follow-area>
+                  <a class="pc__hit" href="viajes/mar-rojo/#lista" data-waitlist="mar-rojo" aria-label="Me interesa: viaje al Mar Rojo"></a>
+                  <img class="pc__img" src="assets/img/mr-hero-1440.webp" width="1440" height="1152" alt="" loading="lazy" decoding="async" draggable="false">
+                  <span class="oval oval--light pc__oval" data-follow aria-hidden="true"><span>Me<br>interesa</span></span>
+                </div>
+                <div class="pc__back">
+                  <div class="pc__top">
+                    <h3 class="pc__name" id="cat-mar-rojo-name" tabindex="-1">Mar Rojo</h3>
+                    <span class="sello" aria-hidden="true">Ago<br>2027</span>
+                  </div>
+                  <div class="pc__body">
+                    <div class="pc__left">
+                      <dl class="pc__data"><div><dt>A bordo</dt><dd>7 noches</dd></div><div><dt>Buceos al día</dt><dd>3–4</dd></div><div><dt>Incluido</dt><dd>Nitrox</dd></div><div><dt>Desde</dt><dd>990 €</dd></div></dl>
+                      <p class="pc__place">Salida desde Hurghada<span class="sr-only">, agosto de 2027</span></p>
+                    </div>
+                    <div class="pc__right"><a class="pc__more" href="viajes/mar-rojo/"><span class="u">Ver el viaje</span><span class="mk mk--x" aria-hidden="true">↗</span></a></div>
+                  </div>
+                </div>
+              </li>
+              <li class="pc pc--long" data-cat-dest="baja-california">
+                <div class="pc__photo" data-follow-area>
+                  <a class="pc__hit" href="#" data-waitlist="baja-california" aria-label="Me interesa: viaje a Baja California"></a>
+                  <img class="pc__img" src="assets/img/baja-california.webp" width="900" height="1200" alt="" loading="lazy" decoding="async" draggable="false">
+                  <span class="oval oval--light pc__oval" data-follow aria-hidden="true"><span>Me<br>interesa</span></span>
+                </div>
+                <div class="pc__back">
+                  <div class="pc__top">
+                    <h3 class="pc__name" id="cat-baja-california-name" tabindex="-1">Baja California</h3>
+                    <span class="sello" aria-hidden="true">Oct<br>2027</span>
+                  </div>
+                  <div class="pc__body">
+                    <div class="pc__left">
+                      <dl class="pc__data"><div><dt>A bordo</dt><dd>7 noches</dd></div><div><dt>Buceos al día</dt><dd>2–3</dd></div><div><dt>Agua</dt><dd>24 °C</dd></div><div><dt>Personas</dt><dd>12</dd></div></dl>
+                      <p class="pc__place">La Paz, Baja California Sur<span class="sr-only">, octubre de 2027</span></p>
+                    </div>
+                    <div class="pc__right"><a class="pc__more" href="#" data-waitlist="baja-california"><span class="u">Me interesa</span><span class="mk mk--x" aria-hidden="true">↗</span></a></div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+            <div class="cat-nav">
+              <p class="cat-nav__title">Calendario 2027</p>
+              <ol class="cat-nav__list">
+                <li><button type="button" data-cat-go="mar-rojo" aria-current="true">Ago · Mar Rojo</button></li>
+                <li><button type="button" data-cat-go="baja-california">Oct · Baja California</button></li>
+              </ol>
+              <p class="cat-nav__now" aria-hidden="true"><strong data-cat-now>Ago · Mar Rojo</strong><span data-cat-count>1 de 2</span></p>
+              <div class="cat-nav__arrows">
+                <button class="cat-arrow" type="button" data-cat-prev aria-label="Destino anterior" disabled><span aria-hidden="true">←</span></button>
+                <button class="cat-arrow" type="button" data-cat-next aria-label="Destino siguiente"><span aria-hidden="true">→</span></button>
               </div>
             </div>
-            <span class="oval oval--light cat-guide__oval" data-follow aria-hidden="true"><span>Me<br>interesa</span></span>
+            <p class="sr-only" aria-live="polite" data-cat-live></p>
           </div>
-          <div class="cat-guide__foot">
-            <div class="cat-guide__titles">
-              <p class="cat-guide__kicker">Una semana a bordo en el</p>
-              <h3 class="cat-guide__name" id="cat-mar-rojo-name" tabindex="-1">Mar Rojo</h3>
-            </div>
-            <div class="cat-guide__actions">
-              <p class="cat-guide__meta">Vida a bordo · 21–28 ago 2027</p>
-              <a class="cat-guide__more" href="viajes/mar-rojo/"><span class="u">Descubre todos los detalles</span><span class="mk mk--x" aria-hidden="true">↗</span></a>
-            </div>
+        </div>
+        <div class="cat-type__rail">
+          <div class="cat-type__tab">
+            <p class="cat-type__name">Viaje para buceadores</p>
+            <button class="cat-type__back" type="button" data-cat-back><span class="mk" aria-hidden="true">←</span><span class="u">Volver</span></button>
           </div>
         </div>
       </article>
