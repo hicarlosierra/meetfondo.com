@@ -59,7 +59,7 @@ Rangos probados: 360, 390 y 430 (móvil), 844 × 390 (móvil en horizontal), 768
 | Menú móvil (< 900 px) | (no aplica) | Cabecera con logo, próximo viaje e icono de menú. El menú cae como una cortina; se cierra con la X, con Escape o al elegir un enlace, que baja a su sección. Bloquea el scroll de la página, mantiene el foco dentro y tiñe de azul la barra del navegador |
 | Óvalo de las fotos del catálogo (home, paso 2) | Óvalo blanco «Me interesa»: entra con el puntero en la foto alta y en la grande y lo sigue, recortado por la foto. Clic: abre el formulario de ese viaje | Fijo como sello en la esquina de la foto |
 | Óvalo del hero del viaje | Igual, en todo el hero. Al bajar, «viaja» hasta la esquina inferior derecha y se queda ahí como botón «Lista de espera», siempre visible | Fijo en el hero; al bajar, botón abajo a la derecha |
-| Formulario «Me interesa» / «Lista de espera» | Cajón a la derecha (592 px). Se abre desde el óvalo, «Cuenta conmigo», el botón de la cabecera o `#lista` en la dirección. Se cierra con la X, Escape o clic fuera. Valida los obligatorios y da las gracias. Costa Brava: beige, con un paso 2 opcional. Mar Rojo: beige, un solo paso. Viajes sin fechas: azul, lista de espera. Los textos de cada viaje están en `WL_TRIPS` (`main.js`); `data-wl-default` en el cajón fija el viaje de la página | Hoja a pantalla completa |
+| Formulario «Me interesa» / «Lista de espera» | Cajón a la derecha (592 px). Se abre desde el óvalo, los botones «Me interesa», el botón de la cabecera o `#lista` en la dirección. Se cierra con la X, Escape o clic fuera. Valida los obligatorios y da las gracias. Costa Brava: beige, con un paso 2 opcional. Mar Rojo: beige, un solo paso. Viajes sin fechas: azul, lista de espera. Los textos de cada viaje están en `WL_TRIPS` (`main.js`); `data-wl-default` en el cajón fija el viaje de la página | Hoja a pantalla completa |
 | Óvalo del footer | Aparece al entrar en el footer con «Llegaste al fondo»; encima de un enlace muestra su nombre. Con teclado se ve al enfocar | Fijo como sello arriba a la derecha |
 | Manifiesto | Dos frases. La foto va siempre detrás del texto: aparece al entrar, sigue al puntero y cambia con la frase que pisas (de gris a negro) | La frase activa cambia con el scroll; foto fija detrás |
 | Viajes (catálogo) | Paso 1: la otra postal se apaga, el título pasa a azul (el fondo no cambia). Clic: la pestaña barre el módulo hacia la izquierda (1 s) y la guía entra con los datos escalonados y el mapa dibujándose | Igual, sin hover; las postales se pasan deslizando y el barrido deja la barra de arriba |
@@ -150,6 +150,10 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
 
+## Home sin «¿Te vienes?» (3 dic 2026)
+
+Quitada la sección «La primera historia de Fondo… ¿te vienes?» con sus cuatro acciones (Cuenta conmigo, Tengo alguna pregunta, Ya tengo el Open Water, Le interesa a un amigo). Después de «Cómo viajamos» va directamente «Cartas desde el fondo».
+
 ## Cómo viajamos (3 dic 2026)
 
 - Acordeón de clic: cada fila se abre al pulsarla y cierra la que estuviera abierta. Al bajar, las filas pasan de gris a negro.
@@ -162,7 +166,7 @@ Auditoría de todos los elementos clicables. Regla de base: los enlaces llevan a
 
 | Nivel | Clase | Aspecto | Cuándo |
 |---|---|---|---|
-| Principal | `.btn.btn--primary` | Óvalo azul relleno, texto blanco, 48 px de alto, 16 px semibold. Al pasar, negro | La conversión: «Me interesa», «Cuenta conmigo», «Quiero reservar mi plaza». Una por bloque |
+| Principal | `.btn.btn--primary` | Óvalo azul relleno, texto blanco, 48 px de alto, 16 px semibold. Al pasar, negro | La conversión: «Me interesa», «Quiero reservar mi plaza». Una por bloque |
 | Secundario | `.btn.btn--secondary` (+ `.btn--on-dark` sobre azul) | Óvalo con borde de 1,5 px, sin relleno. Al pasar, se rellena | La alternativa a la principal o una acción con peso propio: WhatsApp, compartir |
 | Enlace | `.link` + `<span class="u">` | Texto subrayado, 16 px semibold. Al pasar, al 50 % y sin subrayado | Ir a más contenido: «Leer todas las cartas», «Descubre todos los detalles», «Tengo alguna pregunta» (#preguntas) |
 | Navegación | cabecera, menú, footer | Sin subrayar; se subraya al pasar | Moverse por la web |
@@ -198,5 +202,5 @@ Los enlaces pendientes muestran un aviso «Pendiente» al pulsarlos.
 - Instagram y textos legales.
 - La Herradura y Baja California: se probaron como segunda postal de cada tipo el 3 dic 2026 y se quitaron el mismo día al volver a la guía de un destino por tipo.
 - Mar Rojo (info de Joan, 17 nov 2026): las fotos son provisionales, del Figma («Mundo visual»), no del barco ni de la ruta. Por confirmar con Joan: los nombres de las dos inmersiones del día 6 (en el PDF, «Torfa o Fanosa de Fasma»; en la web va «Dos inmersiones, de camino a puerto»), el precio de las sesiones con Pau (30 € en el cartel, 35 € en la hoja de reserva; en la web va 30 €), el nivel recomendado (la web dice Advanced o experiencia parecida, por el Thistlegorm) y si queremos nombrar a Buceo Travel / Viajes Macuvi en la web. Los datos bancarios no se publican: van en el contrato.
-- Revisar contenido: «seis inmersiones» en el texto del Open Water frente a las 4 inmersiones del gráfico y del catálogo; el título de «Dónde pasa» repite el de «¿Te vienes?». (El «10 plazas» de la antigua guía de la home ya no está: el catálogo usa las 12 personas de la página del viaje.)
+- Revisar contenido: «seis inmersiones» en el texto del Open Water frente a las 4 inmersiones del gráfico y del catálogo; el título de «Dónde pasa» repetía el de «¿Te vienes?» (sección quitada de la home el 3 dic). (El «10 plazas» de la antigua guía de la home ya no está: el catálogo usa las 12 personas de la página del viaje.)
 - Versión en inglés.
