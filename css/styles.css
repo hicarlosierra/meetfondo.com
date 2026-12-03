@@ -2646,3 +2646,9 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
   .cat[data-step="2"] .cat-guide.is-active .cat-guide__stage { transform: none; }
   .cat-guide__stage > *, .cat[data-step="2"] .cat-guide.is-active .cat-guide__stage > * { transform: none; transition: none; }
 }
+
+/* Marquee «Algo más que inmersiones» en móvil: óvalos un 40 % más grandes (3 dic) */
+@media (max-width: 899px) {
+  .marquee .oval { width: calc(210 * var(--zu)); }
+  .marquee .oval > span { font-size: calc(21 * var(--zu)); }
+}
