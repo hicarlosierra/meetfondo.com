@@ -272,8 +272,8 @@
 
   /* =======================================================================
      3. Viajes: catálogo en dos pasos (#viajes)
-        Paso 1: dos postales, una por punto de partida. Al pulsar una, su sello
-        se marca y, al terminar el golpe (0,64 s), la pestaña de la izquierda
+        Paso 1: dos postales, una por punto de partida. Con ratón, el puntero es
+        el sello; al pulsar, lo marca donde esté y, tras el golpe, la pestaña de la izquierda
         barre el módulo y deja la guía del destino (paso 2). El barrido lo hace
         el CSS a partir de data-step y .is-active.
         La URL guarda el destino (#viajes/mar-rojo); el botón atrás, «Volver»
@@ -299,7 +299,10 @@
       current = key;
       sec.dataset.step = key ? '2' : '1';
       pick.inert = !!key;
-      if (!key) $$('.is-stamping', pick).forEach((c) => c.classList.remove('is-stamping'));   // al volver, postales sin marcar
+      if (!key) {   // al volver, postales sin marcar
+        $$('.is-stamping', pick).forEach((c) => c.classList.remove('is-stamping'));
+        $$('.cat-print', pick).forEach((p) => p.remove());
+      }
       guides.forEach((g) => { const on = g.dataset.catGuide === key; g.inert = !on; g.classList.toggle('is-active', on); });
       // Si el módulo queda fuera de pantalla (sobre todo en móvil), se recoloca. Nunca al cargar sin enlace directo.
       if (scroll) {
@@ -322,19 +325,46 @@
       else { history.replaceState(null, '', '#viajes'); render(null, { focus: true, scroll: true }); }
     };
 
-    // Al pulsar una postal, su sello se marca (golpe y matasellos, en el CSS) y después arranca el barrido
+    // El sello: con ratón, el puntero se convierte en el isotipo al pasar por una postal. Al pulsar,
+    // el sello se queda marcado donde estaba (golpe y matasellos, en el CSS) y después arranca el barrido.
+    // En táctil o con teclado, el sello cae sobre la postal (donde se tocó, o arriba a la derecha).
+    const MARK = '<svg class="cat-print__mark" viewBox="0 0 124 50" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false">'
+      + [10, 20, 30, 40].map((y) => `<path d="M2 ${y} q 6 -5 12 0${' t 12 0'.repeat(9)}"/>`).join('') + '</svg>';
     let stamping = false;
-    const stamp = (card) => {
+    const at = (el, x, y) => { el.style.setProperty('--x', `${x}px`); el.style.setProperty('--y', `${y}px`); };
+    $$('.cat-post', pick).forEach((card) => {
+      const cur = $('.cat-cursor', card);
+      card.addEventListener('pointermove', (e) => {
+        if (!isMouse(e) || stamping) return;
+        const r = card.getBoundingClientRect();
+        at(cur, e.clientX - r.left, e.clientY - r.top);
+        card.classList.add('is-cursor');
+      });
+      card.addEventListener('pointerleave', () => card.classList.remove('is-cursor'));
+    });
+    const stamp = (card, e) => {
       if (stamping) return;
       if (mqReduce.matches) { open(card.dataset.catOpen, card); return; }
       stamping = true;
+      const r = card.getBoundingClientRect();
+      const mouse = card.classList.contains('is-cursor');
+      let x, y;
+      if (e.detail > 0 && (e.clientX || e.clientY)) { x = e.clientX - r.left; y = e.clientY - r.top; }
+      else { const rr = $('.cat-post__right', card).getBoundingClientRect(); x = rr.left - r.left + rr.width / 2; y = rr.top - r.top + rr.width * 0.4; }
+      card.classList.remove('is-cursor');
+      const print = document.createElement('span');
+      print.className = `cat-print${mouse ? '' : ' is-drop'}`;
+      print.setAttribute('aria-hidden', 'true');
+      print.innerHTML = MARK + $('.cat-iso', card).outerHTML;
+      at(print, x, y);
+      card.append(print);
       card.classList.add('is-stamping');
-      setTimeout(() => { stamping = false; open(card.dataset.catOpen, card); }, 640);
+      setTimeout(() => { stamping = false; open(card.dataset.catOpen, card); }, mouse ? 560 : 680);
     };
 
     sec.addEventListener('click', (e) => {
       const card = e.target.closest('[data-cat-open]');
-      if (card) { e.preventDefault(); stamp(card); return; }
+      if (card) { e.preventDefault(); stamp(card, e); return; }
       if (e.target.closest('[data-cat-back]')) close();
     });
     sec.addEventListener('keydown', (e) => { if (e.key === 'Escape' && current && !document.documentElement.classList.contains('wl-open')) close(); });
