@@ -348,7 +348,7 @@
       const mouse = card.classList.contains('is-cursor');
       let x, y;
       if (e.detail > 0 && (e.clientX || e.clientY)) { x = e.clientX - r.left; y = e.clientY - r.top; }
-      else { x = r.width * 0.83; y = r.height * 0.58; }   // sin puntero (teclado): el sello cae arriba en el lado derecho de la postal, como un sello de verdad
+      else { x = r.width * 0.83; y = r.height * 0.78; }   // sin puntero (teclado): el sello cae en el lado derecho de la postal, debajo de los destinos
       card.classList.remove('is-cursor');
       const print = document.createElement('span');
       print.className = `cat-print${mouse ? '' : ' is-drop'}`;
