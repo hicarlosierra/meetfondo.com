@@ -348,7 +348,7 @@
       const mouse = card.classList.contains('is-cursor');
       let x, y;
       if (e.detail > 0 && (e.clientX || e.clientY)) { x = e.clientX - r.left; y = e.clientY - r.top; }
-      else { const rr = $('.cat-post__right', card).getBoundingClientRect(); x = rr.left - r.left + rr.width / 2; y = rr.top - r.top + rr.width * 0.4; }
+      else { x = r.width * 0.78; y = r.height * 0.64; }   // sin puntero (teclado): el sello cae a la derecha del titular
       card.classList.remove('is-cursor');
       const print = document.createElement('span');
       print.className = `cat-print${mouse ? '' : ' is-drop'}`;

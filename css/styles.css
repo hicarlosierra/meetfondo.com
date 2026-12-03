@@ -2280,20 +2280,22 @@ html { scrollbar-gutter: stable; }
 .cat-pick__cards::-webkit-scrollbar { display: none; }
 .cat-pick__cal { display: none; }
 
-/* La postal de papel (como la de referencia): foto arriba y, en el dorso, tres niveles de mensaje
-   a la izquierda de la raya y el lado derecho en blanco. Se mide en «--u» (460 de ancho × 600 de alto) */
+/* La tarjeta (referencia de Carlos, 3 dic): foto arriba con la etiqueta del viaje encima,
+   el titular grande en el panel amarillo y la nota en cursiva al pie. Sin raya ni columna derecha.
+   Se mide en «--u» (460 de ancho × 600 de alto) */
 .cat-post { flex: none; width: min(280px, 74vw); aspect-ratio: 460 / 600; scroll-snap-align: start; container-type: inline-size;
   display: flex; flex-direction: column; background: var(--mantequilla); color: var(--negro); transition: opacity 0.45s var(--ease-out); }
 .cat-post > * { --u: calc(100cqi / 460); }
-.cat-post__photo { flex: none; display: block; height: 45%; overflow: hidden; background: var(--negro); }
+.cat-post__photo { position: relative; flex: none; display: block; height: 46%; overflow: hidden; background: var(--negro); }
+.cat-post__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(8 14 22 / 0.42), rgb(8 14 22 / 0) 45%); }
 .cat-post__photo img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
-.cat-post__back { flex: 1; min-height: 0; display: grid; grid-template-columns: 60% minmax(0, 1fr); padding: calc(26 * var(--u)) calc(24 * var(--u)) calc(22 * var(--u)); }
-.cat-post__left { display: flex; flex-direction: column; min-width: 0; padding-right: calc(18 * var(--u)); }
-.cat-post__title { font-weight: 400; font-size: calc(30 * var(--u)); line-height: 1; letter-spacing: -0.04em; transition: color 0.35s var(--ease-out); }
+.cat-post__tag { position: absolute; z-index: 1; top: calc(20 * var(--u)); left: calc(22 * var(--u)); right: calc(22 * var(--u)); display: flex; flex-direction: column; color: var(--blanco); font-size: max(12px, calc(16 * var(--u))); line-height: 1.25; letter-spacing: -0.01em; }
+.cat-post__tag strong { font-weight: 700; }
+.cat-post__place { font-weight: 400; }
+.cat-post__back { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: calc(34 * var(--u)) calc(22 * var(--u)) calc(26 * var(--u)); }
+.cat-post__title { font-weight: 400; font-size: calc(54 * var(--u)); line-height: 1; letter-spacing: -0.045em; transition: color 0.35s var(--ease-out); }
 .cat-post__title strong { font-weight: 700; }
-.cat-post__note { margin-top: calc(22 * var(--u)); font-weight: 400; font-size: max(12px, calc(18 * var(--u))); line-height: 1.25; letter-spacing: -0.01em; color: var(--azul); }
-.cat-post__addr { margin-top: auto; padding-top: calc(14 * var(--u)); font-weight: 700; font-size: max(11px, calc(12 * var(--u))); line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; }
-.cat-post__right { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; border-left: 1px solid rgb(25 25 25 / 0.45); }
+.cat-post__note { margin-top: auto; padding-top: calc(16 * var(--u)); font-style: italic; font-weight: 400; font-size: max(12px, calc(17 * var(--u))); line-height: 1.3; letter-spacing: -0.005em; }
 
 /* El sello: con ratón, el puntero se convierte en el isotipo a dos tintas al pasar por una
    postal (.cat-cursor, lo mueve js/main.js). Al pulsar, el sello se queda marcado donde
