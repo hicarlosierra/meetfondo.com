@@ -2284,8 +2284,10 @@ html { scrollbar-gutter: stable; }
 
 /* ---------- Paso 1 · Elige tu punto de partida: dos postales en vertical, en amarillo ---------- */
 .cat-pick { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 40px 0; background: var(--negro); color: var(--blanco); overflow: hidden;
-  transition: transform var(--sweep) var(--sweep-ease); }
-.cat[data-step="2"] .cat-pick { transform: translateX(-14%); }
+  transition: transform var(--sweep) var(--sweep-ease), visibility 0s; }
+/* Al terminar el barrido, el paso 1 se oculta: si no, su fondo oscuro asomaba como una raya
+   gris en el borde de arriba y de abajo de la guía (antialias de bordes en medio píxel) */
+.cat[data-step="2"] .cat-pick { transform: translateX(-14%); visibility: hidden; transition: transform var(--sweep) var(--sweep-ease), visibility 0s linear var(--sweep); }
 .cat-pick__photo { position: absolute; inset: 0; overflow: hidden; }
 .cat-pick__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 14 22 / 0.5), rgb(8 14 22 / 0.25) 55%, rgb(8 14 22 / 0.3)); }
 .cat-pick__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }   /* fondo fijo: no cambia al pasar por las postales */
@@ -2298,7 +2300,7 @@ html { scrollbar-gutter: stable; }
 /* La postal de papel (como la de referencia): foto arriba y, en el dorso, tres niveles de mensaje
    a la izquierda de la raya y el lado derecho en blanco. Se mide en «--u» (460 de ancho × 600 de alto) */
 .cat-post { flex: none; width: min(280px, 74vw); aspect-ratio: 460 / 600; scroll-snap-align: start; container-type: inline-size;
-  display: flex; flex-direction: column; background: var(--beige); color: var(--negro); transition: opacity 0.45s var(--ease-out); }
+  display: flex; flex-direction: column; background: var(--mantequilla); color: var(--negro); transition: opacity 0.45s var(--ease-out); }
 .cat-post > * { --u: calc(100cqi / 460); }
 .cat-post__photo { flex: none; display: block; height: 45%; overflow: hidden; background: var(--negro); }
 .cat-post__photo img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
