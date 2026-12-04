@@ -2544,3 +2544,8 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
   .exp .exp-card:active { transform: scale(0.985); }
   .exp .exp-card { transition: transform 0.2s var(--ease-out); }
 }
+
+/* Manifiesto con el mismo peso que la entradilla de la home (4 dic): mismo tamaño,
+   600 de peso, interlineado y tracking. Tope de 10svh para que siga cabiendo en
+   pantallas bajas */
+.manifiesto .manifiesto__text { font-weight: 600; font-size: min(clamp(36px, 4.75cqi, calc(76 * var(--zw))), 10svh); line-height: 0.98; letter-spacing: -0.045em; }

@@ -150,6 +150,10 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
 
+## Manifiesto con el peso de la entradilla (4 dic 2026)
+
+«Nuestras experiencias van más allá…» usa el mismo tamaño, peso (600), interlineado y tracking que la parte sin negrita de la entradilla de la home, con un tope de 10svh para pantallas bajas. Sigue pasando de gris a negro al bajar.
+
 ## «Dentro y fuera» más de revista (4 dic 2026)
 
 En escritorio, la columna de la derecha («Good things take depth.», las dos fotos y el texto) empieza a unos tres cuartos de la altura de la foto grande (`margin-top: 37vw`) y baja por debajo de ella, como un bloque bajado a posta; después, más aire antes del catálogo (`padding-bottom` = 2,5 × `--sec`). En móvil no cambia.
@@ -170,7 +174,7 @@ Sustituye al catálogo en dos pasos (postales + barrido + guía), que queda en e
 - Postal con la composición de la de Palmira (4 dic) y los textos de siempre: foto arriba; en el dorso, a la izquierda de la raya, el nombre en mayúsculas, los cuatro datos (cifra y etiqueta) y el lugar en negrita al pie; a la derecha, el sello de puntos con la fecha («Pronto» si no tiene) y «Ver el viaje ↗». Los viajes sin fecha solo llevan nombre, lugar y «Avísame». En reposo (224 de 1400) solo foto, nombre, raya, sello vacío y lugar; abierta (320) enseña todo. El texto se mide en unidades de la postal (`--k`), así crece con ella.
 - Efecto papel: grano fino y vetas suaves (dos SVG de ruido `feTurbulence` en línea, en `::after`, con multiply) sobre toda la postal, también la foto, y una sombra muy leve hacia los bordes, al 35 % (muy sutil). El color sigue siendo el beige de la web.
 - Viajes sin fecha (La Herradura, Baja California): «Avísame», con la foto algo desaturada en reposo, y abren la lista de espera (cajón azul) con su propio texto.
-- Móvil (4 dic, v2): un solo bloque sobre el mar. Arriba, «Hay un viaje para ti.» / «Elige tu punto de partida.» en dos líneas y un filtro en óvalos («Aún no buceo» · «Ya buceo», con role tablist) que enseña un camino u otro; las postales del camino, todas abiertas, se deslizan con el dedo y el óvalo va fijo en el centro de la foto. Sin flechas ni calendario.
+- Móvil (4 dic, v3): sin óvalo «Me interesa» / «Avísame» en táctil, la postal entera es el botón; el filtro son dos óvalos grandes (64 px) que se reparten el ancho. Antes (v2): un solo bloque sobre el mar. Arriba, «Hay un viaje para ti.» / «Elige tu punto de partida.» en dos líneas y un filtro en óvalos («Aún no buceo» · «Ya buceo», con role tablist) que enseña un camino u otro; las postales del camino, todas abiertas, se deslizan con el dedo y el óvalo va fijo en el centro de la foto. Sin flechas ni calendario.
 - La foto de Baja California (`baja-california.webp`) es provisional: es la del tiburón que ya se usó antes.
 
 ## Newsletter de la home (3 dic 2026)
