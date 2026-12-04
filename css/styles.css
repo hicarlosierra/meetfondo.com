@@ -2456,33 +2456,32 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 .exp-card__photo img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; transition: filter 0.5s var(--ease-out); }
 .exp-card--soon:not(.is-focus) .exp-card__photo img { filter: grayscale(0.7) saturate(0.92) contrast(0.96); }
 /* Dorso como la postal de Palmira: a la izquierda de la raya, el nombre en mayúsculas,
-   una nota en azul (como escrita a boli, sin letra manuscrita) y la dirección en negrita al
-   pie; a la derecha, el sello de puntos con la fecha y los datos como líneas de dirección */
-.exp-card__back { flex: 1; min-height: 0; display: grid; grid-template-columns: 54% 1fr; padding: calc(20 * var(--k)) calc(18 * var(--k)) calc(14 * var(--k)) calc(19 * var(--k)); }
+   los cuatro datos y el lugar en negrita al pie; a la derecha, el sello de puntos con la
+   fecha y «Ver el viaje» */
+.exp-card__back { flex: 1; min-height: 0; display: grid; grid-template-columns: 58% 1fr; padding: calc(20 * var(--k)) calc(18 * var(--k)) calc(16 * var(--k)) calc(19 * var(--k)); }
 .exp-card__left { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding-right: calc(12 * var(--k)); border-right: 1px solid rgb(25 25 25 / 0.55); }
-.exp-card__name { font-weight: 600; font-size: calc(25 * var(--k)); line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase; }
-.exp-card__note { margin-top: calc(12 * var(--k)); color: var(--azul); font-style: italic; font-size: max(11px, calc(13 * var(--k))); line-height: 1.25; letter-spacing: -0.01em; }
-.exp-card__addr { margin-top: auto; padding-top: calc(8 * var(--k)); font-weight: 700; font-size: max(9px, calc(9.5 * var(--k))); line-height: 1.12; letter-spacing: 0.01em; text-transform: uppercase; }
-.exp-card__code { margin-top: calc(6 * var(--k)); font-family: var(--font-mono); font-size: max(8px, calc(7 * var(--k))); letter-spacing: 0.06em; opacity: 0.6; }
+.exp-card__name { font-weight: 600; font-size: calc(24 * var(--k)); line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; }
+.exp-card__stats { display: grid; grid-template-columns: 1fr 1fr; gap: calc(12 * var(--k)) calc(8 * var(--k)); margin-top: calc(16 * var(--k)); min-height: 0; overflow: hidden; }
+.exp-card__stat { display: flex; flex-direction: column; gap: calc(3 * var(--k)); min-width: 0; }
+.exp-card__stat strong { font-weight: 600; font-size: calc(16 * var(--k)); line-height: 1.05; letter-spacing: -0.03em; white-space: nowrap; }
+.exp-card__stat span { font-size: max(10px, calc(10 * var(--k))); line-height: 1.2; opacity: 0.7; }
+.exp-card__addr { margin-top: auto; padding-top: calc(8 * var(--k)); font-weight: 700; font-size: max(9px, calc(9.5 * var(--k))); line-height: 1.15; letter-spacing: 0.01em; text-transform: uppercase; }
 .exp-card__right { display: flex; flex-direction: column; align-items: flex-end; min-width: 0; min-height: 0; padding-left: calc(12 * var(--k)); }
 .exp-card__stamp { --d: calc(5 * var(--k)); flex: none; display: grid; place-items: center; width: calc(40 * var(--k)); aspect-ratio: 1;
   background: radial-gradient(circle, rgb(25 25 25 / 0.75) 0 0.9px, transparent 1.3px) 0 0 / var(--d) var(--d) repeat-x, radial-gradient(circle, rgb(25 25 25 / 0.75) 0 0.9px, transparent 1.3px) 0 100% / var(--d) var(--d) repeat-x,
     radial-gradient(circle, rgb(25 25 25 / 0.75) 0 0.9px, transparent 1.3px) 0 0 / var(--d) var(--d) repeat-y, radial-gradient(circle, rgb(25 25 25 / 0.75) 0 0.9px, transparent 1.3px) 100% 0 / var(--d) var(--d) repeat-y;
   font-family: var(--font-mono); font-size: max(8px, calc(8.5 * var(--k))); line-height: 1.25; letter-spacing: 0.02em; text-transform: uppercase; text-align: center; }
-.exp-card__lines { align-self: stretch; display: flex; flex-direction: column; gap: calc(6 * var(--k)); margin-top: calc(14 * var(--k)); min-height: 0; overflow: hidden;
-  font-family: var(--font-mono); font-size: max(9px, calc(9 * var(--k))); line-height: 1.2; letter-spacing: 0.01em; text-transform: uppercase; }
-.exp-card__lines > span { padding-bottom: calc(5 * var(--k)); border-bottom: 1px dotted rgb(25 25 25 / 0.35); white-space: nowrap; overflow: hidden; text-overflow: clip; }
 .exp-card__more { margin-top: auto; padding-top: calc(8 * var(--k)); font-weight: 600; font-size: max(10px, calc(10.5 * var(--k))); line-height: 1.2;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; white-space: nowrap; }
-/* En reposo: foto, nombre, raya, sello vacío y dirección */
-.exp-card:not(.is-focus) :is(.exp-card__note, .exp-card__lines, .exp-card__more, .exp-card__code, .exp-card__stamp > span) { opacity: 0; }
-.exp-card :is(.exp-card__note, .exp-card__lines, .exp-card__more, .exp-card__code, .exp-card__stamp > span) { transition: opacity 0.35s var(--ease-out) 0.12s; }
+/* En reposo: foto, nombre, raya, sello vacío y lugar */
+.exp-card:not(.is-focus) :is(.exp-card__stats, .exp-card__more, .exp-card__stamp > span) { opacity: 0; }
+.exp-card :is(.exp-card__stats, .exp-card__more, .exp-card__stamp > span) { transition: opacity 0.35s var(--ease-out) 0.12s; }
 /* Papel: grano fino y vetas suaves por encima de toda la postal (también de la foto, como
    impresa), más una sombra muy leve hacia los bordes. El color sigue siendo el beige de la web.
    Son dos SVG de ruido (feTurbulence) en línea: sin imágenes que cargar */
 .exp-card::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.27 0 0 0 0 0.2 1.25 0 0 0 -0.58'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.03' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.28 0.7 0 0 0 -0.27'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); background-size: 220px 220px, 600px 600px;
-  box-shadow: inset 0 0 calc(28 * var(--u)) rgb(110 90 60 / 0.10); mix-blend-mode: multiply; opacity: 0.7; }
+  box-shadow: inset 0 0 calc(28 * var(--u)) rgb(110 90 60 / 0.10); mix-blend-mode: multiply; opacity: 0.35; }
 .exp-card__photo img { filter: saturate(0.92) contrast(0.96); }
 
 /* El óvalo «Me interesa» / «Avísame»: con ratón sigue al cursor recortado por la postal */
@@ -2534,7 +2533,7 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
   .exp-path__sub { margin-top: 12px; font-size: 17px; }
   .exp-path__cards { min-height: 0; gap: 14px; margin: 28px calc(-1 * var(--pad-x)) 0; padding: 0 var(--pad-x); scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad-x); align-items: stretch; }
   .exp-card, .exp-card.is-focus { width: min(300px, 76vw); opacity: 1; scroll-snap-align: start; }
-  .exp-card:not(.is-focus) :is(.exp-card__note, .exp-card__lines, .exp-card__more, .exp-card__code, .exp-card__stamp > span) { opacity: 1; }
+  .exp-card:not(.is-focus) :is(.exp-card__stats, .exp-card__more, .exp-card__stamp > span) { opacity: 1; }
   .exp-card--soon:not(.is-focus) .exp-card__photo img { filter: saturate(0.92) contrast(0.96); }
   .exp-card:not(.is-focus) .exp-card__oval { opacity: 1; }
   .exp-path__foot { display: none; }
