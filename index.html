@@ -46,7 +46,7 @@
   <link rel="icon" href="assets/favicon.svg?v=fe84fd92" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest?v=fe84fd92">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=fe84fd92">
-  <link rel="stylesheet" href="css/styles.css?v=d3487d89">
+  <link rel="stylesheet" href="css/styles.css?v=ef7ecaeb">
   <script>
     /* Antes del primer pintado: decide si se ve el loader.
        ONCE = true lo enseña en la primera visita de cada sesión y cada vez que se recarga la página
@@ -63,7 +63,7 @@
     })(document);
   </script>
   <script src="js/loader.js?v=54cb8408" defer></script>
-  <script src="js/main.js?v=d8373a6f" defer></script>
+  <script src="js/main.js?v=bd1365e0" defer></script>
 </head>
 <body>
 
@@ -245,160 +245,90 @@
     </div>
   </section>
 
-  <!-- ============ 03 · Viajes: catálogo en dos pasos (3 dic 2026) ============
-       Paso 1: dos postales de papel, una al lado de otra, sobre el mar a sangre. Cada una
-       con su foto y, en el dorso, tres niveles de mensaje: el título («Quiero empezar
-       a bucear.»), la nota en azul («Porque…») y la «dirección» en mayúsculas (el tipo
-       de viaje y dónde). Al pasar por una postal, el ratón se convierte en el sello (el
-       isotipo a dos tintas); al pulsar, lo marca donde esté (el golpe) y
-       arranca el barrido. En táctil o con teclado, el sello cae sobre la postal.
-       Al pasar por una, la otra se apaga; el fondo se queda quieto.
-       Paso 2: la guía del destino (la de antes: foto alta, datos y mapa en blanco
-       sobre la foto grande, nombre grande y «Descubre todos los detalles»). Entra con
-       un barrido: la pestaña de la izquierda llega desde la derecha, barre el módulo
-       y se queda fija. Las fotos abren «Me interesa» con el óvalo que sigue al cursor.
-       Sin JS, las postales llevan a la página del viaje. URL del paso 2: #viajes/<destino>.
+  <!-- ============ 03 · Viajes: dos caminos (4 dic 2026) ============
+       El módulo se parte en dos mitades, una por camino: «Aprende a bucear»
+       (campamentos Open Water) y «Sigue explorando» (viajes para buceadores).
+       Con ratón, la mitad en la que estás se enciende (el mar oscuro de fondo,
+       texto en blanco) y la otra se queda en mantequilla y apagada.
+       Cada viaje es una postal: al acercarte crece y enseña sus datos; el óvalo
+       «Me interesa» sigue al cursor dentro de la postal y lleva a la página del
+       viaje. Los viajes sin fecha dicen «Avísame» y abren la lista de espera.
+       Las flechas pasan de postal dentro de cada camino.
+       Para añadir un viaje: copiar una postal dentro de su camino (exp-card;
+       con --soon y data-waitlist si aún no tiene fecha, y su texto en WL_TRIPS).
+       En móvil, los dos caminos van uno debajo del otro y las postales se
+       deslizan en horizontal, todas abiertas.
        Lógica en js/main.js (3. Viajes). -->
-  <section class="cat" id="viajes" aria-labelledby="cat-title" data-cat data-step="1">
-    <div class="cat__steps">
+  <section class="exp" id="viajes" aria-labelledby="exp-title" data-exp>
+    <h2 class="sr-only" id="exp-title">Hay un viaje para ti. Elige tu punto de partida.</h2>
 
-      <!-- Paso 1 · Elige tu punto de partida: dos postales en amarillo sobre una foto a sangre -->
-      <div class="cat-pick" data-cat-pick>
-        <div class="cat-pick__photo" aria-hidden="true">
-          <img class="cat-pick__img" src="assets/img/mar-azul.webp" width="2576" height="1717" alt="" loading="lazy" decoding="async">
-        </div>
-        <h2 class="cat-pick__title" id="cat-title"><strong>Hay una experiencia para ti.</strong> Elige tu punto de partida.</h2>
-        <div class="cat-pick__cards">
-          <a class="cat-post" href="viajes/costa-brava/" data-cat-open="costa-brava">
-            <span class="cat-cursor" aria-hidden="true"><svg class="cat-iso" viewBox="0 0 384 416" fill="none" focusable="false"><path d="M214.738 389.112C207.742 388.956 198.978 387.713 187.866 385.306C182.682 384.187 174.523 382.888 169.723 382.416C135.531 379.031 107.341 364.696 80.7801 337.181C56.1083 311.633 44.2008 288.424 36.829 251.525C34.6904 240.793 31.3526 226.942 29.4249 220.744C23.3702 201.329 22.7029 182.986 27.5222 168.713C28.7216 165.172 32.1726 157.638 35.2062 151.968C38.23 146.299 42.0233 138.232 43.6258 134.041C48.6034 121.047 54.742 108.709 61.9361 97.2939C72.5482 80.4515 80.1012 72.7261 98.4678 59.9458C103.505 56.4372 109.18 52.2377 111.07 50.6088C125.542 38.1743 140.187 30.9329 156.05 28.3969C168.398 26.415 177.842 26.8527 192.698 30.1033C198.429 31.3544 209.482 33.772 217.267 35.4787C237.331 39.8681 248.332 44.7516 262.556 55.5645C275.923 65.7287 284.591 75.8421 300.327 99.6189C306.149 108.415 312.888 118.277 315.309 121.519C317.731 124.772 322.614 132.21 326.176 138.057C329.728 143.907 336.34 154.728 340.862 162.121C351.713 179.861 354.504 186.92 356.242 201.033C358.495 219.27 356.143 231.222 343.156 267.545C327.906 310.154 314.488 329.518 287.805 347.448C279.013 353.356 272.247 359.083 264.133 367.474C258.819 372.965 250.367 379.147 242.931 382.959C237.879 385.556 220.943 389.249 214.738 389.112Z" fill="currentColor"/><path d="M121.601 267.832C120.912 267.454 120.171 267.255 119.378 267.232C118.585 267.21 117.783 267.351 116.974 267.656C116.164 267.962 115.475 268.391 114.908 268.944C114.34 269.496 113.867 270.154 113.487 270.918C113.108 271.681 112.809 272.795 112.592 274.261C112.374 275.726 112.318 277.088 112.423 278.346C112.529 279.604 112.807 280.808 113.258 281.958C113.709 283.108 114.166 283.881 114.627 284.275C115.089 284.669 115.646 284.872 116.297 284.885C116.949 284.898 117.629 284.632 118.338 284.09C119.046 283.547 119.895 282.208 120.885 280.072C121.874 277.936 122.565 275.813 122.958 273.701C123.35 271.59 123.395 270.178 123.091 269.466C122.787 268.754 122.291 268.209 121.601 267.832ZM110.316 258.998C111.212 260.87 111.884 261.872 112.331 262.001C112.778 262.131 113.784 261.873 115.349 261.225C116.913 260.577 118.2 259.828 119.208 258.977C120.216 258.126 121.371 256.907 122.672 255.32C123.974 253.732 125.756 250.517 128.019 245.673C130.283 240.83 131.752 237.362 132.427 235.27C133.102 233.178 133.652 231.045 134.076 228.87C134.5 226.695 134.573 225.005 134.295 223.801C134.017 222.597 133.517 221.838 132.796 221.525C132.075 221.211 131.259 221.088 130.348 221.156C129.437 221.224 127.7 221.63 125.138 222.372C122.575 223.114 120.023 224.203 117.482 225.638C114.941 227.073 113.205 228.284 112.275 229.272C111.345 230.26 110.532 231.454 109.836 232.853C109.14 234.253 108.626 236.24 108.294 238.817C107.963 241.393 107.993 244.933 108.385 249.435C108.776 253.938 109.42 257.126 110.316 258.998Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/><path d="M185.403 366.424C179.399 365.288 172.031 362.986 162.812 359.368C158.511 357.684 151.673 355.422 147.607 354.335C118.647 346.582 96.474 330.497 77.6456 303.58C60.1553 278.585 53.3173 257.388 52.4049 225.348C52.1443 216.03 51.3102 203.922 50.5629 198.441C48.2083 181.27 50.337 165.773 56.5929 154.482C58.1482 151.681 62.2318 145.851 65.6813 141.526C69.122 137.201 73.5793 130.972 75.5777 127.684C81.7814 117.489 88.8887 108.011 96.7694 99.4607C108.395 86.844 116.041 81.4426 133.748 73.3504C138.605 71.128 144.114 68.4173 145.982 67.3211C160.284 58.9598 173.968 54.9835 188.009 55.133C198.94 55.2426 207.011 56.9667 219.332 61.83C224.085 63.7035 233.251 67.3211 239.707 69.8723C256.346 76.4398 265.104 82.1203 275.765 93.2421C285.783 103.696 291.761 113.433 301.814 135.656C305.533 143.878 309.886 153.126 311.493 156.196C313.1 159.275 316.211 166.221 318.418 171.643C320.616 177.064 324.717 187.1 327.524 193.956C334.257 210.41 335.621 216.738 335.039 228.836C334.292 244.473 330.504 254.169 313.961 282.801C294.541 316.386 280.127 330.716 254.495 341.938C246.05 345.635 239.377 349.472 231.149 355.352C225.762 359.199 217.568 363.175 210.6 365.308C205.865 366.763 190.729 367.43 185.403 366.424ZM214.075 329.969C220.305 329.072 227.247 326.67 232.782 323.481C241.74 318.329 272.116 285.591 285.123 267.095C290.823 258.983 295.549 247.981 297.574 238.124C299.781 227.401 298.851 198.63 295.897 185.984C290.405 162.454 282.229 146.878 263.54 124.355C246.006 103.218 239.012 99.2714 204.952 91.2689C192.797 88.4087 181.562 88.9169 171.066 92.8036C157.781 97.7067 126.45 112.307 120.602 116.313C110.767 123.06 101.235 135.039 95.7094 147.615C93.4416 152.768 87.2379 170.427 84.3272 180.004C81.2427 190.139 81.2688 203.434 84.4054 225.348C87.1858 244.772 89.8532 255.545 95.4226 269.865C102.678 288.501 108.76 298.258 119.091 307.785C123.922 312.23 133.966 319.525 135.269 319.525C135.608 319.525 135.877 312.011 135.877 302.832C135.877 293.385 136.372 283.11 137.007 279.163C138.527 269.786 143.601 250.193 146.356 243.077C149.84 234.078 149.909 229.813 146.729 219.369C143.506 208.795 142.524 197.335 144.097 188.684C145.704 179.775 151.517 167.387 156.939 161.308C166.939 150.077 175.55 147.984 187.288 153.934C190.711 155.668 193.735 157.083 194.005 157.083C194.708 157.083 197.072 150.356 198.027 145.632C198.731 142.144 198.601 141.417 197.019 139.892C196.02 138.935 194.543 138.148 193.735 138.148C192.918 138.148 190.225 136.982 187.749 135.567C183.343 133.045 183.231 132.886 183.231 128.65C183.231 125.501 183.804 123.538 185.324 121.515C187.366 118.784 187.688 118.705 197.532 118.376C211.912 117.897 232.808 121.645 243.721 126.657C250.272 129.657 251.941 138.158 247.075 143.739C245.311 145.762 244.147 146.12 239.359 146.12C236.266 146.12 233.547 146.459 233.321 146.878C232.452 148.482 230.184 162.993 230.601 164.248C230.931 165.235 232.791 165.474 237.952 165.205C252.801 164.438 260.829 171.533 265.373 189.452C268.91 203.404 263.575 221.94 251.576 237.397C244.859 246.037 242.592 246.526 240.246 239.809C238.656 235.254 239.012 233.55 243.912 222.01C248.404 211.436 249.073 206.543 247.145 198.57C243.686 184.299 234.016 178.439 229.706 187.997C228.829 189.95 228.116 194.923 227.795 201.411C227.291 211.705 227.291 211.725 230.419 219.17C240.619 243.486 240.463 260.557 229.837 284.635C224.554 296.594 215.752 313.236 209.827 322.465C205.335 329.471 204.787 331.763 207.776 331.055C208.853 330.806 211.686 330.318 214.075 329.969ZM169.502 211.137C181.545 199.298 186.975 187.767 185.081 178.081C183.926 172.201 181.145 169.042 177.122 169.042C167.434 169.042 159.954 186.213 160.831 206.453C161.161 214.107 161.769 216.897 163.081 216.867C163.412 216.857 166.296 214.276 169.502 211.137Z" fill="white"/></svg></span>
-            <span class="cat-post__photo"><img src="assets/img/cala.webp" width="764" height="955" alt="" loading="lazy" decoding="async" draggable="false"></span>
-            <span class="cat-post__back">
-              <span class="cat-post__msg">
-                <span class="cat-post__title"><strong>Quiero<br>empezar</strong><br>a bucear.</span>
-                <span class="cat-post__note">Porque la primera vez no puede ser con cualquiera.</span>
-              </span>
-              <span class="cat-post__dest"><span class="sr-only">Destinos: </span>Costa Brava<br>La Herradura</span>
-            </span>
-            <span class="cat-post__tag"><strong>Campamentos Open Water</strong></span>
-          </a>
-          <a class="cat-post" href="viajes/mar-rojo/" data-cat-open="mar-rojo">
-            <span class="cat-cursor" aria-hidden="true"><svg class="cat-iso" viewBox="0 0 384 416" fill="none" focusable="false"><path d="M214.738 389.112C207.742 388.956 198.978 387.713 187.866 385.306C182.682 384.187 174.523 382.888 169.723 382.416C135.531 379.031 107.341 364.696 80.7801 337.181C56.1083 311.633 44.2008 288.424 36.829 251.525C34.6904 240.793 31.3526 226.942 29.4249 220.744C23.3702 201.329 22.7029 182.986 27.5222 168.713C28.7216 165.172 32.1726 157.638 35.2062 151.968C38.23 146.299 42.0233 138.232 43.6258 134.041C48.6034 121.047 54.742 108.709 61.9361 97.2939C72.5482 80.4515 80.1012 72.7261 98.4678 59.9458C103.505 56.4372 109.18 52.2377 111.07 50.6088C125.542 38.1743 140.187 30.9329 156.05 28.3969C168.398 26.415 177.842 26.8527 192.698 30.1033C198.429 31.3544 209.482 33.772 217.267 35.4787C237.331 39.8681 248.332 44.7516 262.556 55.5645C275.923 65.7287 284.591 75.8421 300.327 99.6189C306.149 108.415 312.888 118.277 315.309 121.519C317.731 124.772 322.614 132.21 326.176 138.057C329.728 143.907 336.34 154.728 340.862 162.121C351.713 179.861 354.504 186.92 356.242 201.033C358.495 219.27 356.143 231.222 343.156 267.545C327.906 310.154 314.488 329.518 287.805 347.448C279.013 353.356 272.247 359.083 264.133 367.474C258.819 372.965 250.367 379.147 242.931 382.959C237.879 385.556 220.943 389.249 214.738 389.112Z" fill="currentColor"/><path d="M121.601 267.832C120.912 267.454 120.171 267.255 119.378 267.232C118.585 267.21 117.783 267.351 116.974 267.656C116.164 267.962 115.475 268.391 114.908 268.944C114.34 269.496 113.867 270.154 113.487 270.918C113.108 271.681 112.809 272.795 112.592 274.261C112.374 275.726 112.318 277.088 112.423 278.346C112.529 279.604 112.807 280.808 113.258 281.958C113.709 283.108 114.166 283.881 114.627 284.275C115.089 284.669 115.646 284.872 116.297 284.885C116.949 284.898 117.629 284.632 118.338 284.09C119.046 283.547 119.895 282.208 120.885 280.072C121.874 277.936 122.565 275.813 122.958 273.701C123.35 271.59 123.395 270.178 123.091 269.466C122.787 268.754 122.291 268.209 121.601 267.832ZM110.316 258.998C111.212 260.87 111.884 261.872 112.331 262.001C112.778 262.131 113.784 261.873 115.349 261.225C116.913 260.577 118.2 259.828 119.208 258.977C120.216 258.126 121.371 256.907 122.672 255.32C123.974 253.732 125.756 250.517 128.019 245.673C130.283 240.83 131.752 237.362 132.427 235.27C133.102 233.178 133.652 231.045 134.076 228.87C134.5 226.695 134.573 225.005 134.295 223.801C134.017 222.597 133.517 221.838 132.796 221.525C132.075 221.211 131.259 221.088 130.348 221.156C129.437 221.224 127.7 221.63 125.138 222.372C122.575 223.114 120.023 224.203 117.482 225.638C114.941 227.073 113.205 228.284 112.275 229.272C111.345 230.26 110.532 231.454 109.836 232.853C109.14 234.253 108.626 236.24 108.294 238.817C107.963 241.393 107.993 244.933 108.385 249.435C108.776 253.938 109.42 257.126 110.316 258.998Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/><path d="M185.403 366.424C179.399 365.288 172.031 362.986 162.812 359.368C158.511 357.684 151.673 355.422 147.607 354.335C118.647 346.582 96.474 330.497 77.6456 303.58C60.1553 278.585 53.3173 257.388 52.4049 225.348C52.1443 216.03 51.3102 203.922 50.5629 198.441C48.2083 181.27 50.337 165.773 56.5929 154.482C58.1482 151.681 62.2318 145.851 65.6813 141.526C69.122 137.201 73.5793 130.972 75.5777 127.684C81.7814 117.489 88.8887 108.011 96.7694 99.4607C108.395 86.844 116.041 81.4426 133.748 73.3504C138.605 71.128 144.114 68.4173 145.982 67.3211C160.284 58.9598 173.968 54.9835 188.009 55.133C198.94 55.2426 207.011 56.9667 219.332 61.83C224.085 63.7035 233.251 67.3211 239.707 69.8723C256.346 76.4398 265.104 82.1203 275.765 93.2421C285.783 103.696 291.761 113.433 301.814 135.656C305.533 143.878 309.886 153.126 311.493 156.196C313.1 159.275 316.211 166.221 318.418 171.643C320.616 177.064 324.717 187.1 327.524 193.956C334.257 210.41 335.621 216.738 335.039 228.836C334.292 244.473 330.504 254.169 313.961 282.801C294.541 316.386 280.127 330.716 254.495 341.938C246.05 345.635 239.377 349.472 231.149 355.352C225.762 359.199 217.568 363.175 210.6 365.308C205.865 366.763 190.729 367.43 185.403 366.424ZM214.075 329.969C220.305 329.072 227.247 326.67 232.782 323.481C241.74 318.329 272.116 285.591 285.123 267.095C290.823 258.983 295.549 247.981 297.574 238.124C299.781 227.401 298.851 198.63 295.897 185.984C290.405 162.454 282.229 146.878 263.54 124.355C246.006 103.218 239.012 99.2714 204.952 91.2689C192.797 88.4087 181.562 88.9169 171.066 92.8036C157.781 97.7067 126.45 112.307 120.602 116.313C110.767 123.06 101.235 135.039 95.7094 147.615C93.4416 152.768 87.2379 170.427 84.3272 180.004C81.2427 190.139 81.2688 203.434 84.4054 225.348C87.1858 244.772 89.8532 255.545 95.4226 269.865C102.678 288.501 108.76 298.258 119.091 307.785C123.922 312.23 133.966 319.525 135.269 319.525C135.608 319.525 135.877 312.011 135.877 302.832C135.877 293.385 136.372 283.11 137.007 279.163C138.527 269.786 143.601 250.193 146.356 243.077C149.84 234.078 149.909 229.813 146.729 219.369C143.506 208.795 142.524 197.335 144.097 188.684C145.704 179.775 151.517 167.387 156.939 161.308C166.939 150.077 175.55 147.984 187.288 153.934C190.711 155.668 193.735 157.083 194.005 157.083C194.708 157.083 197.072 150.356 198.027 145.632C198.731 142.144 198.601 141.417 197.019 139.892C196.02 138.935 194.543 138.148 193.735 138.148C192.918 138.148 190.225 136.982 187.749 135.567C183.343 133.045 183.231 132.886 183.231 128.65C183.231 125.501 183.804 123.538 185.324 121.515C187.366 118.784 187.688 118.705 197.532 118.376C211.912 117.897 232.808 121.645 243.721 126.657C250.272 129.657 251.941 138.158 247.075 143.739C245.311 145.762 244.147 146.12 239.359 146.12C236.266 146.12 233.547 146.459 233.321 146.878C232.452 148.482 230.184 162.993 230.601 164.248C230.931 165.235 232.791 165.474 237.952 165.205C252.801 164.438 260.829 171.533 265.373 189.452C268.91 203.404 263.575 221.94 251.576 237.397C244.859 246.037 242.592 246.526 240.246 239.809C238.656 235.254 239.012 233.55 243.912 222.01C248.404 211.436 249.073 206.543 247.145 198.57C243.686 184.299 234.016 178.439 229.706 187.997C228.829 189.95 228.116 194.923 227.795 201.411C227.291 211.705 227.291 211.725 230.419 219.17C240.619 243.486 240.463 260.557 229.837 284.635C224.554 296.594 215.752 313.236 209.827 322.465C205.335 329.471 204.787 331.763 207.776 331.055C208.853 330.806 211.686 330.318 214.075 329.969ZM169.502 211.137C181.545 199.298 186.975 187.767 185.081 178.081C183.926 172.201 181.145 169.042 177.122 169.042C167.434 169.042 159.954 186.213 160.831 206.453C161.161 214.107 161.769 216.897 163.081 216.867C163.412 216.857 166.296 214.276 169.502 211.137Z" fill="white"/></svg></span>
-            <span class="cat-post__photo"><img src="assets/img/mr-hero-1440.webp" width="1440" height="1152" alt="" loading="lazy" decoding="async" draggable="false"></span>
-            <span class="cat-post__back">
-              <span class="cat-post__msg">
-                <span class="cat-post__title"><strong>Quiero<br>seguir</strong><br>explorando.</span>
-                <span class="cat-post__note">Porque cuando ya sabes bucear, empieza lo bueno.</span>
-              </span>
-              <span class="cat-post__dest"><span class="sr-only">Destinos: </span>Mar Rojo<br>Baja California</span>
-            </span>
-            <span class="cat-post__tag"><strong>Viajes para buceadores certificados</strong></span>
-          </a>
-        </div>
-        <p class="cat-pick__cal" aria-hidden="true">Calendario 2027</p>
+    <div class="exp-path exp-path--ow is-active" data-exp-path role="group" aria-labelledby="exp-ow-title">
+      <img class="exp-path__sea" src="assets/img/mar-azul.webp" width="2576" height="1717" alt="" loading="lazy" decoding="async">
+      <p class="exp-path__intro" aria-hidden="true"><strong>Hay un viaje para ti.</strong><span class="exp-path__intro-m"> Elige tu punto de partida.</span></p>
+      <h3 class="exp-path__title" id="exp-ow-title">Aprende a bucear</h3>
+      <p class="exp-path__sub">Campamentos para tu primera vez.</p>
+      <div class="exp-path__cards" data-exp-cards>
+        <a class="exp-card" href="viajes/costa-brava/" aria-label="Costa Brava. Campamento Open Water, junio de 2027. Me interesa: ver el viaje" data-follow-area>
+          <span class="oval oval--light exp-card__oval" data-follow aria-hidden="true"><span>Me interesa</span></span>
+          <span class="exp-card__photo"><img src="assets/img/cala.webp" width="764" height="955" alt="" loading="lazy" decoding="async" draggable="false"></span>
+          <span class="exp-card__back" aria-hidden="true">
+            <span class="exp-card__name">Costa Brava</span>
+            <span class="exp-card__stamp"><span>Jun<br>2027</span></span>
+            <span class="exp-card__stats"><span class="exp-card__stat"><strong>4 días</strong><span>Duración</span></span><span class="exp-card__stat"><strong>4</strong><span>Inmersiones</span></span><span class="exp-card__stat"><strong>18 m</strong><span>Profundidad</span></span><span class="exp-card__stat"><strong>12</strong><span>Personas</span></span></span>
+            <span class="exp-card__loc">Tossa de Mar, Girona</span>
+            <span class="exp-card__more">Ver el viaje <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+        <a class="exp-card exp-card--soon" href="#lista" data-waitlist="la-herradura" aria-label="La Herradura. Campamento Open Water, aún sin fechas. Avísame" data-follow-area>
+          <span class="oval oval--light exp-card__oval" data-follow aria-hidden="true"><span>Avísame</span></span>
+          <span class="exp-card__photo"><img src="assets/img/barcas-rocas.webp" width="736" height="981" alt="" loading="lazy" decoding="async" draggable="false"></span>
+          <span class="exp-card__back" aria-hidden="true">
+            <span class="exp-card__name">La Herradura</span>
+            <span class="exp-card__stamp"><span>Pronto</span></span>
+            <span class="exp-card__note">Aún sin fechas. Te avisamos antes que a nadie.</span>
+            <span class="exp-card__loc">Almuñécar, Granada</span>
+            <span class="exp-card__more">Avísame</span>
+          </span>
+        </a>
       </div>
+      <div class="exp-path__foot">
+        <p class="exp-path__cal" aria-hidden="true">Calendario 2027</p>
+        <div class="exp-path__nav"><button class="exp-arrow" type="button" aria-label="Destino anterior" data-exp-prev>←</button><button class="exp-arrow" type="button" aria-label="Destino siguiente" data-exp-next>→</button></div>
+      </div>
+    </div>
 
-      <!-- Paso 2 · Costa Brava -->
-      <article class="cat-guide" id="viaje-costa-brava" data-cat-guide="costa-brava" aria-labelledby="cat-costa-brava-name">
-        <div class="cat-guide__stage">
-          <div class="cat-guide__bar">
-            <p class="cat-guide__type">Campamento Open Water</p>
-            <button class="cat-guide__back" type="button" data-cat-back><span class="mk" aria-hidden="true">←</span><span class="u">Volver</span></button>
-          </div>
-          <div class="cat-guide__tall" data-follow-area>
-            <a class="cat-guide__hit" href="viajes/costa-brava/#lista" data-waitlist="" aria-label="Me interesa: campamento Open Water en la Costa Brava"></a>
-            <img src="assets/img/barcas-rocas.webp" width="736" height="981" alt="" loading="lazy" decoding="async">
-            <span class="oval oval--light cat-guide__oval" data-follow aria-hidden="true"><span>Me<br>interesa</span></span>
-          </div>
-          <div class="cat-guide__panel">
-            <div class="cat-guide__photo" data-follow-area>
-              <a class="cat-guide__hit" href="viajes/costa-brava/#lista" data-waitlist="" aria-label="Me interesa: campamento Open Water en la Costa Brava"></a>
-              <img class="cat-guide__img" src="assets/img/bahia.webp" width="1425" height="952" alt="" loading="lazy" decoding="async">
-              <div class="cat-guide__data">
-                <dl class="cat-guide__stats">
-              <div class="cat-stat" style="--i:0"><dt>Duración</dt><dd>4<small>días</small></dd></div>
-              <div class="cat-stat" style="--i:1"><dt>Inmersiones</dt><dd>4<small>en el mar</small></dd></div>
-              <div class="cat-stat" style="--i:2"><dt>Profundidad máx.</dt><dd>18<small>m</small></dd></div>
-              <div class="cat-stat" style="--i:3"><dt>Grupo</dt><dd>12<small>personas</small></dd></div>
-              <div class="cat-stat" style="--i:4"><dt>Desde Barcelona</dt><dd>&lt;2<small>h</small></dd></div>
-              <div class="cat-stat" style="--i:5"><dt>Cuándo</dt><dd>Jun<small>2027</small></dd></div>
-                </dl>
-                <div class="cat-map"><svg class="cat-map__svg" viewBox="0 0 277 300" fill="none" aria-hidden="true" focusable="false"><path class="cat-map__coast" d="M196.4,0L196.1,0.9L197.1,6.9L197.1,12.9L200.9,17.7L205.6,21.3L211.2,20.1L216.9,20.1L220.7,24.9L222.6,24.9L225.4,22.5L228.2,23.1L234.9,27.3L229.2,39.9L227.3,43.4L227.3,48.8L224.5,51.2L222.6,53.0L220.7,56.6L216.0,54.8L206.5,56.6L198.0,53.0L196.1,50.0L191.4,50.6L185.7,56.6L182.9,64.4L182.0,77.0L182.0,85.3L183.9,91.9L187.6,96.7L197.1,102.1L201.8,108.6L207.5,117.6L207.5,121.8L203.7,125.3L202.7,130.1L204.6,135.5L205.6,142.6L206.5,145.0L207.5,146.8L212.2,151.0L213.1,154.0L212.2,160.5L205.6,171.8L202.7,180.7L198.0,185.5L191.4,196.2L182.0,195.6L172.5,202.8L169.7,212.3L162.1,217.0L138.5,235.4L133.8,243.2L125.3,244.9L119.6,246.7L112.1,248.5L109.2,249.1L108.3,249.7L104.5,253.8L103.6,255.0L102.6,258.0L99.8,258.6L96.9,258.0L93.2,266.3L60.1,280.5L18.8,300" pathLength="1"/><circle class="cat-map__dot" cx="134" cy="241.4" r="4.5"/><text class="cat-map__label" x="124" y="233.4" text-anchor="end">Tossa de Mar</text></svg></div>
-                <div class="cat-guide__fine" aria-hidden="true">
-              <p>41°43′N · 2°56′E</p>
-                </div>
-              </div>
-              <span class="oval oval--light cat-guide__oval" data-follow aria-hidden="true"><span>Me<br>interesa</span></span>
-            </div>
-            <div class="cat-guide__foot">
-              <div class="cat-guide__titles">
-                <p class="cat-guide__kicker">Aprende a bucear en</p>
-                <h3 class="cat-guide__name" id="cat-costa-brava-name" tabindex="-1">Costa Brava</h3>
-              </div>
-              <div class="cat-guide__actions">
-                <p class="cat-guide__meta">Campamento Open Water · Jun 2027</p>
-                <a class="link cat-guide__more" href="viajes/costa-brava/"><span class="u">Descubre todos los detalles</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="cat-guide__rail">
-          <div class="cat-guide__tab">
-            <p class="cat-guide__type">Campamento Open Water</p>
-            <button class="cat-guide__back" type="button" data-cat-back><span class="mk" aria-hidden="true">←</span><span class="u">Volver</span></button>
-          </div>
-        </div>
-      </article>
-      <!-- Paso 2 · Mar Rojo -->
-      <article class="cat-guide" id="viaje-mar-rojo" data-cat-guide="mar-rojo" aria-labelledby="cat-mar-rojo-name">
-        <div class="cat-guide__stage">
-          <div class="cat-guide__bar">
-            <p class="cat-guide__type">Viaje para buceadores</p>
-            <button class="cat-guide__back" type="button" data-cat-back><span class="mk" aria-hidden="true">←</span><span class="u">Volver</span></button>
-          </div>
-          <div class="cat-guide__tall" data-follow-area>
-            <a class="cat-guide__hit" href="viajes/mar-rojo/#lista" data-waitlist="mar-rojo" aria-label="Me interesa: una semana a bordo en el Mar Rojo"></a>
-            <img src="assets/img/mr-a-bordo.webp" width="1083" height="1452" alt="" loading="lazy" decoding="async">
-            <span class="oval oval--light cat-guide__oval" data-follow aria-hidden="true"><span>Me<br>interesa</span></span>
-          </div>
-          <div class="cat-guide__panel">
-            <div class="cat-guide__photo" data-follow-area>
-              <a class="cat-guide__hit" href="viajes/mar-rojo/#lista" data-waitlist="mar-rojo" aria-label="Me interesa: una semana a bordo en el Mar Rojo"></a>
-              <img class="cat-guide__img" src="assets/img/mr-hero-1440.webp" srcset="assets/img/mr-hero-1440.webp 1440w, assets/img/mr-hero-2560.webp 2560w" sizes="(min-width: 900px) 62vw, 92vw" width="1440" height="1152" alt="" loading="lazy" decoding="async">
-              <div class="cat-guide__data">
-                <dl class="cat-guide__stats">
-              <div class="cat-stat" style="--i:0"><dt>Noches a bordo</dt><dd>7</dd></div>
-              <div class="cat-stat" style="--i:1"><dt>Días de buceo</dt><dd>6</dd></div>
-              <div class="cat-stat" style="--i:2"><dt>Inmersiones</dt><dd>3–4<small>al día</small></dd></div>
-              <div class="cat-stat" style="--i:3"><dt>Desde</dt><dd>990<small>€ + tasas</small></dd></div>
-              <div class="cat-stat" style="--i:4"><dt>Cuándo</dt><dd>21–28<small>ago</small></dd></div>
-              <div class="cat-stat" style="--i:5"><dt>Ruta</dt><dd>Norte</dd></div>
-                </dl>
-                <div class="cat-map"><svg class="cat-map__svg" viewBox="0 0 277 300" fill="none" aria-hidden="true" focusable="false"><path class="cat-map__coast" d="M277,75.0L276.3,74.5L274.5,75.7L273.3,74.5L272.7,73.8L272.2,72.3L271.6,71.7L270.4,69.2L269.8,69.8L268.6,70.7L268.0,71.7L265.7,70.1L265.1,71.0L265.1,72.9L264.5,74.5L263.4,75.1L261.0,76.0L260.4,77.0L260.4,77.9L263.4,80.7L263.4,81.9L262.2,82.3L261.6,82.9L260.4,81.9L259.2,85.1L259.2,87.6L258.1,89.1L254.6,89.4L255.1,88.8L255.7,88.2L254.6,86.9L254.0,84.1L253.4,81.9L253.4,77.3L252.2,76.0L248.1,77.9L249.3,75.7L248.1,74.5L250.4,70.7L252.2,69.5L253.4,68.8L253.4,67.9L254.6,67.3L255.7,66.0L256.9,65.4L255.7,64.2L256.3,63.2L256.9,62.6L258.1,62.0L259.2,61.7L259.2,62.6L258.1,62.6L259.8,63.9L261.0,64.2L262.2,63.5L262.2,61.7L261.6,60.4L260.4,59.2L260.4,57.9L261.6,57.0L263.4,56.7L263.4,55.4L263.4,53.5L264.5,45.1L266.3,46.1L266.9,43.9L266.3,44.5L264.5,43.9L268.0,40.7L271.0,34.5L273.9,27.9L275.7,19.2L277,17.1M239.5,0L239.9,1.3L238.1,4.8L234.6,7.6L231.1,11.0L232.3,12.3L229.9,13.5L228.7,15.7L227.0,24.2L226.4,26.1L224.6,29.2L224.1,31.4L221.7,36.1L221.1,38.2L221.1,41.4L221.7,43.9L222.3,45.7L223.5,47.9L223.5,48.9L222.3,52.0L223.5,54.8L225.2,57.3L227.0,60.4L228.7,62.0L228.7,62.9L228.7,64.2L228.7,65.1L227.6,66.0L227.6,68.5L226.4,74.8L224.1,80.1L227.0,85.4L224.6,98.2L225.8,99.7L221.1,100.3L219.9,101.0L219.4,101.9L218.8,103.8L218.2,105.3L216.4,106.6L215.3,109.4L214.1,109.7L212.3,110.0L210.6,110.6L208.8,110.9L208.8,111.9L210.0,112.5L208.8,115.3L207.0,120.6L205.3,122.4L204.1,122.4L204.1,121.5L202.3,120.9L201.2,120.3L200.0,121.2L199.4,125.2L197.7,127.4L198.8,129.6L197.1,131.8L193.5,133.0L191.8,133.6L190.0,133.6L190.0,136.4L190.6,137.7L196.5,137.7L196.5,138.6L195.3,138.6L195.3,140.2L196.5,140.8L197.1,141.7L197.7,143.9L195.9,143.0L196.5,143.9L196.5,145.1L195.3,145.1L194.7,143.6L191.8,139.9L188.9,136.4L187.1,135.2L185.9,134.6L183.0,133.6L167.7,131.8L163.6,129.3L152.5,115.9L151.9,115.3L150.7,115.6L141.3,106.9L139.0,105.9L137.2,105.6L134.9,107.2L133.1,102.2L132.0,103.5L130.2,101.6L124.3,96.9L123.2,96.3L122.0,95.0L121.4,93.5L120.2,91.9L119.1,91.3L116.1,90.7L116.1,86.0L108.5,81.3L108.5,77.9L106.1,76.0L103.2,72.3L101.5,68.2L101.5,65.4L100.9,64.8L99.7,63.9L99.1,62.9L98.5,64.2L97.3,64.2L96.8,63.2L95.0,61.7L92.7,52.0L91.5,50.7L90.3,51.4L89.1,48.9L85.6,43.2L83.9,40.1L62.7,27.3L61.6,25.4L56.9,18.5L53.9,15.7L52.2,13.2L52.2,12.3L41.6,4.5L39.9,2.9L39.3,1.3L38.8,0M0,19.8L0.0,20.7M0,22.0L5.8,27.0L9.4,31.1L8.8,34.8L9.9,36.1L11.1,37.9L12.3,40.4L12.3,42.0L12.9,42.6L17.0,47.9L24.6,56.0L26.4,60.1L28.1,61.0L29.9,62.0L31.1,62.9L32.2,65.4L31.6,67.3L32.2,68.8L35.2,69.2L38.1,70.7L43.4,77.3L46.9,79.5L46.9,80.4L46.9,81.9L46.9,83.2L46.3,84.8L48.1,85.7L49.8,86.3L51.6,85.7L52.8,88.5L56.3,90.1L63.9,92.2L75.1,102.8L79.2,110.6L80.9,112.5L82.1,114.3L85.6,122.8L86.2,124.9L86.2,126.2L86.8,127.4L87.4,131.2L88.5,132.4L88.5,133.6L87.4,133.6L85.0,133.6L83.3,129.6L79.2,127.1L75.1,125.6L71.5,123.7L70.4,123.7L69.2,126.2L69.2,127.7L69.2,129.0L70.4,131.2L73.3,134.3L75.1,136.8L75.6,139.5L76.8,140.8L79.2,140.2L81.5,138.9L82.7,139.5L82.7,142.0L82.1,144.5L80.9,147.0L79.2,148.9L79.7,149.5L80.9,150.7L81.5,151.4L84.4,153.5L85.6,153.8L86.2,154.5L87.4,157.9L88.5,159.1L88.5,160.4L86.8,158.8L82.7,153.8L81.5,153.8L81.5,155.1L82.1,156.3L82.7,157.9L81.5,157.9L80.3,154.2L77.4,154.5L74.5,157.0L72.7,160.4L76.2,162.2L79.2,166.0L83.9,174.0L83.3,175.3L82.7,176.8L82.7,178.4L82.7,180.5L85.6,182.4L92.7,185.8L95.0,188.0L95.6,189.5L95.6,193.6L96.2,195.4L97.3,197.0L100.3,200.1L101.5,201.9L102.0,205.7L103.2,213.7L104.4,216.2L109.7,221.5L116.1,225.8L123.2,228.9L126.1,231.4L128.4,234.5L129.0,236.3L128.4,243.4L127.8,244.1L126.7,245.0L126.1,245.9L126.1,246.8L127.3,248.4L127.3,249.6L127.3,253.6L128.4,256.7L129.6,259.2L133.1,261.4L135.5,264.2L138.4,268.2L139.6,271.3L137.2,271.0L137.2,273.7L138.4,276.2L141.9,280.8L143.1,283.6L145.4,288.9L146.6,291.3L149.0,293.2L151.3,294.4L153.1,295.7L154.2,297.8L154.7,300M156.0,185.5L159.5,186.8L160.7,189.9L161.3,193.3L163.0,195.4L163.0,196.7L161.9,196.4L159.5,196.1L156.6,192.6L156.0,191.7L152.5,190.5L150.7,189.5L149.6,187.7L147.8,186.4L143.7,188.3L142.5,187.1L141.3,184.9L140.8,182.7L141.3,181.8L142.5,180.9L143.7,180.5L145.4,180.5L149.0,180.9L150.1,181.8L151.3,182.7L153.1,184.0L153.7,184.6L156.0,185.5M273.9,103.1L273.9,110.0L269.8,112.2L265.7,110.9L262.8,108.1L265.7,102.8L273.9,103.1M249.9,103.5L252.8,105.6L255.7,108.4L255.7,109.7L249.9,110.3L244.0,110.0L239.3,108.1L235.8,103.8L235.8,101.0L235.2,97.2L234.6,96.0L235.2,95.0L235.8,96.0L236.4,94.4L237.0,93.2L238.1,92.5L239.3,92.2L241.6,93.5L242.8,94.4L243.4,96.0L239.3,96.6L237.5,97.5L237.0,99.7L237.5,100.3L238.1,101.3L241.1,101.6L245.8,100.6L247.5,100.0L248.7,100.3L249.3,101.6L249.9,102.8" pathLength="1"/><path class="cat-map__route" d="M124.2,231.8C124.2,231.8,147.8,184.2,143.4,172.5C140.6,165.0,123.5,165.7,122.2,159.7C120.5,152.4,131.8,133.9,141.8,130.2C154.3,125.5,180.9,150.0,195.5,145C210.3,139.8,229.7,98.9,229.7,98.9" pathLength="1"/><circle class="cat-map__dot" cx="124.2" cy="231.8" r="4.5"/><circle class="cat-map__dot" cx="143.4" cy="172.5" r="3"/><circle class="cat-map__dot" cx="122.2" cy="159.7" r="3"/><circle class="cat-map__dot" cx="141.8" cy="130.2" r="3"/><circle class="cat-map__dot" cx="195.5" cy="145" r="3"/><circle class="cat-map__dot" cx="229.7" cy="98.9" r="4.5"/><text class="cat-map__label" x="114.2" y="235.8" text-anchor="end">Hurghada</text><text class="cat-map__label" x="219.7" y="90.9" text-anchor="end">Tirán</text></svg></div>
-                <div class="cat-guide__fine" aria-hidden="true">
-              <p>27°48′N · 33°55′E</p>
-                </div>
-              </div>
-              <span class="oval oval--light cat-guide__oval" data-follow aria-hidden="true"><span>Me<br>interesa</span></span>
-            </div>
-            <div class="cat-guide__foot">
-              <div class="cat-guide__titles">
-                <p class="cat-guide__kicker">Una semana a bordo en el</p>
-                <h3 class="cat-guide__name" id="cat-mar-rojo-name" tabindex="-1">Mar Rojo</h3>
-              </div>
-              <div class="cat-guide__actions">
-                <p class="cat-guide__meta">Vida a bordo · 21–28 ago 2027</p>
-                <a class="link cat-guide__more" href="viajes/mar-rojo/"><span class="u">Descubre todos los detalles</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="cat-guide__rail">
-          <div class="cat-guide__tab">
-            <p class="cat-guide__type">Viaje para buceadores</p>
-            <button class="cat-guide__back" type="button" data-cat-back><span class="mk" aria-hidden="true">←</span><span class="u">Volver</span></button>
-          </div>
-        </div>
-      </article>
+    <div class="exp-path exp-path--cert" data-exp-path role="group" aria-labelledby="exp-cert-title">
+      <img class="exp-path__sea" src="assets/img/mar-azul.webp" width="2576" height="1717" alt="" loading="lazy" decoding="async">
+      <p class="exp-path__intro" aria-hidden="true">Elige tu punto de partida.</p>
+      <h3 class="exp-path__title" id="exp-cert-title">Sigue explorando</h3>
+      <p class="exp-path__sub">Viajes para buceadores certificados.</p>
+      <div class="exp-path__cards" data-exp-cards>
+        <a class="exp-card" href="viajes/mar-rojo/" aria-label="Mar Rojo. Viaje para buceadores, del 21 al 28 de agosto de 2027. Me interesa: ver el viaje" data-follow-area>
+          <span class="oval oval--light exp-card__oval" data-follow aria-hidden="true"><span>Me interesa</span></span>
+          <span class="exp-card__photo"><img src="assets/img/mr-hero-1440.webp" width="1440" height="1152" alt="" loading="lazy" decoding="async" draggable="false"></span>
+          <span class="exp-card__back" aria-hidden="true">
+            <span class="exp-card__name">Mar Rojo</span>
+            <span class="exp-card__stamp"><span>Ago<br>2027</span></span>
+            <span class="exp-card__stats"><span class="exp-card__stat"><strong>7 noches</strong><span>A bordo</span></span><span class="exp-card__stat"><strong>6 días</strong><span>De buceo</span></span><span class="exp-card__stat"><strong>Norte</strong><span>Ruta</span></span><span class="exp-card__stat"><strong>990 €</strong><span>Desde</span></span></span>
+            <span class="exp-card__loc">Hurghada, Egipto</span>
+            <span class="exp-card__more">Ver el viaje <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+        <a class="exp-card exp-card--soon" href="#lista" data-waitlist="baja-california" aria-label="Baja California. Viaje para buceadores, aún sin fechas. Avísame" data-follow-area>
+          <span class="oval oval--light exp-card__oval" data-follow aria-hidden="true"><span>Avísame</span></span>
+          <span class="exp-card__photo"><img src="assets/img/baja-california.webp" width="900" height="1200" alt="" loading="lazy" decoding="async" draggable="false"></span>
+          <span class="exp-card__back" aria-hidden="true">
+            <span class="exp-card__name">Baja California</span>
+            <span class="exp-card__stamp"><span>Pronto</span></span>
+            <span class="exp-card__note">Aún sin fechas. Te avisamos antes que a nadie.</span>
+            <span class="exp-card__loc">La Paz, México</span>
+            <span class="exp-card__more">Avísame</span>
+          </span>
+        </a>
+      </div>
+      <div class="exp-path__foot">
+        <div class="exp-path__nav"><button class="exp-arrow" type="button" aria-label="Destino anterior" data-exp-prev>←</button><button class="exp-arrow" type="button" aria-label="Destino siguiente" data-exp-next>→</button></div>
+      </div>
     </div>
   </section>
 

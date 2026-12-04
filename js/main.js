@@ -271,117 +271,56 @@
 
 
   /* =======================================================================
-     3. Viajes: catálogo en dos pasos (#viajes)
-        Paso 1: dos postales, una por punto de partida. Con ratón, el puntero es
-        el sello; al pulsar, lo marca donde esté y, tras el golpe, la pestaña de la izquierda
-        barre el módulo y deja la guía del destino (paso 2). El barrido lo hace
-        el CSS a partir de data-step y .is-active.
-        La URL guarda el destino (#viajes/mar-rojo); el botón atrás, «Volver»
-        o Escape vuelven al paso 1. «Ya tengo el Open Water» abre Mar Rojo.
-        Sin JS, las postales son enlaces normales a la página del viaje.
+     3. Viajes: dos caminos (#viajes, 4 dic 2026)
+        Escritorio: la mitad en la que está el ratón (o el foco del teclado)
+        se enciende y la otra se apaga; se queda encendida la última.
+        En cada mitad hay una postal abierta (la primera al cargar). Al mover
+        el ratón sobre otra, crece ella y se encoge la anterior. Se usa
+        pointermove y no pointerenter: al crecer, las postales se mueven bajo
+        un ratón quieto y no deben cambiar solas.
+        Las flechas abren la postal anterior o la siguiente del mismo camino.
+        En móvil todas las postales van abiertas y se deslizan (solo CSS).
      ======================================================================= */
-  (() => {
-    const sec = $('[data-cat]');
-    if (!sec) return;
-    const pick = $('[data-cat-pick]', sec);
-    const guides = $$('[data-cat-guide]', sec);
-    const keyOf = (hash) => { const m = /^#viajes\/([\w-]+)$/.exec(hash || ''); return m && guides.some((g) => g.dataset.catGuide === m[1]) ? m[1] : null; };
-    let current = null, opener = null;
-
-    // Las fotos del paso 2 se cargan en cuanto el módulo se acerca, para que el barrido no descubra huecos negros
-    const eager = () => $$('.cat-guide img[loading="lazy"]', sec).forEach((img) => { img.loading = 'eager'; });
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { eager(); io.disconnect(); } }, { rootMargin: '600px 0px' });
-      io.observe(sec);
-    } else eager();
-
-    const render = (key, { focus = false, scroll = false } = {}) => {
-      current = key;
-      sec.dataset.step = key ? '2' : '1';
-      pick.inert = !!key;
-      if (!key) {   // al volver, postales sin marcar
-        $$('.is-stamping', pick).forEach((c) => c.classList.remove('is-stamping'));
-        $$('.cat-print', pick).forEach((p) => p.remove());
-      }
-      guides.forEach((g) => { const on = g.dataset.catGuide === key; g.inert = !on; g.classList.toggle('is-active', on); });
-      // Si el módulo queda fuera de pantalla (sobre todo en móvil), se recoloca. Nunca al cargar sin enlace directo.
-      if (scroll) {
-        const r = sec.getBoundingClientRect();
-        // En móvil el módulo es a pantalla completa: siempre se encaja arriba del todo
-        const off = matchMedia('(max-width: 899px)').matches ? Math.abs(r.top) > 2 : (r.top < -2 || r.top > innerHeight * 0.5);
-        if (off) sec.scrollIntoView({ behavior: scroll === 'instant' ? 'auto' : smooth(), block: 'start' });
-      }
-      if (!focus) return;
-      const target = key ? $(`#cat-${key}-name`, sec) : opener;
-      if (target) target.focus({ preventScroll: true });
+  $$('[data-exp]').forEach((sec) => {
+    const paths = $$('[data-exp-path]', sec);
+    const mqDesk = matchMedia('(min-width: 900px)');
+    // Al apagarse una mitad, su postal abierta vuelve a ser la primera
+    const activate = (path) => {
+      if (!mqDesk.matches || path.classList.contains('is-active')) return;
+      paths.forEach((p) => { const on = p === path; if (!on && p.classList.contains('is-active') && p.resetFocus) p.resetFocus(); p.classList.toggle('is-active', on); });
     };
-    const open = (key, from) => {
-      if (!key || key === current) return;
-      opener = from || $(`[data-cat-open="${key}"]`, sec);
-      history.pushState({ cat: key }, '', `#viajes/${key}`);
-      render(key, { focus: true, scroll: true });
-    };
-    const close = () => {
-      if (!current) return;
-      if (history.state && history.state.cat) history.back();
-      else { history.replaceState(null, '', '#viajes'); render(null, { focus: true, scroll: true }); }
-    };
-
-    // El sello: con ratón, el puntero se convierte en el isotipo al pasar por una postal. Al pulsar,
-    // el sello se queda marcado donde estaba (el golpe, en el CSS) y después arranca el barrido.
-    // En táctil o con teclado, el sello cae sobre la postal (donde se tocó, o arriba a la derecha).
-    let stamping = false;
-    const at = (el, x, y) => { el.style.setProperty('--x', `${x}px`); el.style.setProperty('--y', `${y}px`); };
-    $$('.cat-post', pick).forEach((card) => {
-      const cur = $('.cat-cursor', card);
-      card.addEventListener('pointermove', (e) => {
-        if (!isMouse(e) || stamping) return;
-        const r = card.getBoundingClientRect();
-        at(cur, e.clientX - r.left, e.clientY - r.top);
-        card.classList.add('is-cursor');
+    paths.forEach((path) => {
+      const row = $('[data-exp-cards]', path);
+      const cards = $$('.exp-card', path);
+      const prev = $('[data-exp-prev]', path), next = $('[data-exp-next]', path);
+      let cur = 0, last = 0;
+      const nav = () => {
+        const one = cards.length < 2;
+        path.classList.toggle('is-single', one);
+        if (prev) prev.disabled = cur === 0;
+        if (next) next.disabled = cur === cards.length - 1;
+      };
+      const focusCard = (i, scroll) => {
+        i = Math.max(0, Math.min(cards.length - 1, i));
+        cards.forEach((c, k) => c.classList.toggle('is-focus', k === i));
+        cur = i; last = performance.now(); nav();
+        // Si las postales no caben, la abierta se trae a la vista
+        if (scroll && row.scrollWidth > row.clientWidth + 2) {
+          const c = cards[i], left = c.offsetLeft - parseFloat(getComputedStyle(row).paddingLeft);
+          row.scrollTo({ left, behavior: smooth() });
+        }
+      };
+      cards.forEach((c, i) => {
+        c.addEventListener('pointermove', (e) => { if (isMouse(e) && i !== cur && performance.now() - last > 120) focusCard(i); });
+        c.addEventListener('focus', () => { activate(path); focusCard(i, true); });
       });
-      card.addEventListener('pointerleave', () => card.classList.remove('is-cursor'));
+      if (prev) prev.addEventListener('click', () => { activate(path); focusCard(cur - 1, true); });
+      if (next) next.addEventListener('click', () => { activate(path); focusCard(cur + 1, true); });
+      path.addEventListener('pointerenter', (e) => { if (isMouse(e)) activate(path); });
+      path.resetFocus = () => focusCard(0);
+      focusCard(0);
     });
-    const stamp = (card, e) => {
-      if (stamping) return;
-      if (mqReduce.matches) { open(card.dataset.catOpen, card); return; }
-      stamping = true;
-      const r = card.getBoundingClientRect();
-      const mouse = card.classList.contains('is-cursor');
-      let x, y;
-      if (e.detail > 0 && (e.clientX || e.clientY)) { x = e.clientX - r.left; y = e.clientY - r.top; }
-      else { x = r.width * 0.83; y = r.height * 0.78; }   // sin puntero (teclado): el sello cae en el lado derecho de la postal, debajo de los destinos
-      card.classList.remove('is-cursor');
-      const print = document.createElement('span');
-      print.className = `cat-print${mouse ? '' : ' is-drop'}`;
-      print.setAttribute('aria-hidden', 'true');
-      print.innerHTML = $('.cat-iso', card).outerHTML;
-      at(print, x, y);
-      card.append(print);
-      card.classList.add('is-stamping');
-      setTimeout(() => { stamping = false; open(card.dataset.catOpen, card); }, mouse ? 560 : 680);
-    };
-
-    sec.addEventListener('click', (e) => {
-      const card = e.target.closest('[data-cat-open]');
-      if (card) { e.preventDefault(); stamp(card, e); return; }
-      if (e.target.closest('[data-cat-back]')) close();
-    });
-    sec.addEventListener('keydown', (e) => { if (e.key === 'Escape' && current && !document.documentElement.classList.contains('wl-open')) close(); });
-    // Atrás/adelante: solo si cambia el paso del catálogo (volver desde #cartas u otra ancla no lo toca)
-    addEventListener('popstate', () => { const key = keyOf(location.hash); if (key !== current) render(key, { focus: true, scroll: true }); });
-    $$('[data-cat-goto]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(a.dataset.catGoto, a); }));
-
-    // Entrada directa con #viajes/mar-rojo (sin el barrido)
-    const first = keyOf(location.hash);
-    if (first) {
-      sec.classList.add('is-instant');
-      render(first, { scroll: 'instant' });
-      history.replaceState({ cat: first }, '', location.hash);
-      requestAnimationFrame(() => requestAnimationFrame(() => sec.classList.remove('is-instant')));
-    } else render(null);
-  })();
-
+  });
 
   /* =======================================================================
      4. Óvalos que siguen al cursor (guía, hero del viaje y footer)
@@ -802,9 +741,14 @@
     let isOpen = false, lastFocus = null, finished = false;
     // Textos por viaje. '' = Costa Brava («Me interesa», con paso 2).
     // interest: true = viaje con fechas: «Me interesa» en beige, solo paso 1.
-    // Sin interest: lista de espera (cajón azul), solo paso 1. Ahora no hay ninguno; para un viaje sin fechas,
+    // Sin interest: lista de espera (cajón azul), solo paso 1 (La Herradura y Baja California); para otro viaje sin fechas,
     // añádelo aquí con top, viaje, title y toast.
     const WL_TRIPS = {
+      // Sin fechas todavía: lista de espera (las postales «Avísame» del catálogo)
+      'la-herradura': { top: 'La Herradura&nbsp; / &nbsp;Próximamente', viaje: 'Campamento Open Water · La Herradura · Sin fechas · Avísame',
+        title: 'La Herradura, <strong>muy pronto.</strong>', toast: 'Hecho. Serás de los primeros en saber cuándo abrimos La Herradura.' },
+      'baja-california': { top: 'Baja California&nbsp; / &nbsp;Próximamente', viaje: 'Viaje para buceadores · Baja California · Sin fechas · Avísame',
+        title: 'Baja California, <strong>muy pronto.</strong>', toast: 'Hecho. Serás de los primeros en saber cuándo abrimos Baja California.' },
       'mar-rojo': { interest: true, top: 'Mar Rojo&nbsp; / &nbsp;21–28 ago 2027', viaje: 'Viaje para buceadores · Mar Rojo · Agosto 2027 · Me interesa',
         title: 'El Mar Rojo te espera <strong>en el fondo.</strong>',
         intro: '¿Te interesa? Déjanos tus datos y te escribimos para contarte cómo reservar tu plaza y resolver tus dudas.',

@@ -2229,213 +2229,6 @@ html { scrollbar-gutter: stable; }
 }
 .news__all { margin-top: clamp(20px, 2cqi, calc(32 * var(--zw))); width: fit-content; font-size: var(--bmd); }
 
-/* ==========================================================================
-   03 · Viajes: catálogo en dos pasos (3 dic 2026)
-   Paso 1 (.cat-pick): dos postales planas sobre una foto a sangre, una por
-   punto de partida. Paso 2 (.cat-guide): la guía del destino del 1 dic (foto
-   alta, datos y mapa en blanco sobre la foto grande, nombre grande).
-   Paso 1 → 2: la pestaña de la izquierda (.cat-guide__rail) llega desde la
-   derecha y barre el módulo; la guía (.cat-guide__stage) se descubre a su
-   paso con un clip pegado a ella (mismas curvas y duración, van juntos al
-   píxel) y la pestaña se queda fija. En móvil la franja sigue de largo y
-   deja la barra de arriba. Lógica: js/main.js (3. Viajes).
-   ========================================================================== */
-.cat { --sweep: 1.05s; --sweep-ease: cubic-bezier(0.7, 0, 0.2, 1); --tab: 44px; --rail-end: calc(-1 * var(--tab)); --clip-end: 0px;
-  position: relative; background: var(--blanco); overflow: clip; }
-.cat__steps { position: relative; display: grid; }
-.cat-pick, .cat-guide { grid-area: 1 / 1; min-width: 0; }
-
-/* Sello de la postal: marco de puntos con la fecha */
-.sello {
-  --sw: 64px; --sh: 80px; --dot: 8px;
-  flex: none; display: grid; place-items: center; width: var(--sw); height: var(--sh);
-  font-family: var(--font-mono); font-size: 12px; line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; text-align: center;
-  background:
-    radial-gradient(circle, currentColor 0.9px, transparent 1.5px) 0 0 / var(--dot) var(--dot) round no-repeat,
-    radial-gradient(circle, currentColor 0.9px, transparent 1.5px) 0 100% / var(--dot) var(--dot) round no-repeat,
-    radial-gradient(circle, currentColor 0.9px, transparent 1.5px) 0 0 / var(--dot) var(--dot) no-repeat round,
-    radial-gradient(circle, currentColor 0.9px, transparent 1.5px) 100% 0 / var(--dot) var(--dot) no-repeat round;
-}
-
-/* ---------- Paso 1 · Elige tu punto de partida: dos postales en vertical, en amarillo ---------- */
-.cat-pick { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 40px 0; background: var(--negro); color: var(--blanco); overflow: hidden;
-  transition: transform var(--sweep) var(--sweep-ease), visibility 0s; }
-/* Al terminar el barrido, el paso 1 se oculta: si no, su fondo oscuro asomaba como una raya
-   gris en el borde de arriba y de abajo de la guía (antialias de bordes en medio píxel) */
-.cat[data-step="2"] .cat-pick { transform: translateX(-14%); visibility: hidden; transition: transform var(--sweep) var(--sweep-ease), visibility 0s linear var(--sweep); }
-.cat-pick__photo { position: absolute; inset: 0; overflow: hidden; }
-.cat-pick__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 14 22 / 0.5), rgb(8 14 22 / 0.25) 55%, rgb(8 14 22 / 0.3)); }
-.cat-pick__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }   /* fondo fijo: no cambia al pasar por las postales */
-.cat-pick__title { position: relative; z-index: 1; padding: 0 var(--pad-x); font-weight: 400; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; }
-.cat-pick__title strong { display: block; font-weight: 700; }
-.cat-pick__cards { position: relative; z-index: 1; display: flex; gap: 12px; padding: 0 var(--pad-x); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad-x); scrollbar-width: none; }
-.cat-pick__cards::-webkit-scrollbar { display: none; }
-.cat-pick__cal { display: none; }
-
-/* La tarjeta (referencia de Carlos, 3 dic) con la raya de postal: foto arriba con la
-   etiqueta del viaje encima; en el dorso, el mensaje a la izquierda de la raya (titular en
-   tres líneas y la nota en cursiva al pie) y el lado derecho en blanco, como el de la
-   dirección, que es donde cae el sello con teclado.
-   Se mide en «--u» (460 de ancho × 600 de alto) */
-.cat-post { flex: none; width: min(280px, 74vw); aspect-ratio: 460 / 600; scroll-snap-align: start; container-type: inline-size;
-  display: flex; flex-direction: column; background: var(--mantequilla); color: var(--negro); transition: opacity 0.45s var(--ease-out); }
-.cat-post > * { --u: calc(100cqi / 460); }
-.cat-post__photo { position: relative; flex: none; display: block; height: 44%; overflow: hidden; background: var(--negro); }
-.cat-post__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(8 14 22 / 0.42), rgb(8 14 22 / 0) 45%); }
-.cat-post__photo img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
-.cat-post__tag { position: absolute; z-index: 1; top: calc(20 * var(--u)); left: calc(22 * var(--u)); right: calc(22 * var(--u)); color: var(--blanco); font-size: max(12px, calc(16 * var(--u))); line-height: 1.25; letter-spacing: -0.01em; }
-.cat-post__tag strong { font-weight: 700; }
-/* Dorso: mensaje | raya | destinos (arriba, en caja a la izquierda y al 50 %) */
-.cat-post__back { flex: 1; min-height: 0; display: grid; grid-template-columns: 66% minmax(0, 1fr); padding: calc(28 * var(--u)) calc(20 * var(--u)) calc(24 * var(--u)) calc(22 * var(--u)); }
-.cat-post__msg { display: flex; flex-direction: column; min-width: 0; padding-right: calc(18 * var(--u)); }
-.cat-post__dest { display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; padding-left: calc(16 * var(--u)); border-left: 1px solid rgb(25 25 25 / 0.4);
-  font-weight: 500; font-size: max(12px, calc(16 * var(--u))); line-height: 1.3; letter-spacing: -0.01em; }
-.cat-post__dest > * , .cat-post__dest { color: rgb(25 25 25 / 0.5); }   /* arriba, junto a la foto, al 50 % (la raya sigue al 40 %) */
-.cat-post__title { font-weight: 400; font-size: calc(46 * var(--u)); line-height: 0.98; letter-spacing: -0.045em; }
-.cat-post__title strong { font-weight: 700; }
-.cat-post__note { margin-top: auto; padding-top: calc(14 * var(--u)); font-style: italic; font-weight: 400; font-size: max(12px, calc(16 * var(--u))); line-height: 1.3; letter-spacing: -0.005em; }
-
-/* El sello: con ratón, el puntero se convierte en el isotipo a dos tintas al pasar por una
-   postal (.cat-cursor, lo mueve js/main.js). Al pulsar, el sello se queda marcado donde
-   estaba (.cat-print: el golpe) y arranca el barrido.
-   En táctil o con teclado, el sello cae sobre la postal (.cat-print.is-drop). */
-.cat-post { position: relative; }
-.cat-cursor, .cat-print { position: absolute; left: 0; top: 0; z-index: 3; width: calc(84 * var(--u)); aspect-ratio: 384 / 416; color: var(--azul); pointer-events: none; }
-.cat-iso { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
-.cat-cursor { display: none; transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 50%)); }
-.cat-cursor .cat-iso { transform: scale(1.12); }
-.cat-print { transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)); }
-.cat-print .cat-iso { animation: sello-golpe 0.42s cubic-bezier(0.3, 0, 0.2, 1) both; }
-.cat-print.is-drop .cat-iso { animation: sello-cae 0.55s cubic-bezier(0.3, 0, 0.2, 1) both; }
-.cat-post.is-stamping { animation: postal-golpe 0.42s linear both; }
-@keyframes sello-golpe { 0% { transform: scale(1.12); } 34% { transform: scale(0.86); } 62% { transform: scale(1.05); } 100% { transform: none; } }
-@keyframes sello-cae { 0% { opacity: 0; transform: translateY(-14%) scale(1.5); } 40% { opacity: 1; transform: scale(0.86); } 66% { transform: scale(1.05); } 100% { transform: none; } }
-@keyframes postal-golpe { 0%, 20% { transform: none; } 32% { transform: scale(0.985); } 100% { transform: none; } }
-@media (hover: hover) and (pointer: fine) {
-  .js .cat-post { cursor: none; }
-  .cat-post.is-cursor .cat-cursor { display: block; }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cat-pick__cards:hover .cat-post:not(:hover) { opacity: 0.5; }
-}
-
-/* ---------- Paso 2 · Barrido ---------- */
-html:not(.js) .cat-guide { display: none; }
-.cat-guide { position: relative; display: flex; flex-direction: column; visibility: hidden; transition: visibility 0s linear var(--sweep); }
-.cat[data-step="2"] .cat-guide.is-active { visibility: visible; transition: visibility 0s; }
-.cat-guide__stage { flex: 1; min-height: 0; background: var(--blanco); clip-path: inset(0 0 0 calc(100% + var(--tab))); transition: clip-path var(--sweep) var(--sweep-ease); }
-.cat[data-step="2"] .cat-guide.is-active .cat-guide__stage { clip-path: inset(0 0 0 var(--clip-end)); }
-.cat-guide__stage > * { transform: translateX(8%); transition: transform var(--sweep) var(--sweep-ease); }
-.cat[data-step="2"] .cat-guide.is-active .cat-guide__stage > * { transform: none; }
-.cat-guide__rail { position: absolute; inset: 0; z-index: 4; pointer-events: none; transform: translateX(100%); transition: transform var(--sweep) var(--sweep-ease); }
-.cat[data-step="2"] .cat-guide.is-active .cat-guide__rail { transform: translateX(var(--rail-end)); }
-.cat-guide__rail .cat-guide__tab { position: absolute; top: 0; bottom: 0; left: 0; width: var(--tab); pointer-events: auto; }
-.cat-guide__rail .cat-guide__tab > * { display: none; }   /* en móvil la pestaña es solo la franja que barre */
-
-/* ---------- Paso 2 · Guía del destino (la del 1 dic) ---------- */
-.cat-guide__stage { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(12 * var(--zu)); padding: calc(20 * var(--zu)) var(--pad-x) calc(48 * var(--zu)); }
-.cat-guide__tab, .cat-guide__bar { background: var(--mantequilla); }
-.cat-guide__bar { display: flex; align-items: center; justify-content: space-between; gap: calc(16 * var(--zu)); padding: calc(10 * var(--zu)) calc(16 * var(--zu)); }
-.cat-guide__type { font-weight: 300; font-size: calc(18 * var(--zu)); letter-spacing: -0.02em; white-space: nowrap; }
-.cat-guide__back { order: -1; display: inline-flex; align-items: center; gap: 0.35em; min-height: calc(32 * var(--zu)); font-weight: 500; font-size: calc(14 * var(--zu)); }
-.cat-guide__back:hover .mk { transform: translateX(calc(-3 * var(--zu))); }
-.cat-guide__tall { display: none; }
-.cat-guide__panel { display: flex; flex-direction: column; padding: calc(12 * var(--zu)); background: var(--mantequilla); }
-.cat-guide__photo { position: relative; overflow: hidden; aspect-ratio: 35 / 54; container-type: inline-size; background: var(--negro); }
-.cat-guide__hit { position: absolute; inset: 0; z-index: 1; }
-.cat-guide__img, .cat-guide__tall img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cat-guide__photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(8 15 26 / 0.55), rgb(8 15 26 / 0.3) 50%, rgb(8 15 26 / 0.65)); }
-
-/* Capa de datos sobre la foto (no recibe el ratón: el clic va a la foto) */
-.cat-guide__data { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; padding: 4.5cqi; color: var(--blanco); pointer-events: none; }
-.cat-guide__stats { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 5cqi 4cqi; margin: 0; }
-.cat-stat dt { font-weight: 500; font-size: max(12px, 3.4cqi); line-height: 1.2; letter-spacing: -0.01em; text-transform: uppercase; }
-.cat-stat dd { margin: 0.1em 0 0; font-weight: 500; font-size: 11.4cqi; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
-.cat-stat small { display: inline-block; margin-left: 0.4em; vertical-align: top; font-size: max(12px, 2.4cqi); line-height: 1.6; letter-spacing: 0.1em; text-transform: uppercase; }
-.cat-map { position: absolute; right: 4.5cqi; bottom: 7cqi; width: 44cqi; }
-.cat-map__svg { width: 100%; height: auto; overflow: visible; }
-.cat-map__coast, .cat-map__route { stroke: var(--blanco); stroke-width: 1.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-.cat-map__dot { fill: var(--blanco); }
-.cat-map__label { fill: var(--blanco); font-family: var(--font); font-weight: 500; font-size: 13px; }
-.cat-guide__fine { display: grid; grid-template-columns: 1fr; margin-top: auto; font-family: var(--font-mono); font-size: max(12px, 2.3cqi); line-height: 1.35; text-transform: uppercase; }
-
-.cat-guide__oval { position: absolute; z-index: 3; right: calc(12 * var(--zu)); bottom: calc(12 * var(--zu)); width: calc(150 * var(--zu)); }
-.cat-guide__oval > span { font-size: 10cqi; }
-
-.cat-guide__foot { display: flex; flex-direction: column; gap: calc(16 * var(--zu)); padding: calc(24 * var(--zu)) calc(4 * var(--zu)) calc(8 * var(--zu)); }
-.cat-guide__kicker { font-weight: 600; font-size: max(12px, calc(12 * var(--zu))); line-height: calc(16 * var(--zu)); text-transform: uppercase; }
-.cat-guide__name { margin-top: calc(6 * var(--zu)); font-weight: 700; font-size: clamp(64px, 22.5cqi, calc(109 * var(--zw))); line-height: 0.86; letter-spacing: -0.055em; }
-.cat-guide__name:focus { outline: none; }
-.cat-guide__meta { font-weight: 600; font-size: max(12px, calc(12 * var(--zu))); line-height: calc(16 * var(--zu)); text-transform: uppercase; }
-.cat-guide__more { display: inline-flex; gap: 0.3em; margin-top: calc(8 * var(--zu)); font-weight: 600; font-size: calc(18 * var(--zu)); line-height: 1.4; }
-
-/* Entrada de la capa de datos: cifras escalonadas y el mapa que se dibuja (cuando el barrido ya ha pasado) */
-.cat[data-step="2"] .cat-guide.is-active .cat-stat { animation: cat-rise 0.6s var(--ease-out) both; animation-delay: calc(0.45s + var(--i) * 0.06s); }
-.cat[data-step="2"] .cat-guide.is-active .cat-map__coast { stroke-dasharray: 1; animation: cat-draw 1.4s var(--ease-out) 0.5s both; }
-.cat[data-step="2"] .cat-guide.is-active .cat-map__route { stroke-dasharray: 1; animation: cat-draw 1.2s var(--ease-out) 1.2s both; }
-.cat[data-step="2"] .cat-guide.is-active .cat-map__dot, .cat[data-step="2"] .cat-guide.is-active .cat-map__label, .cat[data-step="2"] .cat-guide.is-active .cat-guide__fine { animation: cat-fade 0.6s var(--ease-out) 1.1s both; }
-@keyframes cat-rise { from { opacity: 0; transform: translateY(0.35em); } }
-@keyframes cat-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes cat-fade { from { opacity: 0; } }
-
-/* Óvalo: con ratón sigue al cursor recortado por la foto; en táctil, sello fijo. Las fotos no se acercan: planas */
-@media (hover: hover) and (pointer: fine) {
-  .cat-guide__photo, .cat-guide__tall { overflow: clip; }
-  .cat-guide__oval { left: 0; top: 0; right: auto; bottom: auto; width: calc(220 * var(--zu)); }
-}
-/* En táctil el óvalo es un sello abajo a la derecha: el mapa sube para no quedar debajo */
-@media (max-width: 899.98px) and (hover: none), (max-width: 899.98px) and (pointer: coarse) {
-  .cat-map { bottom: calc(12 * var(--zu) + 150 * var(--zu) * 119 / 303 + 3cqi); }
-}
-
-/* ---------- Escritorio: los dos pasos en la misma caja, a la altura de la pantalla ---------- */
-@media (min-width: 900px) {
-  .cat { --tab: calc(80 * var(--zu)); --rail-end: 0px; --clip-end: var(--tab); }
-  .cat__steps { --H: min(calc(800 * var(--zu)), 100vh); --H: min(calc(800 * var(--zu)), 100svh); height: var(--H); }
-
-  .cat-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: calc(var(--H) * 0.05); padding: 0 var(--pad-x); }
-  .cat-pick__title { grid-row: 1; padding: 0; font-size: max(18px, min(calc(var(--H) * 0.033), 2.4vw)); text-wrap: balance; }
-  .cat-pick__cards { --gap: calc(var(--H) * 0.035); grid-row: 1; justify-self: end; gap: var(--gap); padding: 0; overflow: visible; }
-  .cat-post { width: min(calc(var(--H) * 0.78 * 460 / 600), calc((100vw - 2 * var(--pad-x) - var(--gap) - 340px) / 2)); }
-  @media (min-width: 1100px) { .cat-pick__title strong { white-space: nowrap; } }
-  .cat-pick__cal { display: block; position: absolute; z-index: 1; left: var(--pad-x); bottom: calc(var(--H) * 0.09); font-weight: 600; font-size: max(12px, calc(12 * var(--zu))); letter-spacing: 0.04em; text-transform: uppercase; }
-
-  .cat-guide__rail .cat-guide__tab { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: calc(24 * var(--zu)) 0; }
-  .cat-guide__rail .cat-guide__tab > * { display: flex; }
-  .cat-guide__bar { display: none; }
-  .cat-guide__type { writing-mode: vertical-rl; font-size: clamp(28px, max(calc(23.5429px + 0.9524cqi), 2.25cqi), calc(36 * var(--zw))); line-height: 1; }
-  .cat-guide__back { order: 0; flex-direction: column; gap: calc(2 * var(--zu)); }
-
-  .cat-guide__stage {
-    grid-template-columns: minmax(0, 271fr) minmax(0, 942fr); grid-template-rows: minmax(0, 1fr); align-content: stretch; gap: calc(24 * var(--zu));
-    padding: min(calc(32 * var(--zu)), 3.6vh) var(--pad-x) min(calc(32 * var(--zu)), 3.6vh) calc(var(--tab) + 24 * var(--zu));
-    padding: min(calc(32 * var(--zu)), 3.6svh) var(--pad-x) min(calc(32 * var(--zu)), 3.6svh) calc(var(--tab) + 24 * var(--zu));
-  }
-  .cat-guide__tall { position: relative; display: block; overflow: hidden; border-radius: var(--r); background: var(--negro); container-type: inline-size; }
-  .cat-guide__panel { min-height: 0; padding: calc(24 * var(--zu)); }
-  .cat-guide__photo { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
-  .cat-guide__data { padding: 3.6cqi; }
-  .cat-guide__stats { grid-template-columns: repeat(3, 22.4cqi); grid-template-rows: auto auto; align-content: space-between; flex: 1 1 0; row-gap: 3cqi; column-gap: 0; }
-  .cat-stat dt { font-size: max(12px, 1.68cqi); }
-  .cat-stat dd { font-size: 5.37cqi; }
-  .cat-stat small { font-size: max(12px, 1.12cqi); }
-  .cat-map { top: 3.2cqi; bottom: auto; right: 3.6cqi; width: 28cqi; }
-  .cat-guide__fine { margin-top: 4cqi; font-size: max(12px, 1cqi); }
-  .cat-guide__foot { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: calc(24 * var(--zu)); padding: min(calc(28 * var(--zu)), 3.1vh) 0 0; padding: min(calc(28 * var(--zu)), 3.1svh) 0 0; }
-  .cat-guide__name { margin-top: min(calc(8 * var(--zu)), 0.9vh); font-size: min(6.8cqi, 12.5vh); font-size: min(6.8cqi, 12.5svh); white-space: nowrap; }
-  .cat-guide__actions { flex: none; text-align: right; padding-bottom: calc(4 * var(--zu)); }
-  .cat-guide__more { font-size: calc(20 * var(--zu)); }
-}
-.cat.is-instant *, .cat.is-instant .cat-guide { transition: none !important; }   /* entrada directa con #viajes/…: sin barrido */
-@media (prefers-reduced-motion: reduce) {
-  .cat-pick, .cat-guide, .cat-guide__stage, .cat-guide__stage > *, .cat-guide__rail, .cat-post { transition: none; }
-  .cat-post.is-stamping, .cat-print .cat-iso { animation: none; }
-  .cat[data-step="2"] .cat-pick { transform: none; }
-  .cat[data-step="2"] .cat-guide.is-active .cat-stat, .cat[data-step="2"] .cat-guide.is-active .cat-map__coast, .cat[data-step="2"] .cat-guide.is-active .cat-map__route,
-  .cat[data-step="2"] .cat-guide.is-active .cat-map__dot, .cat[data-step="2"] .cat-guide.is-active .cat-map__label, .cat[data-step="2"] .cat-guide.is-active .cat-guide__fine { animation: none; }
-}
-
 /* =========================================================================
    Limpieza «unslop» (2 dic 2026)
    Checklist de @koppkev aplicado a Fondo. Cada bloque lleva el número de la
@@ -2581,10 +2374,6 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 .vbtn { min-height: 44px; }
 .field__send { min-width: 44px; min-height: 44px; }
 
-/* Catálogo: «Calendario 2027» es la etiqueta de menos peso de la pantalla (3 dic):
-   12 px fijos (el mínimo de la web), peso medio y al 55 % */
-@media (min-width: 900px) { .cat-pick__cal { font-weight: 500; font-size: 12px; letter-spacing: 0.08em; opacity: 0.55; } }
-
 /* Cómo viajamos: el título a la izquierda y la entradilla en cursiva a la derecha (3 dic).
    En móvil, la entradilla va debajo del título */
 .como .como__head { align-items: flex-end; }
@@ -2596,34 +2385,6 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 /* Newsletter: primero el email y debajo, a la derecha, «Leer todas las cartas» (3 dic) */
 .news__side .news__all { align-self: flex-end; margin-top: calc(16 * var(--zu)); }
 @media (min-width: 900px) { .news__side .news__desc + .news__desc { margin-bottom: calc(32 * var(--zu)); } }   /* aire entre el texto y el email cuando no sobra alto */
-
-/* =========================================================================
-   Catálogo en móvil (3 dic 2026)
-   · Paso 1 a pantalla completa (100svh): el titular arriba, con el hueco de la
-     cabecera, y las postales ocupan todo el alto que queda (más largas).
-   · Paso 2 como estaba (la guía con su alto natural; lo que no cabe se ve al
-     bajar). Se probó ajustarla al alto de la pantalla y no convenció.
-     Mientras se está en el paso 1, la guía escondida no pasa de una pantalla,
-     para que el módulo mida eso y no quede hueco debajo de las postales.
-   · Barrido: en móvil la guía entra con transform pegada a la franja (en vez de
-     recortarse con clip-path). Así van siempre juntas al píxel, también en
-     Safari, donde la foto llegaba antes que la franja.
-   ========================================================================= */
-@media (max-width: 899px) {
-  /* Paso 1 */
-  .cat-pick { align-self: start; height: 100vh; height: 100svh; min-height: 560px; justify-content: flex-start; gap: 20px;
-    padding: calc(var(--header-h) + 4px) 0 calc(20px + env(safe-area-inset-bottom)); }
-  .cat-pick__cards { flex: 1; min-height: 0; align-items: stretch; }
-  .cat-post { width: min(320px, 80vw); aspect-ratio: auto; }
-  .cat-post__photo { height: 50%; }
-  .cat[data-step="1"] .cat-guide { max-height: 100vh; max-height: 100svh; overflow: hidden; }
-
-  /* Barrido con transform (franja y guía, la misma curva y el mismo recorrido) */
-  .cat-guide__stage, .cat[data-step="2"] .cat-guide.is-active .cat-guide__stage { clip-path: none; }
-  .cat-guide__stage { transform: translateX(calc(100% + var(--tab))); transition: transform var(--sweep) var(--sweep-ease); }
-  .cat[data-step="2"] .cat-guide.is-active .cat-guide__stage { transform: none; }
-  .cat-guide__stage > *, .cat[data-step="2"] .cat-guide.is-active .cat-guide__stage > * { transform: none; transition: none; }
-}
 
 /* Marquee «Algo más que inmersiones» en móvil: óvalos un 40 % más grandes (3 dic) */
 @media (max-width: 899px) {
@@ -2657,3 +2418,114 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 .dentro .dentro__intro { font-weight: 600; font-size: clamp(36px, 4.75cqi, calc(76 * var(--zw))); line-height: 0.98; letter-spacing: -0.045em; }
 .dentro .dentro__intro strong { font-weight: 700; }
 @media (min-width: 900px) { .dentro .dentro__intro { max-width: 94%; } }
+
+/* =========================================================================
+   03 · Viajes: dos caminos (4 dic 2026)
+   Dos mitades, una por camino. La activa lleva el mar oscuro de fondo y el
+   texto en blanco; la otra, mantequilla y apagada (js/main.js, 3).
+   Cada viaje es una postal beige: foto arriba, nombre y sello con la fecha,
+   datos a la izquierda de la raya, lugar y «Ver el viaje» al pie. En reposo
+   es pequeña y solo enseña foto, nombre y lugar; abierta crece y enseña todo.
+   El texto de la postal se mide en «--k» (unidades de la propia postal), así
+   crece con ella. Se mide en «--u» (diseño a 1400 de ancho).
+   ========================================================================= */
+.exp { --u: calc(min(100vw, 1680px) / 1400); --u: calc(min(100cqi, 1680px) / 1400); position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--mantequilla); }
+.exp-path { position: relative; overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+  padding: calc(52 * var(--u)) calc(70 * var(--u)) calc(44 * var(--u)); color: var(--negro); transition: color 0.5s var(--ease-out); }
+.exp-path > :not(.exp-path__sea) { position: relative; z-index: 1; }
+.exp-path__sea { position: absolute; top: 0; height: 100%; width: 200%; max-width: none; object-fit: cover; opacity: 0; transition: opacity 0.6s var(--ease-out); pointer-events: none; user-select: none; }
+.exp-path--ow .exp-path__sea { left: 0; }
+.exp-path--cert .exp-path__sea { left: -100%; }
+.exp-path__intro { font-size: max(16px, calc(20 * var(--u))); line-height: 1.2; letter-spacing: -0.02em; }
+.exp-path__intro strong { font-weight: 700; }
+.exp-path__intro-m { display: none; }
+.exp-path--cert .exp-path__intro { text-align: right; }
+.exp-path__title { margin-top: calc(34 * var(--u)); font-weight: 700; font-size: calc(68 * var(--u)); line-height: 1; letter-spacing: -0.05em; white-space: nowrap; transition: opacity 0.5s var(--ease-out); }
+.exp-path__sub { margin-top: calc(18 * var(--u)); font-size: max(16px, calc(23 * var(--u))); line-height: 1.25; letter-spacing: -0.02em; transition: opacity 0.5s var(--ease-out); }
+
+/* Postales */
+.exp-path__cards { display: flex; align-items: center; gap: calc(32 * var(--u)); min-height: calc(480 * var(--u)); margin: calc(20 * var(--u)) calc(-70 * var(--u)) 0; padding: calc(20 * var(--u)) calc(70 * var(--u));
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-padding-inline: calc(70 * var(--u)); transition: opacity 0.5s var(--ease-out); }
+.exp-path__cards::-webkit-scrollbar { display: none; }
+.exp-card { position: relative; flex: none; width: calc(224 * var(--u)); aspect-ratio: 320 / 435; container-type: inline-size; overflow: clip;
+  display: flex; flex-direction: column; background: var(--beige); color: var(--negro); text-decoration: none; opacity: 0.72;
+  transition: width 0.55s var(--ease-out), opacity 0.4s var(--ease-out); }
+.exp-card.is-focus { width: calc(320 * var(--u)); opacity: 1; }
+.exp-card > * { --k: calc(100cqw / 320); }
+.exp-card__photo { flex: none; display: block; height: 49.4%; overflow: hidden; background: var(--negro); }
+.exp-card__photo img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; transition: filter 0.5s var(--ease-out); }
+.exp-card--soon:not(.is-focus) .exp-card__photo img { filter: grayscale(0.7); }
+.exp-card__back { flex: 1; min-height: 0; display: grid; grid-template-columns: 62% 1fr; grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: calc(20 * var(--k)) calc(19 * var(--k)) calc(18 * var(--k)); }
+.exp-card__name { grid-column: 1; grid-row: 1; align-self: start; font-weight: 700; font-size: calc(29 * var(--k)); line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+.exp-card__stamp { grid-column: 2; grid-row: 1; justify-self: end; display: grid; place-items: center; width: calc(38 * var(--k)); aspect-ratio: 38 / 46;
+  border: 1px dashed rgb(25 25 25 / 0.6); font-family: var(--font-mono); font-size: max(9px, calc(9.5 * var(--k))); line-height: 1.25; letter-spacing: 0.04em; text-transform: uppercase; text-align: center; }
+.exp-card__stamp > span { transition: opacity 0.35s var(--ease-out); }
+.exp-card--soon .exp-card__stamp { font-size: max(8px, calc(8 * var(--k))); letter-spacing: 0; }
+.exp-card__stats { grid-column: 1; grid-row: 2; align-self: start; display: grid; grid-template-columns: 1fr 1fr; gap: calc(14 * var(--k)) calc(8 * var(--k)); margin-top: calc(20 * var(--k)); padding-right: calc(8 * var(--k)); }
+.exp-card__stats, .exp-card__note { min-height: 0; overflow: hidden; }
+.exp-card__stat { display: flex; flex-direction: column; gap: calc(3 * var(--k)); }
+.exp-card__stat strong { font-weight: 600; font-size: calc(18 * var(--k)); line-height: 1.05; letter-spacing: -0.03em; white-space: nowrap; }
+.exp-card__stat span { font-size: max(10px, calc(10.5 * var(--k))); line-height: 1.2; opacity: 0.7; }
+.exp-card__note { grid-column: 1; grid-row: 2; align-self: start; margin-top: calc(18 * var(--k)); padding-right: calc(12 * var(--k)); font-style: italic; font-size: max(11px, calc(14 * var(--k))); line-height: 1.3; letter-spacing: -0.01em; }
+.exp-card__back::after { content: ""; grid-column: 2; grid-row: 2 / 4; justify-self: start; width: 1px; margin-top: calc(20 * var(--k)); background: rgb(25 25 25 / 0.4); }
+.exp-card__loc { grid-column: 1; grid-row: 3; align-self: end; font-weight: 600; font-size: max(10px, calc(10.5 * var(--k))); line-height: 1.2; letter-spacing: -0.01em; }
+.exp-card__more { grid-column: 2; grid-row: 3; align-self: end; justify-self: end; font-weight: 600; font-size: max(10px, calc(10.5 * var(--k))); line-height: 1.2;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; white-space: nowrap; }
+/* En reposo: solo foto, nombre, sello vacío, raya y lugar */
+.exp-card:not(.is-focus) :is(.exp-card__stats, .exp-card__note, .exp-card__more, .exp-card__stamp > span) { opacity: 0; }
+.exp-card :is(.exp-card__stats, .exp-card__note, .exp-card__more) { transition: opacity 0.35s var(--ease-out) 0.12s; }
+/* El óvalo «Me interesa» / «Avísame»: con ratón sigue al cursor recortado por la postal */
+.exp-card__oval { position: absolute; z-index: 3; left: 0; top: 0; width: calc(276 * var(--k)); }
+.exp-card__oval > span { white-space: nowrap; }
+
+/* Pie: calendario y flechas */
+.exp-path__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: calc(12 * var(--u)); min-height: 44px; }
+.exp-path--cert .exp-path__foot { justify-content: flex-end; }
+.exp-path__cal { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.55; }
+.exp-path__nav { display: flex; gap: 12px; margin-left: auto; transition: opacity 0.4s var(--ease-out); }
+.exp-arrow { display: grid; place-items: center; width: calc(68 * var(--u)); min-width: 56px; aspect-ratio: 68 / 40; min-height: 44px; border-radius: 50%; border: 1.5px solid currentColor;
+  font-size: 18px; line-height: 1; transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out), opacity 0.25s; }
+.exp-arrow:disabled { opacity: 0.3; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .exp-arrow:not(:disabled):hover { background: var(--blanco); color: var(--azul); border-color: var(--blanco); }
+  .exp-path:not(.is-active) .exp-arrow:not(:disabled):hover { background: var(--negro); color: var(--blanco); border-color: var(--negro); }
+  .exp-card { cursor: pointer; }
+}
+.exp-path.is-single .exp-path__nav { visibility: hidden; }
+
+/* Escritorio: la mitad activa se enciende, la otra se apaga */
+@media (min-width: 900px) {
+  .exp-path.is-active { color: var(--blanco); }
+  .exp-path.is-active .exp-path__sea { opacity: 1; }
+  .exp-path:not(.is-active) :is(.exp-path__title, .exp-path__sub) { opacity: 0.38; }
+  .exp-path:not(.is-active) .exp-path__cards { opacity: 0.5; }
+  .exp-path:not(.is-active) .exp-path__nav { opacity: 0; pointer-events: none; }
+}
+@media (hover: hover) and (pointer: fine) { .exp-card { overflow: clip; } }
+
+/* Táctil: el óvalo es un sello fijo en el centro de la foto */
+@media (hover: none), (pointer: coarse) {
+  .exp-card__oval { left: 50%; top: 24.7%; width: calc(190 * var(--k)); translate: -50% -50%; }
+  .exp-card:not(.is-focus) .exp-card__oval { opacity: 0; }
+}
+
+/* Móvil: un camino debajo del otro; las postales, todas abiertas, se deslizan */
+@media (max-width: 899px) {
+  .exp { grid-template-columns: 1fr; }
+  .exp-path { --u: 1px; padding: 48px var(--pad-x) 40px; }
+  .exp-path--ow { color: var(--blanco); }
+  .exp-path--ow .exp-path__sea { opacity: 1; left: 0; width: 100%; }
+  .exp-path__intro-m { display: inline; }
+  .exp-path--cert .exp-path__intro { display: none; }
+  .exp-path--cert { padding-top: 56px; }
+  .exp-path__title { margin-top: 28px; font-size: clamp(40px, 11.5vw, 56px); white-space: normal; }
+  .exp-path--cert .exp-path__title { margin-top: 0; }
+  .exp-path__sub { margin-top: 12px; font-size: 17px; }
+  .exp-path__cards { min-height: 0; gap: 14px; margin: 28px calc(-1 * var(--pad-x)) 0; padding: 0 var(--pad-x); scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad-x); align-items: stretch; }
+  .exp-card, .exp-card.is-focus { width: min(300px, 76vw); opacity: 1; scroll-snap-align: start; }
+  .exp-card:not(.is-focus) :is(.exp-card__stats, .exp-card__note, .exp-card__more, .exp-card__stamp > span) { opacity: 1; }
+  .exp-card--soon:not(.is-focus) .exp-card__photo img { filter: none; }
+  .exp-card:not(.is-focus) .exp-card__oval { opacity: 1; }
+  .exp-path__foot { display: none; }
+}

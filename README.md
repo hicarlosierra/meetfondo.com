@@ -42,10 +42,10 @@ Es la **Inter 3.19**, la misma que usa Figma, autoalojada en la carpeta de fuent
 - **Mínimos.** Ningún texto baja de 12 px, tampoco en portátiles (entre 900 y 1600 de ancho todo va al 90 % de Figma, así que los tamaños de 12 y 13 llevan un `max(12px, …)`). El texto de lectura va a 18 px en escritorio y a 17 en móvil.
 - **Alturas según la pantalla.** Las secciones que deben verse enteras se ajustan al alto visible:
   - Hero: 100 % de la pantalla.
-  - Viajes (catálogo): los dos pasos miden lo mismo, 800 px de Figma y nunca más que la pantalla.
+  - Viajes (dos caminos): el módulo mide lo que pide su contenido (diseño a 1400 de ancho, unos 850 px a 1440).
   - Campamento: entre 520 y 852 px, y nunca más que la pantalla.
 - **Hero.** Regla fija: el hero de la home ocupa siempre exactamente la pantalla visible (100svh) en cualquier pantalla y navegador. Nunca asoma la sección siguiente ni hay que hacer scroll para verlo entero. El wordmark va de margen a margen y se hunde por abajo siempre un 5 %, como en Figma (nunca más). Como mucho ocupa la mitad del alto: en pantallas bajas y anchas se reduce y se centra en vez de cortarse. El claim va justo encima del wordmark.
-- **Viajes (catálogo en dos pasos, 3 dic 2026).** Un solo módulo en la home. Paso 1, el filtro: sobre la foto del mar azul oscuro a sangre (`mar-azul.webp`, a la resolución del original) con un velo oscuro suave, «Hay una experiencia para ti. Elige tu punto de partida.» a la izquierda, «Calendario 2027» abajo a la izquierda y, a la derecha, dos tarjetas en el amarillo de la guía (referencia de Carlos, 3 dic): foto arriba con la etiqueta del viaje encima en blanco («Campamentos Open Water / Mar Mediterráneo», «Viajes para buceadores certificados / Mar Rojo») y, en el dorso, la raya de postal: a la izquierda el titular en tres líneas («**Quiero empezar** a bucear.», «**Quiero seguir** explorando.») con la nota en cursiva al pie, y a la derecha, como la dirección, los destinos de cada tipo arriba, junto a la foto, en caja a la izquierda y al 50 % (Costa Brava / La Herradura; Mar Rojo / Baja California). Encima de la foto solo va el tipo («Campamentos Open Water», «Viajes para buceadores certificados»). El titular no cambia de color al pasar. «Calendario 2027» va a 12 px, peso medio y al 55 %, la etiqueta de menos peso de la pantalla. El sello: con ratón, al pasar por una postal el puntero se convierte en el isotipo a dos tintas (`assets/img/isotipo-sello.svg`, en línea en el HTML); al pulsar, lo marca donde esté (el golpe, medio segundo) y después arranca el barrido. En táctil, el sello cae donde se toca; con teclado, en el lado derecho de la postal, debajo de los destinos. Con «reducir movimiento», directo. Al volver, las postales salen sin marcar. Al pasar por una, la otra se apaga; el fondo se queda quieto. Paso 2: la guía del destino (foto alta; datos y mapa en blanco sobre la foto grande, que se dibuja al entrar; nombre grande y «Descubre todos los detalles»). Se entra con un barrido: la pestaña de la izquierda llega desde la derecha, barre el módulo en 1 s y se queda fija con el tipo de viaje y «Volver» (en móvil la franja sigue de largo y deja la barra de arriba). Las fotos de la guía abren «Me interesa» con el óvalo que sigue al cursor; son planas (no se acercan al pasar). La URL guarda el destino (`#viajes/mar-rojo`); atrás, «Volver» o Escape hacen el barrido al revés. Sin JS, las postales llevan a la página del viaje. Para añadir un destino: una postal `[data-cat-open]` y su guía `[data-cat-guide]` en `index.html`.
+- **Viajes: dos caminos (4 dic 2026).** Un solo módulo en la home, partido en dos mitades: «Aprende a bucear» (campamentos Open Water: Costa Brava y La Herradura) y «Sigue explorando» (viajes para buceadores: Mar Rojo y Baja California). La mitad en la que está el ratón se enciende con el mar azul oscuro (`mar-azul.webp`, una sola foto repartida entre las dos mitades) y la otra se queda en mantequilla, apagada. Cada viaje es una postal beige que crece al acercarte y enseña sus datos; el óvalo blanco sigue al cursor dentro de la postal: «Me interesa» lleva a la página del viaje y «Avísame» (viajes sin fecha) abre la lista de espera. En móvil, los dos caminos van uno debajo del otro y las postales se deslizan, todas abiertas.
 
 Rangos probados: 360, 390 y 430 (móvil), 844 × 390 (móvil en horizontal), 768 y 1024 (tablet), 1280 × 720, 1366 × 657, 1440 × 780, 1536 × 864, 1920 × 1080 y 2560 × 1440.
 
@@ -57,12 +57,12 @@ Rangos probados: 360, 390 y 430 (móvil), 844 × 390 (móvil en horizontal), 768
 |---|---|---|
 | Cabecera | Fija, sin fondo. Cada elemento se pone blanco o negro según lo que tenga detrás, píxel a píxel cuando pasa por encima del wordmark del hero | Igual |
 | Menú móvil (< 900 px) | (no aplica) | Cabecera con logo, próximo viaje e icono de menú. El menú cae como una cortina; se cierra con la X, con Escape o al elegir un enlace, que baja a su sección. Bloquea el scroll de la página, mantiene el foco dentro y tiñe de azul la barra del navegador |
-| Óvalo de las fotos del catálogo (home, paso 2) | Óvalo blanco «Me interesa»: entra con el puntero en la foto alta y en la grande y lo sigue, recortado por la foto. Clic: abre el formulario de ese viaje | Fijo como sello en la esquina de la foto |
+| Óvalo de las postales (home, Viajes) | Óvalo blanco «Me interesa» o «Avísame»: sigue al puntero dentro de la postal abierta, recortado por ella. Clic: la página del viaje o la lista de espera. En táctil, fijo en el centro de la foto. |
 | Óvalo del hero del viaje | Igual, en todo el hero. Al bajar, «viaja» hasta la esquina inferior derecha y se queda ahí como botón «Lista de espera», siempre visible | Fijo en el hero; al bajar, botón abajo a la derecha |
 | Formulario «Me interesa» / «Lista de espera» | Cajón a la derecha (592 px). Se abre desde el óvalo, los botones «Me interesa», el botón de la cabecera o `#lista` en la dirección. Se cierra con la X, Escape o clic fuera. Valida los obligatorios y da las gracias. Costa Brava: beige, con un paso 2 opcional. Mar Rojo: beige, un solo paso. Viajes sin fechas: azul, lista de espera. Los textos de cada viaje están en `WL_TRIPS` (`main.js`); `data-wl-default` en el cajón fija el viaje de la página | Hoja a pantalla completa |
 | Óvalo del footer | Aparece al entrar en el footer con «Llegaste al fondo»; encima de un enlace muestra su nombre. Con teclado se ve al enfocar | Fijo como sello arriba a la derecha |
 | Manifiesto | Dos frases. La foto va siempre detrás del texto: aparece al entrar, sigue al puntero y cambia con la frase que pisas (de gris a negro) | La frase activa cambia con el scroll; foto fija detrás |
-| Viajes (catálogo) | Paso 1: la otra postal se apaga, el título pasa a azul (el fondo no cambia). Clic: la pestaña barre el módulo hacia la izquierda (1 s) y la guía entra con los datos escalonados y el mapa dibujándose | Igual, sin hover; las postales se pasan deslizando y el barrido deja la barra de arriba |
+| Viajes (dos caminos) | La mitad con el ratón se enciende (mar oscuro y texto blanco, 0,6 s); se queda encendida la última. Dentro, la postal que tocas con el ratón crece (0,55 s) y la anterior se encoge; al apagarse una mitad, su postal abierta vuelve a ser la primera. Las flechas (← →) abren la anterior o la siguiente del mismo camino. |
 | Cómo viajamos | Acordeón, una fila abierta cada vez; la abierta en celeste y con el título más grande | Igual |
 | Dónde pasa (viaje) | Carrusel: se arrastra con el ratón o el trackpad y con las flechas; encaja tarjeta a tarjeta | Tarjeta y media a la vista, con snap |
 | Preguntas (viaje) | Acordeón, una abierta cada vez. «Tengo otra pregunta» es un campo: al escribir y pulsar Enter abre WhatsApp con la pregunta (`data-ask` dice de qué viaje) | Igual |
@@ -73,7 +73,7 @@ Rangos probados: 360, 390 y 430 (móvil), 844 × 390 (móvil en horizontal), 768
 Con «reducir movimiento» activado en el sistema, todo queda estático.
 
 Parámetros fáciles de ajustar:
-- Datos y mapas del catálogo: dentro de cada postal (`.pc--pick`) y cada `[data-cat-guide]` en `index.html` (los mapas son SVG de Natural Earth).
+- Datos de las postales de Viajes: dentro de cada `.exp-card` en `index.html`. Para añadir un viaje, copiar una postal en su camino; si no tiene fecha, con `exp-card--soon`, `data-waitlist="<clave>"` y su texto en `WL_TRIPS` (js/main.js, 11).
 - Número de WhatsApp y dirección del formulario: `FONDO` al principio de `main.js`.
 - Separación entre la foto del Manifiesto y el puntero: `OFFSET` en `main.js`.
 - Velocidad de la cinta: `animation: marquee 45s` en `styles.css`.
@@ -158,12 +158,15 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 
 Cuatro columnas: «Cartas desde el fondo» (newsletter), «Explora» (Home, Experiencias, Cómo viajamos, Sobre fondo, Cartas), «Próximos viajes» (Costa Brava y Mar Rojo; en la página de cada viaje, el suyo lleva `aria-current`) y «Conócenos». La Herradura y Baja California aún no van en el footer. En móvil, Explora y Próximos viajes comparten fila.
 
-## Catálogo en móvil (3 dic 2026)
+## Viajes: dos caminos (4 dic 2026)
 
-- Paso 1 a pantalla completa (100svh): el titular arriba, con el hueco de la cabecera, y las postales ocupan todo el alto que queda (más largas, con la foto al 50 %).
-- Paso 2 como estaba: la guía con su alto natural y lo que no cabe se ve al bajar. Se probó ajustarla al alto de la pantalla (foto estirada, mapa oculto en móviles bajos) y no convenció.
-- Mientras se está en el paso 1, la guía escondida no pasa de una pantalla, para que el módulo mida eso y no quede hueco bajo las postales. Al abrir o volver, la página encaja el módulo arriba del todo.
-- Barrido: en móvil la guía entra con transform, pegada a la franja amarilla (la misma curva y el mismo recorrido). Antes se descubría con clip-path y en Safari la foto llegaba antes que la franja.
+Sustituye al catálogo en dos pasos (postales + barrido + guía), que queda en el historial de git.
+
+- Dos mitades, una por camino. Escritorio: la activa lleva el mar oscuro y el texto en blanco; la otra, mantequilla con el título y las postales al 38-50 %. Arriba, «Hay un viaje para ti.» a la izquierda y «Elige tu punto de partida.» a la derecha.
+- Postal: foto arriba; en el dorso, nombre, sello punteado con la fecha («Pronto» si no tiene), cuatro datos a la izquierda de la raya, lugar y «Ver el viaje ↗» al pie. En reposo (224 de 1400) solo foto, nombre, sello vacío, raya y lugar; abierta (320) enseña todo. El texto se mide en unidades de la postal (`--k`), así crece con ella.
+- Viajes sin fecha (La Herradura, Baja California): «Avísame», con la foto algo desaturada en reposo, y abren la lista de espera (cajón azul) con su propio texto.
+- Móvil: los dos caminos uno debajo del otro (el primero sobre el mar, el segundo en mantequilla) y las postales, todas abiertas, se deslizan con el dedo; el óvalo va fijo en el centro de la foto. Sin flechas ni calendario.
+- La foto de Baja California (`baja-california.webp`) es provisional: es la del tiburón que ya se usó antes.
 
 ## Newsletter de la home (3 dic 2026)
 
@@ -219,7 +222,7 @@ Los enlaces pendientes muestran un aviso «Pendiente» al pulsarlos.
 - Cartas: fotos provisionales (de la web, no de Pablo); la #02 es texto de relleno y lleva fecha de diciembre.
 - Número de WhatsApp (`whatsapp` en `main.js`). Sin número, WhatsApp abre con el texto escrito y deja elegir el contacto.
 - Instagram y textos legales.
-- La Herradura y Baja California: se probaron como segunda postal de cada tipo el 3 dic 2026 y se quitaron el mismo día al volver a la guía de un destino por tipo.
+- La Herradura y Baja California: vuelven el 4 dic 2026 como «Avísame» en el módulo de dos caminos. Faltan fotos y datos reales (lugar, fechas) y siguen fuera del footer.
 - Mar Rojo (info de Joan, 17 nov 2026): las fotos son provisionales, del Figma («Mundo visual»), no del barco ni de la ruta. Por confirmar con Joan: los nombres de las dos inmersiones del día 6 (en el PDF, «Torfa o Fanosa de Fasma»; en la web va «Dos inmersiones, de camino a puerto»), el precio de las sesiones con Pau (30 € en el cartel, 35 € en la hoja de reserva; en la web va 30 €), el nivel recomendado (la web dice Advanced o experiencia parecida, por el Thistlegorm) y si queremos nombrar a Buceo Travel / Viajes Macuvi en la web. Los datos bancarios no se publican: van en el contrato.
 - Revisar contenido: «seis inmersiones» en el texto del Open Water frente a las 4 inmersiones del gráfico y del catálogo; el título de «Dónde pasa» repetía el de «¿Te vienes?» (sección quitada de la home el 3 dic). (El «10 plazas» de la antigua guía de la home ya no está: el catálogo usa las 12 personas de la página del viaje.)
 - Versión en inglés.
