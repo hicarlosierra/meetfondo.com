@@ -181,11 +181,15 @@ Primero el campo del email y debajo, alineado a la derecha, el enlace «Leer tod
 
 Quitada la sección «La primera historia de Fondo… ¿te vienes?» con sus cuatro acciones (Cuenta conmigo, Tengo alguna pregunta, Ya tengo el Open Water, Le interesa a un amigo). Después de «Cómo viajamos» va directamente «Cartas desde el fondo».
 
-## Cómo viajamos (3 dic 2026)
+## Cómo viajamos en columnas (4 dic 2026)
 
-- Acordeón de clic: cada fila se abre al pulsarla y cierra la que estuviera abierta. Al bajar, las filas pasan de gris a negro.
-- Cabecera: «Cómo viajamos» a la izquierda y la entradilla en cursiva «Lo que encontrarás en todas nuestras experiencias» a la derecha (en móvil, debajo del título).
-- Descartado el 3 dic: que las filas se abrieran solas al bajar (tabla fija con la fila abierta en el centro y tramos de scroll). Se probaron tres versiones y ninguna convenció; vuelve al clic.
+Del Figma «Cómo viajamos · Columnas verticales · Desktop». Sustituye a la tabla con acordeón (queda en git).
+
+- Foto ancha (1344 × 264, radio 10), cabecera con la entradilla en cursiva a la izquierda y «Cómo viajamos» a la derecha, y cinco columnas con filetes de 0,5 px: número en DM Mono, foto (268 × 300), título (Inter 500, 24/34, siempre con hueco para tres líneas), texto (16/24) y etiquetas en caja al pie (DM Mono 12, mayúsculas).
+- Escritorio (≥ 1024): una franja azul claro (#b3d1ec) se desliza (0,55 s) a la columna que tiene el ratón y se queda en la última; esa columna enseña el resto de su texto. Al cargar, la primera.
+- Tableta y móvil: las columnas se deslizan en horizontal (78 % del ancho, hasta 300 px) con todo el texto, y la que queda a la izquierda se pinta en azul claro.
+- Fotos: las de siempre, salvo «descansa cerca del mar», que pasa a la bahía con barcas (`bahia.webp`) como en Figma. La de «bucea de forma consciente» en Figma (buceadores a contraluz bajo una barca) no está en `assets/img`: hay que exportarla.
+- js/main.js §17; CSS al final de styles.css. Etiquetas, del Figma.
 
 ## Botones y enlaces (3 dic 2026)
 

@@ -1020,23 +1020,41 @@
   });
 
   /* =======================================================================
-     17. Cómo viajamos (tabla): las filas pasan de gris a negro al bajar.
-         Se abren al pulsar (acordeón general, una abierta cada vez). La foto
-         ancha es fija.
+     17. Cómo viajamos (columnas, 4 dic 2026)
+         Escritorio (≥ 1024): la franja azul se desliza a la columna que tiene
+         el ratón y se queda en la última; esa columna enseña el resto del texto.
+         Por debajo, las columnas se deslizan en horizontal y la franja (color de
+         fondo) marca la que queda a la izquierda.
      ======================================================================= */
-  $$('[data-como]').forEach((sec) => {
-    const acc = $('[data-accordion]', sec);
-    const items = $$('.acc__item', acc);
-    sec.classList.add('is-reveal');
-    let ticking = false;
-    const onScroll = () => {
-      ticking = false;
-      const all = sec.getBoundingClientRect().bottom <= innerHeight + 4;
-      items.forEach((it) => it.classList.toggle('is-reached', all || it.getBoundingClientRect().top < innerHeight * 0.88));
+  $$('[data-cv]').forEach((sec) => {
+    const wrap = $('[data-cv-cols]', sec);
+    const cols = $$('.cv__col', wrap);
+    if (!wrap || !cols.length) return;
+    const mqDesk = matchMedia('(min-width: 1024px)');
+    let cur = 0;
+    const set = (i) => {
+      i = Math.max(0, Math.min(cols.length - 1, i));
+      if (i === cur) return;
+      cols[cur].classList.remove('is-active');
+      cur = i;
+      cols[i].classList.add('is-active');
+      wrap.style.setProperty('--i', i);
     };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-    addEventListener('resize', onScroll);
-    onScroll();
+    wrap.addEventListener('pointermove', (e) => {
+      if (!mqDesk.matches || !isMouse(e)) return;
+      const r = wrap.getBoundingClientRect();
+      set(Math.floor(((e.clientX - r.left) / r.width) * cols.length));
+    });
+    let ticking = false;
+    wrap.addEventListener('scroll', () => {
+      if (mqDesk.matches || ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const max = wrap.scrollWidth - wrap.clientWidth;
+        set(wrap.scrollLeft >= max - 4 ? cols.length - 1 : Math.round(wrap.scrollLeft / cols[0].offsetWidth));
+      });
+    }, { passive: true });
   });
 
   /* =======================================================================

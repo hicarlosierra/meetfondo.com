@@ -46,7 +46,7 @@
   <link rel="icon" href="assets/favicon.svg?v=fe84fd92" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest?v=fe84fd92">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=fe84fd92">
-  <link rel="stylesheet" href="css/styles.css?v=63043be7">
+  <link rel="stylesheet" href="css/styles.css?v=26be263f">
   <script>
     /* Antes del primer pintado: decide si se ve el loader.
        ONCE = true lo enseña en la primera visita de cada sesión y cada vez que se recarga la página
@@ -63,7 +63,7 @@
     })(document);
   </script>
   <script src="js/loader.js?v=54cb8408" defer></script>
-  <script src="js/main.js?v=bd1365e0" defer></script>
+  <script src="js/main.js?v=25e4b92e" defer></script>
 </head>
 <body>
 
@@ -356,79 +356,68 @@
     </p>
   </section>
 
-  <!-- ============ 05 · Cómo viajamos ============ -->
-  <!-- Desktop: la sección se queda fija y cada paso de scroll abre la fila siguiente
-       (con snap suave, como Viajes). Clic en una fila lleva a su paso. A la izquierda,
-       la foto de la fila abierta. En móvil, la foto va dentro de cada fila. -->
-  <section class="como" id="como" aria-labelledby="como-title" data-como>
-    <figure class="como__media" aria-hidden="true">
-      <img src="assets/img/como-banner-1600.webp" srcset="assets/img/como-banner-1600.webp 1600w, assets/img/como-banner-2576.webp 2576w" sizes="(min-width: 900px) 94vw, 1px" alt="" loading="lazy" decoding="async" class="is-on" style="object-position: 50% 36%">
+  <!-- ============ 05 · Cómo viajamos (columnas, 4 dic 2026) ============
+       Foto ancha arriba, la entradilla a la izquierda y el título a la derecha, y
+       cinco columnas: número, foto, título, texto y etiquetas. Escritorio: una
+       franja azul claro se desliza a la columna que tiene el ratón (se queda en
+       la última) y esa columna enseña el resto de su texto. Móvil y tableta: las
+       columnas se deslizan en horizontal y la franja marca la que queda a la
+       izquierda. Lógica en js/main.js (17). -->
+  <section class="como cv" id="como" aria-labelledby="como-title" data-cv>
+    <figure class="cv__banner" aria-hidden="true">
+      <img src="assets/img/como-banner-1600.webp" srcset="assets/img/como-banner-1600.webp 1600w, assets/img/como-banner-2576.webp 2576w" sizes="(min-width: 900px) 94vw, 100vw" alt="" loading="lazy" decoding="async" style="object-position: 50% 36%">
     </figure>
-    <div class="como__head">
-      <h2 class="como__title" id="como-title">Cómo viajamos</h2>
-      <p class="como__lead">Lo que encontrarás en todas nuestras experiencias</p>
+    <div class="cv__head">
+      <p class="cv__lead">Lo que encontrarás en todas nuestras experiencias</p>
+      <h2 class="cv__title" id="como-title">Cómo viajamos</h2>
     </div>
-    <div class="acc ct" data-accordion>
-      <div class="acc__item ct__row is-open">
-        <div class="ct__thumb" aria-hidden="true"><img src="assets/img/como-bucea.webp" alt="" loading="lazy" decoding="async"></div>
-        <p class="ct__num" aria-hidden="true">01<span>/05</span></p>
-        <div class="ct__tit">
-          <h3 class="ct__h"><button class="acc__head ct__btn" type="button" aria-expanded="true" aria-controls="ct-01" id="ct-h-01">bucea de forma consciente</button></h3>
+    <div class="cv__cols" data-cv-cols>
+      <span class="cv__band" aria-hidden="true"></span>
+      <article class="cv__col is-active" aria-labelledby="cv-h-01">
+        <p class="cv__num" aria-hidden="true">01/05</p>
+        <img class="cv__img" src="assets/img/como-bucea.webp" alt="" loading="lazy" decoding="async">
+        <div class="cv__body">
+          <h3 class="cv__h" id="cv-h-01">bucea de forma consciente</h3>
+          <p class="cv__p">Aprende a disfrutar del fondo de forma segura, cuidándote a ti y al entorno.<span class="cv__rest"> Grupos pequeños, instructores con experiencia.</span></p>
+          <ul class="cv__tags" role="list"><li>Seguridad</li><li>Aprendizaje continuo</li><li>Respeto al fondo</li></ul>
         </div>
-        <div class="ct__txt">
-          <img class="ct__img" src="assets/img/como-bucea.webp" alt="" loading="lazy" decoding="async">
-          <p class="ct__p"><strong>Aprende a disfrutar del fondo de forma segura, cuidándote a ti y al entorno.</strong><span class="ct__rest" id="ct-01"> Grupos pequeños, instructores con experiencia.</span></p>
+      </article>
+      <article class="cv__col" aria-labelledby="cv-h-02">
+        <p class="cv__num" aria-hidden="true">02/05</p>
+        <img class="cv__img" src="assets/img/como-respira.webp" alt="" loading="lazy" decoding="async">
+        <div class="cv__body">
+          <h3 class="cv__h" id="cv-h-02">entiende tu respiración</h3>
+          <p class="cv__p">Respirar bien es bucear mejor, gastar menos aire y disfrutar más.<span class="cv__rest"> Prácticas de respiración consciente fuera del agua de la mano de nuestros expertos.</span></p>
+          <ul class="cv__tags" role="list"><li>Mindfulness</li><li>Gestión emocional</li></ul>
         </div>
-        <span class="acc__sign" aria-hidden="true"></span>
-      </div>
-      <div class="acc__item ct__row">
-        <div class="ct__thumb" aria-hidden="true"><img src="assets/img/como-respira.webp" alt="" loading="lazy" decoding="async"></div>
-        <p class="ct__num" aria-hidden="true">02<span>/05</span></p>
-        <div class="ct__tit">
-          <h3 class="ct__h"><button class="acc__head ct__btn" type="button" aria-expanded="false" aria-controls="ct-02" id="ct-h-02">entiende tu respiración</button></h3>
+      </article>
+      <article class="cv__col" aria-labelledby="cv-h-03">
+        <p class="cv__num" aria-hidden="true">03/05</p>
+        <img class="cv__img" src="assets/img/como-mesa.webp" alt="" loading="lazy" decoding="async">
+        <div class="cv__body">
+          <h3 class="cv__h" id="cv-h-03">disfruta de la mesa</h3>
+          <p class="cv__p">En la mesa no entran las prisas.<span class="cv__rest"> Sumérgete en la gastronomía local de la mano de nuestros chefs y colaboradores de la zona.</span></p>
+          <ul class="cv__tags" role="list"><li>Chef in-house</li><li>Comida local</li><li>Sobremesa</li></ul>
         </div>
-        <div class="ct__txt">
-          <img class="ct__img" src="assets/img/como-respira.webp" alt="" loading="lazy" decoding="async">
-          <p class="ct__p"><strong>Respirar bien es bucear mejor, gastar menos aire y disfrutar más.</strong><span class="ct__rest" id="ct-02"> Prácticas de respiración consciente fuera del agua de la mano de nuestros expertos.</span></p>
+      </article>
+      <article class="cv__col" aria-labelledby="cv-h-04">
+        <p class="cv__num" aria-hidden="true">04/05</p>
+        <img class="cv__img" src="assets/img/como-gente.webp" alt="" loading="lazy" decoding="async">
+        <div class="cv__body">
+          <h3 class="cv__h" id="cv-h-04">conoce a gente como tú</h3>
+          <p class="cv__p">Comparte unos días y llévate a gente para toda la vida.<span class="cv__rest"> Grupos pequeños de personas con las mismas ganas de mar que tú: bajamos juntos, comemos juntos y alargamos la sobremesa. Muchos viajes acaban en un grupo de WhatsApp que sigue planeando el siguiente.</span></p>
+          <ul class="cv__tags" role="list"><li>Grupos pequeños</li><li>Comunidad</li><li>Historias</li></ul>
         </div>
-        <span class="acc__sign" aria-hidden="true"></span>
-      </div>
-      <div class="acc__item ct__row">
-        <div class="ct__thumb" aria-hidden="true"><img src="assets/img/como-mesa.webp" alt="" loading="lazy" decoding="async"></div>
-        <p class="ct__num" aria-hidden="true">03<span>/05</span></p>
-        <div class="ct__tit">
-          <h3 class="ct__h"><button class="acc__head ct__btn" type="button" aria-expanded="false" aria-controls="ct-03" id="ct-h-03">disfruta de la mesa</button></h3>
+      </article>
+      <article class="cv__col" aria-labelledby="cv-h-05">
+        <p class="cv__num" aria-hidden="true">05/05</p>
+        <img class="cv__img" src="assets/img/bahia.webp" alt="" loading="lazy" decoding="async">
+        <div class="cv__body">
+          <h3 class="cv__h" id="cv-h-05">descansa cerca del mar</h3>
+          <p class="cv__p">Elegimos dónde dormir y te ayudamos a llegar hasta allí.<span class="cv__rest"> Seleccionamos los lugares con cariño, priorizando tu descanso y el entorno.</span></p>
+          <ul class="cv__tags" role="list"><li>Alojamiento</li><li>Traslados</li><li>Cerca del agua</li></ul>
         </div>
-        <div class="ct__txt">
-          <img class="ct__img" src="assets/img/como-mesa.webp" alt="" loading="lazy" decoding="async">
-          <p class="ct__p"><strong>En la mesa no entran las prisas.</strong><span class="ct__rest" id="ct-03"> Sumérgete en la gastronomía local de la mano de nuestros chefs y colaboradores de la zona.</span></p>
-        </div>
-        <span class="acc__sign" aria-hidden="true"></span>
-      </div>
-      <div class="acc__item ct__row">
-        <div class="ct__thumb" aria-hidden="true"><img src="assets/img/como-gente.webp" alt="" loading="lazy" decoding="async"></div>
-        <p class="ct__num" aria-hidden="true">04<span>/05</span></p>
-        <div class="ct__tit">
-          <h3 class="ct__h"><button class="acc__head ct__btn" type="button" aria-expanded="false" aria-controls="ct-04" id="ct-h-04">conoce a gente como tú</button></h3>
-        </div>
-        <div class="ct__txt">
-          <img class="ct__img" src="assets/img/como-gente.webp" alt="" loading="lazy" decoding="async">
-          <p class="ct__p"><strong>Comparte unos días y llévate a gente para toda la vida.</strong><span class="ct__rest" id="ct-04"> Grupos pequeños de personas con las mismas ganas de mar que tú: bajamos juntos, comemos juntos y alargamos la sobremesa. Muchos viajes acaban en un grupo de WhatsApp que sigue planeando el siguiente.</span></p>
-        </div>
-        <span class="acc__sign" aria-hidden="true"></span>
-      </div>
-      <div class="acc__item ct__row">
-        <div class="ct__thumb" aria-hidden="true"><img src="assets/img/como-descansa.webp" alt="" loading="lazy" decoding="async"></div>
-        <p class="ct__num" aria-hidden="true">05<span>/05</span></p>
-        <div class="ct__tit">
-          <h3 class="ct__h"><button class="acc__head ct__btn" type="button" aria-expanded="false" aria-controls="ct-05" id="ct-h-05">descansa cerca del mar</button></h3>
-        </div>
-        <div class="ct__txt">
-          <img class="ct__img" src="assets/img/como-descansa.webp" alt="" loading="lazy" decoding="async">
-          <p class="ct__p"><strong>Elegimos dónde dormir y te ayudamos a llegar hasta allí.</strong><span class="ct__rest" id="ct-05"> Seleccionamos los lugares con cariño, priorizando tu descanso y el entorno.</span></p>
-        </div>
-        <span class="acc__sign" aria-hidden="true"></span>
-      </div>
+      </article>
     </div>
   </section>
 

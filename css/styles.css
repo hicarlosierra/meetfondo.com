@@ -265,8 +265,6 @@ html:not(.js) .site-header__menu { display: none; }   /* sin JS se queda el men�
    Filas de 128 px; la abierta se pinta en celeste y su título crece.
    ========================================================================= */
 .como { display: flex; flex-direction: column; gap: calc(32 * var(--zu)); padding: clamp(56px, max(calc(55.4057px + 0.1524vw), 4vw), calc(64 * var(--zw))) var(--pad-x); padding: clamp(56px, max(calc(55.4057px + 0.1524cqi), 4cqi), calc(64 * var(--zw))) var(--pad-x); }
-.como__title { font-weight: 400; font-size: var(--t-display); line-height: 0.9; letter-spacing: -0.04em; }
-.como__lead { margin-top: clamp(16px, max(calc(11.2457px + 1.219vw), 2vw), calc(32 * var(--zw))); margin-top: clamp(16px, max(calc(11.2457px + 1.219cqi), 2cqi), calc(32 * var(--zw))); max-width: 14em; font-style: italic; font-size: var(--t-entradilla); line-height: 1.15; }
 .acc { --num: clamp(36px, max(calc(18.6171px + 4.4571cqi), 5.75cqi), calc(92 * var(--zw))); --px-acc: clamp(12px, max(calc(8.4343px + 0.9143cqi), 1.5cqi), calc(24 * var(--zw))); border-bottom: 1px solid var(--negro); }
 .acc__item { border-top: 1px solid var(--negro); transition: background-color 0.35s var(--ease-out); }
 .acc__item.is-open { background: var(--celeste); }
@@ -288,7 +286,6 @@ html:not(.js) .site-header__menu { display: none; }   /* sin JS se queda el men�
 .acc__tags { font-family: var(--font-mono); font-size: max(12px, calc(12 * var(--zu))); line-height: calc(16 * var(--zu)); letter-spacing: 0.06em; text-transform: uppercase; }
 @media (min-width: 900px) {
   .como { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); }
-  .como__intro { grid-column: 1 / 4; }
   .acc { grid-column: 5 / 13; }
 }
 
@@ -984,8 +981,6 @@ html.wl-open { overflow: hidden; }   /* solo en <html>: en <body> la sección de
 
 /* ---------- Home · Cómo viajamos ---------- */
 .como { padding: clamp(56px, max(calc(55.4057px + 0.1524vw), 4vw), calc(64 * var(--zw))) var(--pad-x); padding: clamp(56px, max(calc(55.4057px + 0.1524cqi), 4cqi), calc(64 * var(--zw))) var(--pad-x); }
-.como__title { font-size: clamp(36px, max(calc(33.3257px + 0.6857vw), 3vw), calc(48 * var(--zw))); font-size: clamp(36px, max(calc(33.3257px + 0.6857cqi), 3cqi), calc(48 * var(--zw))); line-height: 1.083; letter-spacing: -0.035em; }
-.como__lead { margin-top: clamp(16px, max(calc(8.5714px + 1.9048vw), 2.5vw), calc(40 * var(--zw))); margin-top: clamp(16px, max(calc(8.5714px + 1.9048cqi), 2.5cqi), calc(40 * var(--zw))); max-width: calc(325 * var(--zu)); font-size: calc(16 * var(--zu)); line-height: 1.5; }
 .acc { --num: clamp(36px, max(calc(30.6514px + 1.3714cqi), 3.5cqi), calc(56 * var(--zw))); }
 .acc__head { min-height: clamp(72px, max(calc(66.6514px + 1.3714vw), 6vw), calc(96 * var(--zw))); min-height: clamp(72px, max(calc(66.6514px + 1.3714cqi), 6cqi), calc(96 * var(--zw))); }
 .acc__num { padding-top: clamp(28px, max(calc(26.3657px + 0.419vw), 2.25vw), calc(36 * var(--zw))); padding-top: clamp(28px, max(calc(26.3657px + 0.419cqi), 2.25cqi), calc(36 * var(--zw))); }
@@ -994,7 +989,6 @@ html.wl-open { overflow: hidden; }   /* solo en <html>: en <body> la sección de
 .acc__inner { gap: clamp(24px, max(calc(6.1714px + 4.5714vw), 5vw), calc(80 * var(--zw))); gap: clamp(24px, max(calc(6.1714px + 4.5714cqi), 5cqi), calc(80 * var(--zw))); }
 .acc__item.is-open .acc__inner { padding-bottom: clamp(24px, max(calc(22.2171px + 0.4571vw), 2vw), calc(32 * var(--zw))); padding-bottom: clamp(24px, max(calc(22.2171px + 0.4571cqi), 2cqi), calc(32 * var(--zw))); }
 .acc__body { max-width: calc(727 * var(--zu)); font-size: calc(16 * var(--zu)); line-height: 1.5; }
-@media (min-width: 900px) { .como__intro { grid-column: 1 / 5; } .acc { grid-column: 5 / 13; } }
 
 /* ---------- Home · Guía ---------- */
 
@@ -1257,8 +1251,6 @@ html.wl-open { overflow: hidden; }   /* solo en <html>: en <body> la sección de
 
 .manifiesto__text { font-size: clamp(calc(32 * var(--zu)), min(var(--h2), 8.6vh), calc(64 * var(--zu))); font-size: clamp(calc(32 * var(--zu)), min(var(--h2), 8.6svh), calc(64 * var(--zu))); line-height: 0.96; letter-spacing: -0.04em; }
 
-.como__title { font-weight: 500; font-size: var(--h3); line-height: 1.04; letter-spacing: -0.02em; }
-.como__lead { margin-top: calc(24 * var(--zu)); font-size: var(--bmd); line-height: 1.34; }
 .acc__head { min-height: clamp(72px, max(calc(63.9771px + 2.0571vw), 6.5vw), calc(104 * var(--zw))); min-height: clamp(72px, max(calc(63.9771px + 2.0571cqi), 6.5cqi), calc(104 * var(--zw))); }
 .acc__title, .acc__item.is-open .acc__title { font-size: var(--h5); line-height: 1.1; letter-spacing: -0.01em; }
 .acc__num { padding-top: clamp(30px, max(calc(27.1029px + 0.7429vw), 2.625vw), calc(42 * var(--zw))); padding-top: clamp(30px, max(calc(27.1029px + 0.7429cqi), 2.625cqi), calc(42 * var(--zw))); }
@@ -1486,72 +1478,6 @@ html.menu-open .site-header .site-header__menu { color: var(--blanco); }
   .footer__oval { position: relative; top: auto; right: auto; grid-row: 2; grid-column: 2; align-self: end; justify-self: start; width: calc(140 * var(--zu)); }
 }
 
-/* =========================================================================
-   Cómo viajamos en tabla (24 nov 2026)
-   Cabecera (entradilla a la izquierda, título a la derecha), foto ancha que
-   cambia con la fila abierta y tabla: foto · número · título y etiquetas · texto.
-   Fila abierta en celeste. Móvil: cerradas, solo foto, número y título; al
-   abrir, foto grande, etiquetas y texto (sin foto ancha).
-   Tipografía de la escala general: título de sección --h3 500, títulos de
-   fila --h6 600 (como filtros y cifras), número --h6 400, texto --bmd,
-   etiquetas en mono mayúscula.
-   ========================================================================= */
-.como { display: block; }
-.como__head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--g); }
-.como .como__lead { margin: 0; max-width: 11em; }
-.como .como__title { margin: 0; text-align: right; }
-.como__media { display: none; }
-.ct { margin-top: calc(32 * var(--zu)); }
-.ct .ct__row { position: relative; display: grid; grid-template-columns: calc(72 * var(--zu)) 1fr auto; grid-template-areas: "thumb num sign" "thumb tit sign" "txt txt txt"; column-gap: calc(16 * var(--zu)); padding: calc(16 * var(--zu)) calc(12 * var(--zu)); }
-.ct__thumb { grid-area: thumb; }
-.ct__thumb img { display: block; width: calc(72 * var(--zu)); height: calc(72 * var(--zu)); object-fit: cover; border-radius: var(--r); transition: width 0.35s var(--ease-out), height 0.35s var(--ease-out); }
-.ct__num { grid-area: num; margin: 0; font-weight: 400; font-size: var(--bmd); line-height: 1.2; letter-spacing: 0; }
-.ct__num span { color: var(--gris); }
-.ct__tit { grid-area: tit; }
-.ct__h { margin: 0; font: inherit; }
-.ct .ct__btn { position: static; display: block; width: 100%; min-height: 0; padding: 0; text-align: left; font-weight: 600; font-size: var(--h6); line-height: 1.14; letter-spacing: 0; color: inherit; }
-.ct .ct__btn::after { content: ""; position: absolute; inset: 0; z-index: 1; cursor: pointer; }
-.ct__row:hover .ct__btn { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-.ct__tags { display: none; flex-wrap: wrap; gap: calc(6 * var(--zu)); margin: calc(12 * var(--zu)) 0 0; padding: 0; list-style: none; }
-.ct__tags li { padding: calc(3 * var(--zu)) calc(7 * var(--zu)); border: 1px solid currentColor; border-radius: 2px; font-family: var(--font-mono); font-size: max(12px, calc(12 * var(--zu))); line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; }
-.ct__txt { grid-area: txt; display: none; }
-.ct__img { display: block; width: 100%; aspect-ratio: 4 / 3; margin: 0 0 calc(16 * var(--zu)); object-fit: cover; border-radius: var(--r); }
-.ct__p { margin: 0; font-size: var(--bmd); line-height: 1.34; letter-spacing: 0.01em; }
-.ct__p strong { font-weight: 400; }
-.ct__row.is-open .ct__p strong { font-weight: 600; }
-.ct__rest { display: none; }
-.ct__row.is-open .ct__rest { display: inline; }
-.ct .acc__sign { grid-area: sign; align-self: start; margin: calc(6 * var(--zu)) 0 0; }
-/* Móvil abierta: sin miniatura; foto grande, etiquetas y texto */
-.ct .ct__row.is-open { grid-template-columns: 0 1fr auto; column-gap: 0; padding-bottom: calc(24 * var(--zu)); }
-.ct__row.is-open .ct__thumb { display: none; }
-.ct__row.is-open .ct__tags { display: flex; }
-.ct__row.is-open .ct__txt { display: block; margin-top: calc(16 * var(--zu)); }
-.ct__row.is-open .acc__sign { margin-left: calc(16 * var(--zu)); }
-@media (min-width: 900px) {
-  .como__media { display: block; position: relative; margin-top: calc(40 * var(--zu)); aspect-ratio: 1344 / 264; overflow: hidden; border-radius: var(--r); background: var(--beige); }
-  .como__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.45s linear; }
-  .como__media img.is-on { opacity: 1; }
-  .ct { margin-top: calc(40 * var(--zu)); }
-  .ct .ct__row, .ct .ct__row.is-open { grid-template-columns: calc(216 * var(--zu)) calc(184 * var(--zu)) 1fr 1fr; grid-template-areas: none; column-gap: 0; padding: 0; }
-  .ct__row > :not(.acc__sign) { padding: calc(24 * var(--zu)); }
-  .ct__thumb, .ct__row.is-open .ct__thumb { display: block; grid-column: 1; }
-  .ct__thumb img { width: calc(120 * var(--zu)); height: calc(120 * var(--zu)); }
-  .ct__row.is-open .ct__thumb img { width: calc(168 * var(--zu)); height: calc(210 * var(--zu)); }
-  .ct__num { grid-column: 2; text-align: right; font-size: var(--h6); line-height: 1.14; border-right: 1px solid var(--negro); }
-  .ct__tit { grid-column: 3; display: flex; flex-direction: column; justify-content: space-between; gap: calc(24 * var(--zu)); border-right: 1px solid var(--negro); }
-  .ct__tags { display: flex; margin: 0; }
-  .ct__txt, .ct__row.is-open .ct__txt { grid-column: 4; display: block; margin: 0; padding-right: calc(64 * var(--zu)); }
-  .ct__img { display: none; }
-  .ct .acc__sign { position: absolute; top: calc(32 * var(--zu)); right: calc(24 * var(--zu)); margin: 0; }
-}
-/* Cómo viajamos: número, título y +/− en gris que pasan a negro al bajar */
-.como.is-reveal .ct__num, .como.is-reveal .ct__btn, .como.is-reveal .acc__sign { transition: color 0.35s linear; }
-.como.is-reveal .acc__item:not(.is-reached) .ct__num,
-.como.is-reveal .acc__item:not(.is-reached) .ct__btn,
-.como.is-reveal .acc__item:not(.is-reached) .acc__sign { color: var(--gris); }
-@media (prefers-reduced-motion: reduce) { .como.is-reveal .acc__item .ct__num, .como.is-reveal .acc__item .ct__btn, .como.is-reveal .acc__item .acc__sign { color: var(--negro); } }
-
 /* Viajes: óvalo que sigue al ratón sobre la foto de cada tarjeta
    (Costa Brava: «Lista de espera», abre el formulario; los demás: «Avísame»).
    En táctil queda fijo como sello abajo a la derecha. */
@@ -1720,7 +1646,6 @@ a:hover .mk--x { transform: translate(calc(3 * var(--zu)), calc(-3 * var(--zu)))
    Dentro de cuadrículas y tarjetas, sin radio: miniaturas y foto de la fila abierta de
    «Cómo viajamos» (tarjetas de viaje, «Dónde pasa» y newsletter ya iban sin radio). */
 
-.ct__thumb img, .ct__img { border-radius: 0; }
 /* Gráfico de inmersiones: el texto del SVG va en unidades del dibujo (el SVG ya escala solo).
    Con --zu crecía dos veces en pantallas grandes y se salía de los óvalos. Mismos tamaños que antes en móvil y portátil. */
 .pf-axis text, .pf-labels text { font-size: 15.8px; }
@@ -1733,27 +1658,6 @@ a:hover .mk--x { transform: translate(calc(3 * var(--zu)), calc(-3 * var(--zu)))
 }
 /* Cabecera: «Costa Brava, Jun 27» también se subraya al pasar, como el resto del menú */
 .site-header__next:hover, .site-header__next:focus-visible { text-decoration-line: underline; text-decoration-color: currentColor; }
-/* Cómo viajamos: el texto no se mete bajo el +/−; la fila abierta nunca va en gris; entradilla en dos líneas */
-@media (min-width: 900px) {
-  .ct__row > .ct__txt { padding-right: calc(64 * var(--zu)); }
-  .como .como__lead { max-width: 16em; }
-}
-.como.is-reveal .acc__item.is-open .ct__num, .como.is-reveal .acc__item.is-open .ct__btn, .como.is-reveal .acc__item.is-open .acc__sign { color: var(--negro); }
-/* Cómo viajamos: cerradas, solo foto, número y título; etiquetas y texto al abrir. Foto ancha fija. */
-@media (min-width: 900px) {
-  .ct__tags { display: none; }
-  .ct__row.is-open .ct__tags { display: flex; }
-  .ct__row:not(.is-open) .ct__p { display: none; }
-}
-/* Cómo viajamos: miniatura pequeña en las cerradas que crece x3 al abrir; foto ancha encima del título (como en Figma) */
-.ct .ct__row { grid-template-columns: calc(40 * var(--zu)) 1fr auto; }
-.ct__thumb img { width: calc(40 * var(--zu)); height: calc(40 * var(--zu)); }
-@media (min-width: 900px) {
-  .como__media { margin: 0 0 calc(48 * var(--zu)); }
-  .ct { margin-top: calc(48 * var(--zu)); }
-  .ct .ct__row { grid-template-columns: calc(216 * var(--zu)) calc(184 * var(--zu)) 1fr 1fr; }
-  .ct__thumb img { width: calc(56 * var(--zu)); height: calc(56 * var(--zu)); }
-}
 /* =========================================================================
    Sonidos desde el fondo · escritorio (24 nov 2026): easter egg en el borde izquierdo
    En reposo solo asoma la puntita del vinilo; cada 9 s se asoma un poco y saluda.
@@ -2264,9 +2168,9 @@ a:has(.u):active, button:has(.u):active { opacity: 0.5; }
   transition: background-size 0.45s var(--ease-out);
 }
 .fcol__links a:hover, .footer__legal a:hover { opacity: 1; text-decoration: none; background-size: 100% 0.08em; }
-/* Acordeones (Cómo viajamos, preguntas): el subrayado entra con un fundido, no de golpe */
-.acc__title, .ct__btn { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; text-decoration-color: transparent; transition: text-decoration-color 0.3s var(--ease-out), color 0.35s var(--ease-out); }
-.acc__head:hover .acc__title, .ct__row:hover .ct__btn { text-decoration-color: currentColor; }
+/* Acordeones (preguntas): el subrayado entra con un fundido, no de golpe */
+.acc__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; text-decoration-color: transparent; transition: text-decoration-color 0.3s var(--ease-out), color 0.35s var(--ease-out); }
+.acc__head:hover .acc__title { text-decoration-color: currentColor; }
 .wl__submit { transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out); }
 @media (prefers-reduced-motion: reduce) {
   a:hover .ico-wa { animation: none; }
@@ -2373,14 +2277,6 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 .site-header__nav a, .site-header__next, .site-header__lang { min-height: 44px; }
 .vbtn { min-height: 44px; }
 .field__send { min-width: 44px; min-height: 44px; }
-
-/* Cómo viajamos: el título a la izquierda y la entradilla en cursiva a la derecha (3 dic).
-   En móvil, la entradilla va debajo del título */
-.como .como__head { align-items: flex-end; }
-.como .como__title { text-align: left; }
-.como .como__lead { font-style: italic; }
-@media (min-width: 900px) { .como .como__lead { text-align: right; } }
-@media (max-width: 899px) { .como .como__head { flex-direction: column; align-items: flex-start; gap: calc(12 * var(--zu)); } }
 
 /* Newsletter: primero el email y debajo, a la derecha, «Leer todas las cartas» (3 dic) */
 .news__side .news__all { align-self: flex-end; margin-top: calc(16 * var(--zu)); }
@@ -2547,3 +2443,49 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
   .dentro .dentro__side { align-self: start; justify-content: flex-start; margin-top: 37vw; }   /* empieza a ~3/4 de la altura de la foto grande */
   .dentro { padding-bottom: calc(var(--sec) * 2.5); }
 }
+
+/* =========================================================================
+   05 · Cómo viajamos en columnas (4 dic 2026, del Figma «Columnas verticales»)
+   Foto ancha (1344 × 264), cabecera con la entradilla en cursiva a la izquierda
+   y el título a la derecha, y cinco columnas con filetes de 0,5 px: número en
+   mono, foto (268 × 300), título, texto y etiquetas en caja al pie.
+   Escritorio (≥ 1024): la franja azul claro (#b3d1ec) se desliza a la columna
+   del ratón; esa columna enseña el resto de su texto (js/main.js, 17).
+   Por debajo: las columnas se deslizan en horizontal y la activa se pinta.
+   ========================================================================= */
+.como.cv { display: block; }
+.cv { --cv-band: #b3d1ec; }
+.cv__banner { margin: 0; aspect-ratio: 1344 / 264; overflow: hidden; border-radius: calc(10 * var(--zu)); }
+.cv__banner img { width: 100%; height: 100%; object-fit: cover; }
+.cv__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--g); margin-top: calc(48 * var(--zu)); }
+.cv__lead { max-width: calc(300 * var(--zu)); font-style: italic; font-size: max(15px, calc(18 * var(--zu))); line-height: 1.33; }
+.cv__title { margin: 0; font-weight: 500; font-size: max(34px, calc(48 * var(--zu))); line-height: 1.08; letter-spacing: -0.035em; text-align: right; }
+.cv__cols { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: calc(48 * var(--zu)); border-block: 0.5px solid var(--negro); }
+.cv__band { position: absolute; top: 0; bottom: 0; left: 0; width: 20%; background: var(--cv-band); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 0.55s var(--ease-out); pointer-events: none; }
+.cv__col { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.cv__col + .cv__col { border-left: 0.5px solid var(--negro); }
+.cv__num { margin: 0; padding: calc(24 * var(--zu)); font-family: var(--font-mono); font-size: 12px; line-height: 16px; }
+.cv__img { display: block; width: 100%; aspect-ratio: 268 / 300; object-fit: cover; }
+.cv__body { flex: 1; display: flex; flex-direction: column; padding: calc(24 * var(--zu)); }
+.cv__h { margin: 0; min-height: 4.26em; font-weight: 500; font-size: max(20px, calc(24 * var(--zu))); line-height: 1.42; letter-spacing: -0.02em; }
+.cv__p { margin: calc(16 * var(--zu)) 0 0; font-size: max(15px, calc(16 * var(--zu))); line-height: 1.5; }
+.cv__rest { opacity: 0; transition: opacity 0.4s var(--ease-out); }
+.cv__col.is-active .cv__rest { opacity: 1; transition-delay: 0.12s; }
+.cv__tags { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: auto 0 0; padding: calc(24 * var(--zu)) 0 0; list-style: none; }
+.cv__tags li { padding: 3px 7px; border: 1px solid var(--negro); border-radius: 2px; font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Tableta y móvil: columnas que se deslizan; la activa se pinta */
+@media (max-width: 1023px) {
+  .cv__head { flex-direction: column-reverse; align-items: flex-start; gap: 12px; margin-top: 32px; }
+  .cv__title { text-align: left; }
+  .cv__cols { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 32px calc(-1 * var(--pad-x)) 0; padding: 0; border-block: 0.5px solid var(--negro); }
+  .cv__cols::-webkit-scrollbar { display: none; }
+  .cv__band { display: none; }
+  .cv__col { flex: 0 0 min(300px, 78vw); scroll-snap-align: start; scroll-margin-left: var(--pad-x); transition: background-color 0.4s var(--ease-out); }
+  .cv__col:first-of-type { margin-left: var(--pad-x); border-left: 0.5px solid var(--negro); }
+  .cv__col:last-of-type { margin-right: var(--pad-x); border-right: 0.5px solid var(--negro); }
+  .cv__col.is-active { background: var(--cv-band); }
+  .cv__num, .cv__body { padding: 20px; }
+  .cv__rest { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .cv__band, .cv__col, .cv__rest { transition: none; } }
