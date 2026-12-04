@@ -152,7 +152,7 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 
 ## «Dentro y fuera» más de revista (4 dic 2026)
 
-En escritorio, la columna de la derecha («Good things take depth.», las dos fotos y el texto) empieza a media altura de la foto grande (`margin-top: 26vw`) y baja por debajo de ella, como un bloque bajado a posta; después, más aire antes del catálogo (`padding-bottom` = 2,5 × `--sec`). En móvil no cambia.
+En escritorio, la columna de la derecha («Good things take depth.», las dos fotos y el texto) empieza a unos tres cuartos de la altura de la foto grande (`margin-top: 37vw`) y baja por debajo de ella, como un bloque bajado a posta; después, más aire antes del catálogo (`padding-bottom` = 2,5 × `--sec`). En móvil no cambia.
 
 ## Entradilla de la home (4 dic 2026)
 

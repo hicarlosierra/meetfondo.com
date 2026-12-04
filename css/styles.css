@@ -2545,6 +2545,6 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
    foto grande y baja por debajo de ella, como un bloque bajado a posta. Después,
    más aire antes del catálogo. */
 @media (min-width: 900px) {
-  .dentro .dentro__side { align-self: start; justify-content: flex-start; margin-top: 26vw; }   /* el margen de la foto + media altura de la foto */
+  .dentro .dentro__side { align-self: start; justify-content: flex-start; margin-top: 37vw; }   /* empieza a ~3/4 de la altura de la foto grande */
   .dentro { padding-bottom: calc(var(--sec) * 2.5); }
 }
