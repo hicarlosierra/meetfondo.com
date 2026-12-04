@@ -2640,3 +2640,19 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 /* Menú móvil: «Próximos viajes» con los dos viajes, uno debajo del otro (3 dic) */
 .mmenu__trips { margin-top: calc(6 * var(--zu)); }
 .mmenu__trips .mmenu__next { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-top: 0; }
+
+/* Footer con columna «Próximos viajes» (4 dic): Costa Brava y Mar Rojo.
+   Escritorio: newsletter (4 col.) | Explora (3) | Próximos viajes (2) | Conócenos (2).
+   Móvil: Explora y Próximos viajes en una fila; Conócenos y el óvalo, en la siguiente */
+@media (min-width: 900px) {
+  .fcol--news { grid-column: 1 / 5; }
+  .fcol--explora { grid-column: 6 / 9; }
+  .fcol--viajes { grid-column: 9 / 11; }
+  .fcol--social { grid-column: 11 / 13; }
+}
+@media (max-width: 899px) {
+  .fcol--explora { grid-row: 2; grid-column: 1; }
+  .fcol--viajes { grid-row: 2; grid-column: 2; }
+  .fcol--social { grid-row: 3; grid-column: 1; }
+  .footer .footer__oval { grid-row: 3; grid-column: 2; }
+}
