@@ -2539,3 +2539,12 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
   .exp-card:not(.is-focus) .exp-card__oval { opacity: 1; }
   .exp-path__foot { display: none; }
 }
+
+/* «Dentro y fuera» en escritorio, más de revista (4 dic): la columna de la derecha
+   («Good things take depth.», las dos fotos y el texto) empieza a media altura de la
+   foto grande y baja por debajo de ella, como un bloque bajado a posta. Después,
+   más aire antes del catálogo. */
+@media (min-width: 900px) {
+  .dentro .dentro__side { align-self: start; justify-content: flex-start; margin-top: 26vw; }   /* el margen de la foto + media altura de la foto */
+  .dentro { padding-bottom: calc(var(--sec) * 2.5); }
+}
