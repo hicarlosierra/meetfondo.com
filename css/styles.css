@@ -2532,3 +2532,15 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
   .cv__tags { flex-direction: row; flex-wrap: wrap; gap: 6px; padding-top: 16px; }
   .cv__tags li { font-size: 11px; line-height: 15px; }
 }
+
+/* Viajes en móvil (4 dic, v3): sin óvalo «Me interesa» / «Avísame»: la postal entera es el
+   botón. El filtro, más grande: dos óvalos que se reparten el ancho, mitad y mitad */
+@media (max-width: 899px), (hover: none), (pointer: coarse) {
+  .exp .exp-card__oval, .exp .exp-card:not(.is-focus) .exp-card__oval { display: none; }
+}
+@media (max-width: 899px) {
+  .exp__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px; }
+  .exp__tab { min-height: 64px; padding: 0 12px; font-size: 18px; }
+  .exp .exp-card:active { transform: scale(0.985); }
+  .exp .exp-card { transition: transform 0.2s var(--ease-out); }
+}
