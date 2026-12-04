@@ -189,7 +189,7 @@ Auditoría de todos los elementos clicables. Regla de base: los enlaces llevan a
 
 - Forma: el óvalo de la marca (`border-radius: 50%`). Única excepción, el enviar del formulario a todo el ancho, que es una pastilla.
 - Iconos: WhatsApp lleva el suyo; compartir, ↗; volver, ←. Nada más.
-- El óvalo grande «Me interesa» del hero y el botón fijo (`.dock-pill`) son el mismo botón principal: el fijo sale en blanco al «volar» desde el óvalo y se tiñe de azul al llegar (`is-flying`, js/main.js §12). En móvil va en una línea, como los demás.
+- Excepción: el botón fijo «Me interesa» de los viajes (`.dock-pill`) conserva su diseño original (blanco con borde azul, en mayúsculas, en dos líneas en móvil, azul al pasar), igual que el óvalo del hero del que «vuela». Se probó en azul y Carlos prefirió el original (4 dic).
 - Zona táctil: 48 px los botones y 44 px como mínimo todo lo demás (WCAG 2.2, criterio 2.5.5).
 - Las filas con línea (`.rowlink`) y `.acomp__link` desaparecen: ahora son botones o enlaces del sistema.
 

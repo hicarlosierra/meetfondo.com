@@ -948,12 +948,10 @@
       pill.classList.toggle('is-on', v);
       if (!fly) { pill.getBoundingClientRect(); pill.style.transition = ''; return; }
       const to = pill.getBoundingClientRect();
-      pill.classList.add('is-flying');   // sale en blanco, como el óvalo, y se tiñe de azul al llegar
       pill.style.transformOrigin = '0 0';
       pill.style.transform = `translate(${(from.left - to.left).toFixed(1)}px, ${(from.top - to.top).toFixed(1)}px) scale(${(from.width / to.width).toFixed(3)})`;
       pill.getBoundingClientRect();
-      pill.style.transition = 'transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), background-color 0.5s linear 0.3s, color 0.5s linear 0.3s';
-      pill.classList.remove('is-flying');
+      pill.style.transition = 'transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1)';
       pill.style.transform = '';
       setTimeout(() => { pill.style.transition = ''; pill.style.transformOrigin = ''; }, 750);
     };

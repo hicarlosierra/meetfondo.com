@@ -2567,15 +2567,9 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 .vfaq__btn { margin-top: clamp(16px, max(calc(8.5714px + 1.9048vw), 2.5vw), calc(40 * var(--zw))); }
 .letter__share .btn { font-size: 16px; }
 
-/* Botón fijo «Me interesa» (viajes): es la acción principal, así que va en azul.
-   Mientras «vuela» desde el óvalo del hero sale en blanco y se tiñe al llegar (js/main.js, 12) */
-.dock-pill { background: var(--azul); color: var(--blanco); box-shadow: 0 calc(6 * var(--zu)) calc(20 * var(--zu)) rgb(25 25 25 / 0.12); min-height: 48px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; font-size: 16px; }
-.dock-pill.is-flying { background: var(--blanco); color: var(--azul); }
-/* Mismo tamaño que cualquier botón principal, en una línea también en móvil */
-.dock-pill, .dock-pill.dock-pill { display: inline-flex; align-items: center; justify-content: center; width: auto; height: 48px; aspect-ratio: auto; padding: 0 32px; white-space: nowrap; }
-.dock-pill > span, .dock-pill.dock-pill > span { display: inline; padding: 0; font-size: 16px; line-height: 1; letter-spacing: -0.01em; }
-.dock-pill__br { display: none; }
-@media (hover: hover) and (pointer: fine) { .dock-pill:hover { background: var(--negro); color: var(--blanco); } }
+/* Botón fijo «Me interesa» (viajes): se queda con su diseño original, blanco con borde azul,
+   en mayúsculas y en dos líneas en móvil, igual que el óvalo del hero del que «vuela» (4 dic,
+   a petición de Carlos). Es la única excepción al botón principal azul. */
 
 /* Enviar del formulario: misma familia que el principal */
 @media (hover: hover) and (pointer: fine) { .wl__submit:hover { background: var(--negro); } }
