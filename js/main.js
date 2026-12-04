@@ -279,7 +279,8 @@
         pointermove y no pointerenter: al crecer, las postales se mueven bajo
         un ratón quieto y no deben cambiar solas.
         Las flechas abren la postal anterior o la siguiente del mismo camino.
-        En móvil todas las postales van abiertas y se deslizan (solo CSS).
+        En móvil, un filtro arriba enseña un camino u otro; sus postales van
+        abiertas y se deslizan.
      ======================================================================= */
   $$('[data-exp]').forEach((sec) => {
     const paths = $$('[data-exp-path]', sec);
@@ -319,6 +320,20 @@
       path.addEventListener('pointerenter', (e) => { if (isMouse(e)) activate(path); });
       path.resetFocus = () => focusCard(0);
       focusCard(0);
+    });
+    // Móvil: el filtro de arriba enseña un camino u otro (flechas del teclado incluidas)
+    const tabs = $$('[data-exp-tab]', sec);
+    const show = (i) => {
+      paths.forEach((p, k) => p.classList.toggle('is-shown', k === i));
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const k = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        show(k); tabs[k].focus();
+      });
     });
   });
 

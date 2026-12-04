@@ -46,7 +46,7 @@
   <link rel="icon" href="assets/favicon.svg?v=fe84fd92" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest?v=fe84fd92">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=fe84fd92">
-  <link rel="stylesheet" href="css/styles.css?v=26be263f">
+  <link rel="stylesheet" href="css/styles.css?v=7636b555">
   <script>
     /* Antes del primer pintado: decide si se ve el loader.
        ONCE = true lo enseña en la primera visita de cada sesión y cada vez que se recarga la página
@@ -63,7 +63,7 @@
     })(document);
   </script>
   <script src="js/loader.js?v=54cb8408" defer></script>
-  <script src="js/main.js?v=25e4b92e" defer></script>
+  <script src="js/main.js?v=207df5a4" defer></script>
 </head>
 <body>
 
@@ -256,15 +256,26 @@
        Las flechas pasan de postal dentro de cada camino.
        Para añadir un viaje: copiar una postal dentro de su camino (exp-card;
        con --soon y data-waitlist si aún no tiene fecha, y su texto en WL_TRIPS).
-       En móvil, los dos caminos van uno debajo del otro y las postales se
-       deslizan en horizontal, todas abiertas.
+       En móvil, un solo bloque sobre el mar: arriba un filtro («Aún no buceo» /
+       «Ya buceo») enseña uno de los dos caminos, y sus postales se deslizan en
+       horizontal, todas abiertas.
        Lógica en js/main.js (3. Viajes). -->
   <section class="exp" id="viajes" aria-labelledby="exp-title" data-exp>
     <h2 class="sr-only" id="exp-title">Hay un viaje para ti. Elige tu punto de partida.</h2>
+    <!-- Solo en móvil: un único bloque sobre el mar, la entradilla en dos líneas y un filtro
+         para elegir camino (enseña uno de los dos; js/main.js, 3) -->
+    <img class="exp__sea-m" src="assets/img/mar-azul.webp" width="2576" height="1717" alt="" loading="lazy" decoding="async">
+    <div class="exp__head-m">
+      <p class="exp__intro-m" aria-hidden="true"><strong>Hay un viaje para ti.</strong><br>Elige tu punto de partida.</p>
+      <div class="exp__tabs" role="tablist" aria-label="Elige tu punto de partida">
+        <button class="exp__tab" type="button" role="tab" aria-selected="true" aria-controls="exp-ow" data-exp-tab>Aún no buceo</button>
+        <button class="exp__tab" type="button" role="tab" aria-selected="false" aria-controls="exp-cert" data-exp-tab tabindex="-1">Ya buceo</button>
+      </div>
+    </div>
 
-    <div class="exp-path exp-path--ow is-active" data-exp-path role="group" aria-labelledby="exp-ow-title">
+    <div class="exp-path exp-path--ow is-active is-shown" id="exp-ow" data-exp-path role="group" aria-labelledby="exp-ow-title">
       <img class="exp-path__sea" src="assets/img/mar-azul.webp" width="2576" height="1717" alt="" loading="lazy" decoding="async">
-      <p class="exp-path__intro" aria-hidden="true"><strong>Hay un viaje para ti.</strong><span class="exp-path__intro-m"> Elige tu punto de partida.</span></p>
+      <p class="exp-path__intro" aria-hidden="true"><strong>Hay un viaje para ti.</strong></p>
       <h3 class="exp-path__title" id="exp-ow-title">Aprende a bucear</h3>
       <p class="exp-path__sub">Campamentos para tu primera vez.</p>
       <div class="exp-path__cards" data-exp-cards>
@@ -304,7 +315,7 @@
       </div>
     </div>
 
-    <div class="exp-path exp-path--cert" data-exp-path role="group" aria-labelledby="exp-cert-title">
+    <div class="exp-path exp-path--cert" id="exp-cert" data-exp-path role="group" aria-labelledby="exp-cert-title">
       <img class="exp-path__sea" src="assets/img/mar-azul.webp" width="2576" height="1717" alt="" loading="lazy" decoding="async">
       <p class="exp-path__intro" aria-hidden="true">Elige tu punto de partida.</p>
       <h3 class="exp-path__title" id="exp-cert-title">Sigue explorando</h3>

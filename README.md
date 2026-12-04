@@ -170,7 +170,7 @@ Sustituye al catálogo en dos pasos (postales + barrido + guía), que queda en e
 - Postal con la composición de la de Palmira (4 dic) y los textos de siempre: foto arriba; en el dorso, a la izquierda de la raya, el nombre en mayúsculas, los cuatro datos (cifra y etiqueta) y el lugar en negrita al pie; a la derecha, el sello de puntos con la fecha («Pronto» si no tiene) y «Ver el viaje ↗». Los viajes sin fecha solo llevan nombre, lugar y «Avísame». En reposo (224 de 1400) solo foto, nombre, raya, sello vacío y lugar; abierta (320) enseña todo. El texto se mide en unidades de la postal (`--k`), así crece con ella.
 - Efecto papel: grano fino y vetas suaves (dos SVG de ruido `feTurbulence` en línea, en `::after`, con multiply) sobre toda la postal, también la foto, y una sombra muy leve hacia los bordes, al 35 % (muy sutil). El color sigue siendo el beige de la web.
 - Viajes sin fecha (La Herradura, Baja California): «Avísame», con la foto algo desaturada en reposo, y abren la lista de espera (cajón azul) con su propio texto.
-- Móvil: los dos caminos uno debajo del otro (el primero sobre el mar, el segundo en mantequilla) y las postales, todas abiertas, se deslizan con el dedo; el óvalo va fijo en el centro de la foto. Sin flechas ni calendario.
+- Móvil (4 dic, v2): un solo bloque sobre el mar. Arriba, «Hay un viaje para ti.» / «Elige tu punto de partida.» en dos líneas y un filtro en óvalos («Aún no buceo» · «Ya buceo», con role tablist) que enseña un camino u otro; las postales del camino, todas abiertas, se deslizan con el dedo y el óvalo va fijo en el centro de la foto. Sin flechas ni calendario.
 - La foto de Baja California (`baja-california.webp`) es provisional: es la del tiburón que ya se usó antes.
 
 ## Newsletter de la home (3 dic 2026)

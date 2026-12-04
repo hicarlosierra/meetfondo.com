@@ -2334,7 +2334,6 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 .exp-path--cert .exp-path__sea { left: -100%; }
 .exp-path__intro { font-size: max(16px, calc(20 * var(--u))); line-height: 1.2; letter-spacing: -0.02em; }
 .exp-path__intro strong { font-weight: 700; }
-.exp-path__intro-m { display: none; }
 .exp-path--cert .exp-path__intro { text-align: right; }
 .exp-path__title { margin-top: calc(34 * var(--u)); font-weight: 700; font-size: calc(68 * var(--u)); line-height: 1; letter-spacing: -0.05em; white-space: nowrap; transition: opacity 0.5s var(--ease-out); }
 .exp-path__sub { margin-top: calc(18 * var(--u)); font-size: max(16px, calc(23 * var(--u))); line-height: 1.25; letter-spacing: -0.02em; transition: opacity 0.5s var(--ease-out); }
@@ -2421,7 +2420,6 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
   .exp-path { --u: 1px; padding: 48px var(--pad-x) 40px; }
   .exp-path--ow { color: var(--blanco); }
   .exp-path--ow .exp-path__sea { opacity: 1; left: 0; width: 100%; }
-  .exp-path__intro-m { display: inline; }
   .exp-path--cert .exp-path__intro { display: none; }
   .exp-path--cert { padding-top: 56px; }
   .exp-path__title { margin-top: 28px; font-size: clamp(40px, 11.5vw, 56px); white-space: normal; }
@@ -2489,3 +2487,28 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
   .cv__rest { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .cv__band, .cv__col, .cv__rest { transition: none; } }
+
+/* Viajes en móvil: un solo bloque (4 dic). El mar cubre todo el módulo; arriba,
+   «Hay un viaje para ti.» / «Elige tu punto de partida.» en dos líneas y el filtro
+   en óvalos («Aún no buceo» · «Ya buceo»), que enseña un camino u otro */
+.exp__sea-m, .exp__head-m { display: none; }
+@media (max-width: 899px) {
+  .exp { position: relative; overflow: hidden; background: var(--negro); }
+  .exp__sea-m { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; pointer-events: none; }
+  .exp__head-m { display: block; position: relative; z-index: 1; padding: 48px var(--pad-x) 0; color: var(--blanco); }
+  .exp__intro-m { font-size: 21px; line-height: 1.22; letter-spacing: -0.02em; }
+  .exp__intro-m strong { font-weight: 700; }
+  .exp__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .exp__tab { min-height: 44px; padding: 0 22px; border-radius: 50%; border: 1.5px solid var(--blanco); color: var(--blanco); background: transparent;
+    font-weight: 600; font-size: 15px; letter-spacing: -0.01em; transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out); }
+  .exp__tab[aria-selected="true"] { background: var(--blanco); color: var(--azul); }
+  .exp__tab:focus-visible { outline: 2px solid var(--blanco); outline-offset: 3px; }
+  .exp .exp-path, .exp .exp-path--cert { position: relative; z-index: 1; background: transparent; color: var(--blanco); padding: 36px var(--pad-x) 44px; }
+  .exp .exp-path__sea, .exp .exp-path__intro { display: none; }
+  .exp .exp-path:not(.is-shown) { display: none; }
+  .exp .exp-path__title { margin-top: 0; }
+  .exp .exp-path.is-shown > * { animation: exp-in 0.45s var(--ease-out) both; }
+  .exp .exp-path.is-shown > .exp-path__cards { animation-delay: 0.06s; }
+}
+@keyframes exp-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .exp .exp-path.is-shown > * { animation: none; } }
