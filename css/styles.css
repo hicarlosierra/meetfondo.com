@@ -2650,3 +2650,10 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
   .fcol--social { grid-row: 3; grid-column: 1; }
   .footer .footer__oval { grid-row: 3; grid-column: 2; }
 }
+
+/* Entradilla de la home («Experiencias de buceo para los que quieren…»), a medio camino
+   de Random Golf Club (4 dic): ~25 % más grande, más ancha y con más peso
+   (600 el texto y 700 la frase en negrita; antes 500 y 600) */
+.dentro .dentro__intro { font-weight: 600; font-size: clamp(36px, 4.75cqi, calc(76 * var(--zw))); line-height: 0.98; letter-spacing: -0.045em; }
+.dentro .dentro__intro strong { font-weight: 700; }
+@media (min-width: 900px) { .dentro .dentro__intro { max-width: 94%; } }

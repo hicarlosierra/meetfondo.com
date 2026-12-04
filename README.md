@@ -150,6 +150,10 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
 
+## Entradilla de la home (4 dic 2026)
+
+«Experiencias de buceo para los que quieren algo más que inmersiones…» a medio camino de la de Random Golf Club: ~25 % más grande (4,75cqi, de 36 a 76 px), 600 de peso con la primera frase en 700 (antes 500/600) y hasta el 94 % del ancho en escritorio.
+
 ## Footer (4 dic 2026)
 
 Cuatro columnas: «Cartas desde el fondo» (newsletter), «Explora» (Home, Experiencias, Cómo viajamos, Sobre fondo, Cartas), «Próximos viajes» (Costa Brava y Mar Rojo; en la página de cada viaje, el suyo lleva `aria-current`) y «Conócenos». La Herradura y Baja California aún no van en el footer. En móvil, Explora y Próximos viajes comparten fila.
