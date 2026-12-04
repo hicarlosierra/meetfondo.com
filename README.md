@@ -152,7 +152,7 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 
 ## Manifiesto con el peso de la entradilla (4 dic 2026)
 
-«Nuestras experiencias van más allá…» usa el mismo tamaño, peso (600), interlineado y tracking que la parte sin negrita de la entradilla de la home, con un tope de 10svh para pantallas bajas. Sigue pasando de gris a negro al bajar.
+«Nuestras experiencias van más allá…» usa el mismo tamaño, peso (600), interlineado y tracking que la parte sin negrita de la entradilla de la home, con un tope de 10svh para pantallas bajas. Todo en negro y sin efecto: ya no se pinta de gris a negro con el scroll (fuera data-fill y su §16 en js/main.js) ni se apaga la frase no activa; la foto sigue cambiando con la frase.
 
 ## «Dentro y fuera» más de revista (4 dic 2026)
 

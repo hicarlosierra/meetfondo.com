@@ -1438,10 +1438,6 @@ html.menu-open .site-header .site-header__menu { color: var(--blanco); }
 .site-header__nav a, .site-header__next, .site-header__lang { transition: text-decoration-color 0.2s linear, color 0.25s linear, opacity 0.2s linear; }
 .site-header__nav a:hover, .site-header__next:hover, .site-header__lang:hover { opacity: 0.7; }
 
-/* Manifiesto: el texto se «pinta» de gris a negro con el scroll */
-.js .manifiesto[data-fill].is-filling .manifiesto__phrase { color: var(--gris); }
-.mf-w { transition: color 0.25s linear; }
-.mf-w.is-on { color: var(--negro); }
 
 /* =========================================================================
    Footer v2 (referencia Random Golf Club): tres columnas con el mismo peso.
@@ -2549,3 +2545,7 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
    600 de peso, interlineado y tracking. Tope de 10svh para que siga cabiendo en
    pantallas bajas */
 .manifiesto .manifiesto__text { font-weight: 600; font-size: min(clamp(36px, 4.75cqi, calc(76 * var(--zw))), 10svh); line-height: 0.98; letter-spacing: -0.045em; }
+
+/* Manifiesto todo en negro y sin efectos de color (4 dic): ni se pinta con el scroll ni se
+   apaga la frase que no está activa. La foto sigue cambiando con la frase */
+.manifiesto .manifiesto__phrase, .manifiesto .manifiesto__phrase.is-active { color: var(--negro); transition: none; }
