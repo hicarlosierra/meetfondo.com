@@ -187,7 +187,7 @@ Del Figma «Cómo viajamos · Columnas verticales · Desktop». Sustituye a la t
 
 - Foto ancha (1344 × 264, radio 10), cabecera con la entradilla en cursiva a la izquierda y «Cómo viajamos» a la derecha, y cinco columnas con filetes de 0,5 px: número en DM Mono, foto (268 × 300), título (Inter 500, 24/34, siempre con hueco para tres líneas), texto (16/24) y etiquetas en caja al pie (DM Mono 12, mayúsculas).
 - Escritorio (≥ 1024): una franja azul claro (#b3d1ec) se desliza (0,55 s) a la columna que tiene el ratón y se queda en la última; esa columna enseña el resto de su texto. Al cargar, la primera.
-- Tableta y móvil: las columnas se deslizan en horizontal (78 % del ancho, hasta 300 px) con todo el texto, y la que queda a la izquierda se pinta en azul claro.
+- Tableta y móvil (v2): carrusel compacto. Cada tarjeta (80 % del ancho, hasta 320 px) cabe entera en una pantalla: foto con alto según la pantalla (30svh, entre 150 y 240 px), título de 21 px, texto completo de 15 px y etiquetas en fila. Asoma la siguiente y la que queda a la izquierda se pinta en azul claro. La foto ancha pasa a 2:1 (antes 5:1, se veía muy fina) y sube hacia el manifiesto (56 px de aire en vez de ~100).
 - Fotos: las de siempre, salvo «descansa cerca del mar», que pasa a la bahía con barcas (`bahia.webp`) como en Figma. La de «bucea de forma consciente» en Figma (buceadores a contraluz bajo una barca) no está en `assets/img`: hay que exportarla.
 - js/main.js §17; CSS al final de styles.css. Etiquetas, del Figma.
 

@@ -2512,3 +2512,23 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 }
 @keyframes exp-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .exp .exp-path.is-shown > * { animation: none; } }
+
+/* Cómo viajamos en móvil (4 dic, v2): la foto ancha más alta y más cerca del manifiesto;
+   las columnas son un carrusel compacto en el que cada tarjeta cabe entera en una
+   pantalla (foto con alto según la pantalla, etiquetas en fila) y asoma la siguiente */
+@media (max-width: 1023px) {
+  .como.cv { padding-top: 8px; }
+  .cv__banner { aspect-ratio: 2 / 1; }
+  .cv__title { font-size: 40px; }
+  .cv__lead { font-size: 16px; max-width: 18em; }
+  .cv__head { margin-top: 28px; gap: 8px; }
+  .cv__cols { margin-top: 28px; }
+  .cv__col { flex-basis: min(320px, 80vw); }
+  .cv__num { padding: 14px 18px; }
+  .cv__img { aspect-ratio: auto; height: clamp(150px, 30svh, 240px); }
+  .cv__body { padding: 16px 18px 18px; }
+  .cv__h { min-height: 0; font-size: 21px; line-height: 1.25; }
+  .cv__p { margin-top: 10px; font-size: 15px; line-height: 1.45; }
+  .cv__tags { flex-direction: row; flex-wrap: wrap; gap: 6px; padding-top: 16px; }
+  .cv__tags li { font-size: 11px; line-height: 15px; }
+}
