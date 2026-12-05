@@ -2602,3 +2602,9 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 }
 .sohero { padding-bottom: calc(72 * var(--zu)); }
 .sopor { padding-bottom: var(--sec); }
+
+/* «¿Te vienes?» (estuvo en la home hasta el 3 dic): vuelve el 5 dic en la página de Costa
+   Brava, entre el resumen y «Baja hasta dieciocho metros». Mismas medidas que tenía. */
+.tevienes { padding: var(--sec) var(--pad-x); }
+.tevienes__text { max-width: calc(1040 * var(--zu)); font-weight: 500; font-size: var(--h6); line-height: 1.14; letter-spacing: 0; }
+.tevienes__links { margin-top: clamp(32px, max(calc(27.84px + 1.0667vw), 3vw), calc(48 * var(--zw))); margin-top: clamp(32px, max(calc(27.84px + 1.0667cqi), 3cqi), calc(48 * var(--zw))); }

@@ -150,6 +150,10 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
 
+## «¿Te vienes?» en la página de Costa Brava (5 dic 2026)
+
+El módulo que estuvo en la home hasta el 3 dic vuelve, tal cual (mismas medidas y textos), a la página de Costa Brava, entre el resumen y «Baja hasta dieciocho metros»: «La primera historia de Fondo, para un grupo pequeño que quiera escribirla con nosotros, ¿te vienes?» y cuatro acciones: «Cuenta conmigo» (abre el formulario del viaje), «Tengo alguna pregunta» (WhatsApp), «Ya tengo el Open Water» (lleva a Mar Rojo) y «Le interesa a un amigo» (compartir la página).
+
 ## Reunión con Pablo: comentarios de Figma (5 dic 2026)
 
 Del Figma («Landing Dec 26», las tres páginas de abajo: la captura comentada de la home, «Página de Viaje 8/12» y «Sobre nosotros 8/12»).
