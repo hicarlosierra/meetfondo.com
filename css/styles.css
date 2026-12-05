@@ -2549,3 +2549,10 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 /* Manifiesto todo en negro y sin efectos de color (4 dic): ni se pinta con el scroll ni se
    apaga la frase que no está activa. La foto sigue cambiando con la frase */
 .manifiesto .manifiesto__phrase, .manifiesto .manifiesto__phrase.is-active { color: var(--negro); transition: none; }
+
+/* Móvil: entradilla y manifiesto con las proporciones de Random Golf Club (5 dic):
+   letra algo mayor (9,8vw, unos 38 px), interlineado justo, tracking más cerrado y una
+   medida más corta (86vw), que deja la derecha en bandera con aire */
+@media (max-width: 899px) {
+  .dentro .dentro__intro, .manifiesto .manifiesto__text { font-size: min(9.8vw, 44px); line-height: 0.95; letter-spacing: -0.05em; max-width: 86vw; }
+}

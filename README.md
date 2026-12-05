@@ -150,6 +150,10 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
 
+## Entradilla y manifiesto en móvil, proporciones de Random Golf Club (5 dic 2026)
+
+En móvil, los dos textos grandes (la entradilla de la home y el manifiesto) van a 9,8vw (unos 38 px en un iPhone, tope 44), interlineado 0,95, tracking −0,05em y una medida de 86vw, que deja la derecha en bandera con aire, como en randomgolfclub.com. En escritorio no cambian.
+
 ## Manifiesto con el peso de la entradilla (4 dic 2026)
 
 «Nuestras experiencias van más allá…» usa el mismo tamaño, peso (600), interlineado y tracking que la parte sin negrita de la entradilla de la home, con un tope de 10svh para pantallas bajas. Todo en negro y sin efecto: ya no se pinta de gris a negro con el scroll (fuera data-fill y su §16 en js/main.js) ni se apaga la frase no activa; la foto sigue cambiando con la frase.
