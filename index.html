@@ -46,7 +46,7 @@
   <link rel="icon" href="assets/favicon.svg?v=fe84fd92" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest?v=fe84fd92">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=fe84fd92">
-  <link rel="stylesheet" href="css/styles.css?v=183e1632">
+  <link rel="stylesheet" href="css/styles.css?v=37261451">
   <script>
     /* Antes del primer pintado: decide si se ve el loader.
        ONCE = true lo enseña en la primera visita de cada sesión y cada vez que se recarga la página
@@ -63,7 +63,7 @@
     })(document);
   </script>
   <script src="js/loader.js?v=54cb8408" defer></script>
-  <script src="js/main.js?v=fc180557" defer></script>
+  <script src="js/main.js?v=1ff8e77a" defer></script>
 </head>
 <body>
 
@@ -253,9 +253,8 @@
        Cada viaje es una postal (como la de Palmira): al acercarte crece y enseña sus datos; el óvalo
        «Me interesa» sigue al cursor dentro de la postal y lleva a la página del
        viaje. Los viajes sin fecha dicen «Avísame» y abren la lista de espera.
-       Las flechas pasan de postal dentro de cada camino.
        Para añadir un viaje: copiar una postal dentro de su camino (exp-card;
-       con --soon y data-waitlist si aún no tiene fecha, y su texto en WL_TRIPS).
+       con --soon, data-waitlist y la nota «Estamos trabajando en ello» si aún no tiene fecha, y su texto en WL_TRIPS).
        En móvil, un solo bloque sobre el mar: arriba un filtro («Aún no buceo» /
        «Ya buceo») enseña uno de los dos caminos, y sus postales se deslizan en
        horizontal, todas abiertas.
@@ -277,7 +276,7 @@
       <img class="exp-path__sea" src="assets/img/mar-azul.webp" width="2576" height="1717" alt="" loading="lazy" decoding="async">
       <p class="exp-path__intro" aria-hidden="true"><strong>Hay un viaje para ti.</strong></p>
       <h3 class="exp-path__title" id="exp-ow-title">Aprende a bucear</h3>
-      <p class="exp-path__sub">Campamentos para tu primera vez.</p>
+      <p class="exp-path__sub">Campamentos para los que quieren empezar.</p>
       <div class="exp-path__cards" data-exp-cards>
         <a class="exp-card" href="viajes/costa-brava/" aria-label="Costa Brava. Campamento Open Water, junio de 2027. Me interesa: ver el viaje" data-follow-area>
           <span class="oval oval--light exp-card__oval" data-follow aria-hidden="true"><span>Me interesa</span></span>
@@ -285,7 +284,7 @@
           <span class="exp-card__back" aria-hidden="true">
             <span class="exp-card__left">
               <span class="exp-card__name">Costa Brava</span>
-              <span class="exp-card__stats"><span class="exp-card__stat"><strong>4 días</strong><span>Duración</span></span><span class="exp-card__stat"><strong>4</strong><span>Inmersiones</span></span><span class="exp-card__stat"><strong>18 m</strong><span>Profundidad</span></span><span class="exp-card__stat"><strong>12</strong><span>Personas</span></span></span>
+              <span class="exp-card__stats"><span class="exp-card__stat"><strong>4 días</strong><span>Duración</span></span><span class="exp-card__stat"><strong>4</strong><span>Inmersiones</span></span><span class="exp-card__stat"><strong>18 m</strong><span>Profundidad</span></span><span class="exp-card__stat"><strong>10-12</strong><span>Personas</span></span></span>
               <span class="exp-card__addr">Tossa de Mar, Girona</span>
             </span>
             <span class="exp-card__right">
@@ -294,16 +293,17 @@
             </span>
           </span>
         </a>
-        <a class="exp-card exp-card--soon" href="#lista" data-waitlist="la-herradura" aria-label="La Herradura. Campamento Open Water, aún sin fechas. Avísame" data-follow-area>
+        <a class="exp-card exp-card--soon" href="#lista" data-waitlist="tenerife" aria-label="Tenerife. Campamento Open Water, muy pronto. Estamos trabajando en ello: avísame" data-follow-area>
           <span class="oval oval--light exp-card__oval" data-follow aria-hidden="true"><span>Avísame</span></span>
           <span class="exp-card__photo"><img src="assets/img/barcas-rocas.webp" width="736" height="981" alt="" loading="lazy" decoding="async" draggable="false"></span>
           <span class="exp-card__back" aria-hidden="true">
             <span class="exp-card__left">
-              <span class="exp-card__name">La Herradura</span>
-              <span class="exp-card__addr">Almuñécar, Granada</span>
+              <span class="exp-card__name">Tenerife</span>
+              <span class="exp-card__note">Estamos trabajando en ello, registra tu interés.</span>
+              <span class="exp-card__addr">Islas Canarias</span>
             </span>
             <span class="exp-card__right">
-              <span class="exp-card__stamp"><span>Pronto</span></span>
+              <span class="exp-card__stamp"><span>Muy<br>pronto</span></span>
               <span class="exp-card__more">Avísame</span>
             </span>
           </span>
@@ -311,7 +311,6 @@
       </div>
       <div class="exp-path__foot">
         <p class="exp-path__cal" aria-hidden="true">Calendario 2027</p>
-        <div class="exp-path__nav"><button class="exp-arrow" type="button" aria-label="Destino anterior" data-exp-prev>←</button><button class="exp-arrow" type="button" aria-label="Destino siguiente" data-exp-next>→</button></div>
       </div>
     </div>
 
@@ -319,7 +318,7 @@
       <img class="exp-path__sea" src="assets/img/mar-azul.webp" width="2576" height="1717" alt="" loading="lazy" decoding="async">
       <p class="exp-path__intro" aria-hidden="true">Elige tu punto de partida.</p>
       <h3 class="exp-path__title" id="exp-cert-title">Sigue explorando</h3>
-      <p class="exp-path__sub">Viajes para buceadores certificados.</p>
+      <p class="exp-path__sub">Destinos soñados para buceadores certificados.</p>
       <div class="exp-path__cards" data-exp-cards>
         <a class="exp-card" href="viajes/mar-rojo/" aria-label="Mar Rojo. Viaje para buceadores, del 21 al 28 de agosto de 2027. Me interesa: ver el viaje" data-follow-area>
           <span class="oval oval--light exp-card__oval" data-follow aria-hidden="true"><span>Me interesa</span></span>
@@ -336,23 +335,21 @@
             </span>
           </span>
         </a>
-        <a class="exp-card exp-card--soon" href="#lista" data-waitlist="baja-california" aria-label="Baja California. Viaje para buceadores, aún sin fechas. Avísame" data-follow-area>
+        <a class="exp-card exp-card--soon" href="#lista" data-waitlist="baja-california" aria-label="Baja California. Viaje para buceadores, muy pronto. Estamos trabajando en ello: avísame" data-follow-area>
           <span class="oval oval--light exp-card__oval" data-follow aria-hidden="true"><span>Avísame</span></span>
           <span class="exp-card__photo"><img src="assets/img/baja-california.webp" width="900" height="1200" alt="" loading="lazy" decoding="async" draggable="false"></span>
           <span class="exp-card__back" aria-hidden="true">
             <span class="exp-card__left">
               <span class="exp-card__name">Baja California</span>
+              <span class="exp-card__note">Estamos trabajando en ello, registra tu interés.</span>
               <span class="exp-card__addr">La Paz, México</span>
             </span>
             <span class="exp-card__right">
-              <span class="exp-card__stamp"><span>Pronto</span></span>
+              <span class="exp-card__stamp"><span>Muy<br>pronto</span></span>
               <span class="exp-card__more">Avísame</span>
             </span>
           </span>
         </a>
-      </div>
-      <div class="exp-path__foot">
-        <div class="exp-path__nav"><button class="exp-arrow" type="button" aria-label="Destino anterior" data-exp-prev>←</button><button class="exp-arrow" type="button" aria-label="Destino siguiente" data-exp-next>→</button></div>
       </div>
     </div>
   </section>
@@ -362,7 +359,7 @@
        Sin JS (o con «reducir movimiento»): primera frase en negro, segunda en gris. -->
   <section class="manifiesto" id="manifiesto" aria-label="Sobre fondo">
     <p class="manifiesto__text">
-      <span class="manifiesto__phrase is-active">Nuestras experiencias van más allá de sumar inmersiones: son una forma de bajar el ritmo y mirar el mar de cerca.</span>
+      <span class="manifiesto__phrase is-active">Nuestras experiencias son una forma de bajar el ritmo y mirar el mar de cerca.</span>
       <span class="manifiesto__phrase">Parar, respirar y disfrutar. Un ciclo simple pero no sencillo. Por ello es importante hacerlo con cariño.</span>
     </p>
   </section>
@@ -490,7 +487,7 @@
   <!-- ============ 09 · Sobre nosotros ============ -->
   <section class="equipo" id="equipo" aria-labelledby="equipo-title">
     <div class="equipo__text">
-      <h2 class="equipo__title" id="equipo-title"><strong>El buceo (y&nbsp;la&nbsp;vida)</strong> se puede vivir de otra manera.</h2>
+      <h2 class="equipo__title" id="equipo-title"><strong>Queremos salvar el mundo.</strong> La prisa y lo superficial lo han secuestrado.</h2>
       <p class="equipo__body">Por ello hemos creado Fondo, para gritarle al mundo que la forma en que se hacen las cosas sí que importa. Preparamos viajes como los que nos gustaría haber encontrado para nosotros.</p>
       <a class="cta link" href="sobre-nosotros/"><span class="u">Conoce más sobre nosotros</span></a>
     </div>

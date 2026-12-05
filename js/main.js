@@ -756,13 +756,13 @@
     let isOpen = false, lastFocus = null, finished = false;
     // Textos por viaje. '' = Costa Brava («Me interesa», con paso 2).
     // interest: true = viaje con fechas: «Me interesa» en beige, solo paso 1.
-    // Sin interest: lista de espera (cajón azul), solo paso 1 (La Herradura y Baja California); para otro viaje sin fechas,
+    // Sin interest: lista de espera (cajón azul), solo paso 1 (Tenerife y Baja California); para otro viaje sin fechas,
     // añádelo aquí con top, viaje, title y toast.
     const WL_TRIPS = {
       // Sin fechas todavía: lista de espera (las postales «Avísame» del catálogo)
-      'la-herradura': { top: 'La Herradura&nbsp; / &nbsp;Próximamente', viaje: 'Campamento Open Water · La Herradura · Sin fechas · Avísame',
-        title: 'La Herradura, <strong>muy pronto.</strong>', toast: 'Hecho. Serás de los primeros en saber cuándo abrimos La Herradura.' },
-      'baja-california': { top: 'Baja California&nbsp; / &nbsp;Próximamente', viaje: 'Viaje para buceadores · Baja California · Sin fechas · Avísame',
+      'tenerife': { top: 'Tenerife&nbsp; / &nbsp;Muy pronto', viaje: 'Campamento Open Water · Tenerife · Sin fechas · Avísame',
+        title: 'Tenerife, <strong>muy pronto.</strong>', toast: 'Hecho. Serás de los primeros en saber cuándo abrimos Tenerife.' },
+      'baja-california': { top: 'Baja California&nbsp; / &nbsp;Muy pronto', viaje: 'Viaje para buceadores · Baja California · Sin fechas · Avísame',
         title: 'Baja California, <strong>muy pronto.</strong>', toast: 'Hecho. Serás de los primeros en saber cuándo abrimos Baja California.' },
       'mar-rojo': { interest: true, top: 'Mar Rojo&nbsp; / &nbsp;21–28 ago 2027', viaje: 'Viaje para buceadores · Mar Rojo · Agosto 2027 · Me interesa',
         title: 'El Mar Rojo te espera <strong>en el fondo.</strong>',

@@ -2556,3 +2556,49 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 @media (max-width: 899px) {
   .dentro .dentro__intro, .manifiesto .manifiesto__text { font-size: min(9.8vw, 44px); line-height: 0.95; letter-spacing: -0.05em; max-width: 86vw; }
 }
+
+/* =========================================================================
+   Cambios del 5 dic (reunión con Pablo, comentarios en Figma)
+   ========================================================================= */
+/* Viajes: fecha del sello más grande; nota «Estamos trabajando en ello» en los
+   viajes sin fecha (como los datos, solo en la postal abierta) */
+.exp-card__stamp { width: calc(66 * var(--k)); font-size: max(11px, calc(13.5 * var(--k))); line-height: 1.15; letter-spacing: 0; }
+.exp-card__note { margin-top: calc(14 * var(--k)); font-size: max(11px, calc(13 * var(--k))); line-height: 1.3; letter-spacing: -0.01em; }
+.exp-card:not(.is-focus) .exp-card__note { opacity: 0; }
+.exp-card .exp-card__note { transition: opacity 0.35s var(--ease-out) 0.12s; }
+@media (max-width: 899px) { .exp-card:not(.is-focus) .exp-card__note { opacity: 1; } }
+
+
+/* Cartas de la newsletter: títulos en negrita */
+.news .carta__title { font-weight: 700; letter-spacing: -0.02em; }
+
+/* Botón fijo «Me interesa» de los viajes: más grande y más pegado a la esquina, como el de
+   Random Golf Club (mismo óvalo blanco con borde azul) */
+.dock-pill { right: clamp(14px, 1.67vw, 32px); width: calc(230 * var(--zu)); height: calc(90 * var(--zu)); font-size: calc(20 * var(--zu)); }
+@media (max-width: 899px) {
+  .dock-pill { right: 12px; width: calc(184 * var(--zu)); }
+  .dock-pill > span { font-size: calc(18 * var(--zu)); white-space: nowrap; text-align: center; }
+  .dock-pill .dock-pill__br { display: none; }
+}
+
+/* Sobre fondo: «Parar, respirar, disfrutar» en dos fotos a sangre, justo después del hero
+   (Figma: 884 + 552 de 1440, 900 de alto, línea blanca de 4 px; lema en Inter 600 a 132 px,
+   en mayúsculas; subtítulo en Light Italic a 44 px; velo oscuro de arriba abajo) */
+.sorespira { display: grid; gap: 4px; background: var(--blanco); }
+.sorespira figure { position: relative; margin: 0; overflow: hidden; }
+.sorespira img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sorespira__left { aspect-ratio: 4 / 5; }
+.sorespira__right { aspect-ratio: 4 / 3; }
+.sorespira__left::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(8 13 20 / 0.25), rgb(8 13 20 / 0.35) 45%, rgb(8 13 20 / 0.5)); }
+.sorespira__over { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9em; padding: 0 var(--pad-x); color: var(--blanco); text-align: center; }
+.sorespira__over strong { font-weight: 600; font-size: min(15vw, 72px); line-height: 0.87; letter-spacing: -0.05em; text-transform: uppercase; }
+.sorespira__over em { font-style: italic; font-weight: 300; font-size: min(5.5vw, 24px); line-height: 1.2; letter-spacing: -0.03em; }
+@media (min-width: 900px) {
+  .sorespira { grid-template-columns: 884fr 552fr; height: min(62.5vw, 100vh); height: min(62.5vw, 100svh); }
+  .sorespira__left, .sorespira__right { aspect-ratio: auto; height: 100%; }
+  .sorespira__over { justify-content: flex-start; padding-top: 26.3%; gap: 0; }
+  .sorespira__over strong { font-size: 9.17vw; }
+  .sorespira__over em { margin-top: 2.2vw; font-size: 3.06vw; }
+}
+.sohero { padding-bottom: calc(72 * var(--zu)); }
+.sopor { padding-bottom: var(--sec); }
