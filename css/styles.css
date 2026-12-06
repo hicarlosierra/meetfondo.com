@@ -2603,8 +2603,17 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 .sohero { padding-bottom: calc(72 * var(--zu)); }
 .sopor { padding-bottom: var(--sec); }
 
-/* «¿Te vienes?» (estuvo en la home hasta el 3 dic): vuelve el 5 dic en la página de Costa
-   Brava, entre el resumen y «Baja hasta dieciocho metros». Mismas medidas que tenía. */
+/* «¿Te vienes?» en la página de Costa Brava (6 dic): vuelven las filas del Figma «Landing 01»
+   (1820 de ancho, pasado a 1440): texto en Regular a 36, cuatro enlaces en dos columnas, en
+   mayúsculas a 26, con ↗ al final y una línea al 35 % debajo de cada uno. En móvil, una columna. */
 .tevienes { padding: var(--sec) var(--pad-x); }
-.tevienes__text { max-width: calc(1040 * var(--zu)); font-weight: 500; font-size: var(--h6); line-height: 1.14; letter-spacing: 0; }
-.tevienes__links { margin-top: clamp(32px, max(calc(27.84px + 1.0667vw), 3vw), calc(48 * var(--zw))); margin-top: clamp(32px, max(calc(27.84px + 1.0667cqi), 3cqi), calc(48 * var(--zw))); }
+.tevienes__text { max-width: calc(1240 * var(--zu)); font-weight: 400; font-size: min(6.6vw, calc(36 * var(--zu))); line-height: 1.12; letter-spacing: -0.015em; }
+.tevienes__text strong { font-weight: 600; }
+.tevienes__links { margin: clamp(32px, calc(50 * var(--zu)), 50px) 0 0; padding: 0; list-style: none; }
+.rowlink { display: flex; justify-content: space-between; align-items: center; gap: calc(16 * var(--zu)); min-height: 56px; border-bottom: 1px solid rgb(25 25 25 / 0.35); color: var(--negro); font-weight: 500; font-size: 17px; line-height: 1.2; letter-spacing: -0.015em; text-transform: uppercase; text-decoration: none; }
+.rowlink__arrow { font-size: 0.85em; text-transform: none; letter-spacing: 0; }
+.rowlink:focus-visible { outline: 2px solid var(--azul); outline-offset: 4px; }
+@media (min-width: 900px) {
+  .rowlinks { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(40 * var(--zu)); }
+  .rowlink { min-height: calc(70 * var(--zu)); font-size: calc(26 * var(--zu)); }
+}
