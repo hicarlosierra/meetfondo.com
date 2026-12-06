@@ -152,7 +152,7 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 
 ## «¿Te vienes?» en la página de Costa Brava (5 dic 2026)
 
-El módulo que estuvo en la home hasta el 3 dic vuelve, tal cual (mismas medidas y textos), a la página de Costa Brava, entre el resumen y «Baja hasta dieciocho metros»: «La primera historia de Fondo, para un grupo pequeño que quiera escribirla con nosotros, ¿te vienes?» y cuatro acciones: «Cuenta conmigo» (abre el formulario del viaje), «Ya tengo el Open Water» (lleva a Mar Rojo), «Le interesa a un amigo» (compartir la página) y «Tengo alguna pregunta» (WhatsApp). Desde el 6 dic, con el diseño de filas del Figma «Landing 01»: dos columnas de enlaces en mayúsculas con ↗ al final y una línea gris debajo (una columna en móvil), en vez de óvalos.
+El módulo que estuvo en la home hasta el 3 dic vuelve, tal cual (mismas medidas y textos), a la página de Costa Brava; desde el 6 dic va entre «Baja hasta dieciocho metros» y la foto de las coordenadas, con el mismo aire arriba y abajo (dos `--sec`, como entre módulos: la foto pierde aquí su margen corto de arriba): «La primera historia de Fondo, para un grupo pequeño que quiera escribirla con nosotros, ¿te vienes?» y cuatro acciones: «Cuenta conmigo» (abre el formulario del viaje), «Ya tengo el Open Water» (lleva a Mar Rojo), «Le interesa a un amigo» (compartir la página) y «Tengo alguna pregunta» (WhatsApp). Desde el 6 dic, con el diseño de filas del Figma «Landing 01»: dos columnas de enlaces en mayúsculas con ↗ al final y una línea gris debajo (una columna en móvil), en vez de óvalos.
 
 ## Reunión con Pablo: comentarios de Figma (5 dic 2026)
 

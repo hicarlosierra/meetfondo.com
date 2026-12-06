@@ -2617,3 +2617,9 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
   .rowlinks { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(40 * var(--zu)); }
   .rowlink { min-height: calc(70 * var(--zu)); font-size: calc(26 * var(--zu)); }
 }
+/* «¿Te vienes?» entre el perfil y la foto de las coordenadas: mismo aire arriba y abajo, el
+   de dos --sec que hay entre módulos (la foto suele ir más pegada, aquí no; y arriba se
+   descuenta el blanco que ya deja el gráfico y la primera línea del texto) */
+.tevienes + .vporque { padding-top: var(--sec); }
+.tevienes { padding-top: calc(var(--sec) - 4px); }
+@media (min-width: 900px) { .tevienes { padding-top: calc(var(--sec) - calc(14 * var(--zu))); } }
