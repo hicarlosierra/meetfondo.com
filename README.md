@@ -150,6 +150,11 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
 
+## Resumen de los viajes con los pesos de la home y menú sin «MENÚ» (7 dic 2026)
+
+- El texto del resumen (justo después del hero, en Costa Brava y Mar Rojo) lleva los pesos de la entradilla de la home: 600, y 700 en la negrita. En móvil, también su tamaño (`min(9.8vw, 44px)`), interlineado 0,95, tracking −0,05em y medida de 86vw. En escritorio conserva su tamaño, porque va en una columna junto a los datos. «in-house» ya no se parte por el guion (`.nw`).
+- Menú móvil: fuera la palabra «MENÚ» de la barra, en todas las páginas.
+
 ## Hero de las páginas de viaje a pantalla completa (7 dic 2026)
 
 El hero de Costa Brava y Mar Rojo ocupa siempre el 100 % del alto visible (`100svh`), como el de la home, en escritorio y móvil. Antes era un 92 %, o en escritorio un alto proporcional al ancho (52,78 %), y en portátiles de pantalla ancha (MacBook) se quedaba corto; en móvil, un 86 %.
