@@ -150,6 +150,10 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
 
+## Texto grande de las páginas de viaje igual que en la home (7 dic 2026)
+
+El texto grande de «Por qué» (debajo de la foto de las coordenadas, en Costa Brava y Mar Rojo) usa ahora las mismas medidas que la entradilla y el manifiesto de la home: Inter 600, `min(clamp(36px, 4.75cqi, 76·zw), 10svh)`, interlineado 0,98 y tracking −0,045em, a un 88 % de ancho; en móvil, `min(9.8vw, 44px)`, 0,95, −0,05em y 86vw. Los títulos de sección (44 px en 500) ya coincidían con los de la home.
+
 ## «¿Te vienes?» en la página de Costa Brava (5 dic 2026)
 
 El módulo que estuvo en la home hasta el 3 dic vuelve, tal cual (mismas medidas y textos), a la página de Costa Brava; desde el 6 dic va entre «Baja hasta dieciocho metros» y la foto de las coordenadas, con el mismo aire arriba y abajo (dos `--sec`, como entre módulos: la foto pierde aquí su margen corto de arriba): «La primera historia de Fondo, para un grupo pequeño que quiera escribirla con nosotros, ¿te vienes?» y cuatro acciones: «Cuenta conmigo» (abre el formulario del viaje), «Ya tengo el Open Water» (lleva a Mar Rojo), «Le interesa a un amigo» (compartir la página) y «Tengo alguna pregunta» (WhatsApp). Desde el 6 dic, con el diseño de filas del Figma «Landing 01»: dos columnas de enlaces en mayúsculas con ↗ al final y una línea gris debajo (una columna en móvil), en vez de óvalos.

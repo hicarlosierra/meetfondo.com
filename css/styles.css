@@ -2623,3 +2623,10 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 .tevienes + .vporque { padding-top: var(--sec); }
 .tevienes { padding-top: calc(var(--sec) - 4px); }
 @media (min-width: 900px) { .tevienes { padding-top: calc(var(--sec) - calc(14 * var(--zu))); } }
+
+/* Páginas de viaje (7 dic): el texto grande de «Por qué», debajo de la foto de las coordenadas,
+   con las mismas medidas que la entradilla y el manifiesto de la home, en escritorio y móvil */
+.vporque .vporque__text { font-weight: 600; font-size: min(clamp(36px, 4.75cqi, calc(76 * var(--zw))), 10svh); line-height: 0.98; letter-spacing: -0.045em; max-width: 88%; }
+@media (max-width: 899px) {
+  .vporque .vporque__text { font-size: min(9.8vw, 44px); line-height: 0.95; letter-spacing: -0.05em; max-width: 86vw; }
+}
