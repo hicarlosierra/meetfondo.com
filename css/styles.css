@@ -2630,3 +2630,7 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 @media (max-width: 899px) {
   .vporque .vporque__text { font-size: min(9.8vw, 44px); line-height: 0.95; letter-spacing: -0.05em; max-width: 86vw; }
 }
+
+/* Páginas de viaje (7 dic): el hero ocupa siempre todo el alto de la pantalla, como el de
+   la home (antes se quedaba en un 92 % o en proporción al ancho, y en portátiles no llegaba) */
+.vhero { height: 100vh; height: 100svh; }
