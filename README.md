@@ -98,7 +98,7 @@ La newsletter tiene su propia sección, `/cartas/`, que hace de archivo (como un
 
 Publicadas (fase de pruebas):
 - #01 «¿Y si los locos son ellos?» (texto de Pablo, con correcciones de ortografía y puntuación), nov 2026, foto `velero.webp`.
-- #02 «Lo que se oye a veinte metros» (texto de relleno escrito en la misma línea), dic 2026, foto `nadador.webp`.
+- #02: hueco «La próxima se está escribiendo» (9 dic 2026). La carta de relleno «Lo que se oye a veinte metros» se ha borrado; en la home, su tarjeta lleva el isotipo en un recuadro discontinuo en lugar de la foto, y en el archivo es la tarjeta azul de «Próximamente».
 
 **Publicar una carta nueva:** copia la carpeta de la última, cambia textos, fecha, número, foto y `og:*`; añade su tarjeta al principio de la rejilla del archivo (después de la azul) y en «Sigue leyendo» de las demás; sube el número y la fecha de la tarjeta azul («la próxima se está escribiendo») y el contador «Todas las cartas»; y cambia las dos tarjetas de la home por las dos últimas.
 

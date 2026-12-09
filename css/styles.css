@@ -2645,3 +2645,9 @@ body .link.link { display: inline-flex; align-items: center; gap: 0.35em; min-he
 }
 /* Sin corte de línea (p. ej. «in-house», que no debe partirse por el guion) */
 .nw { white-space: nowrap; }
+
+/* Cartas (9 dic): la #02 vuelve a ser un hueco, «La próxima se está escribiendo», en la home
+   (con el isotipo en un recuadro discontinuo en lugar de la foto) y en el archivo de cartas */
+.carta__ph { display: grid; place-items: center; border: 1.5px dashed rgb(25 25 25 / 0.22); }
+.carta__ph svg { width: 26%; height: auto; aspect-ratio: 41 / 44; color: rgb(25 25 25 / 0.28); }
+.carta--next:hover { translate: none; }
