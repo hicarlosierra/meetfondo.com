@@ -759,6 +759,12 @@
     // Sin interest: lista de espera (cajón azul), solo paso 1 (Tenerife y Baja California); para otro viaje sin fechas,
     // añádelo aquí con top, viaje, title y toast.
     const WL_TRIPS = {
+      // Día cero (10 dic 2026): primera experiencia, con mes pero sin fecha cerrada. «Me interesa» en beige, solo paso 1
+      'dia-cero': { interest: true, top: 'Día cero&nbsp; / &nbsp;Junio 2027', viaje: 'Día cero · Costa Brava · Junio 2027 · Me interesa',
+        title: 'Tu primera vez te espera <strong>en el fondo.</strong>',
+        intro: '¿Te interesa? Déjanos tus datos y te avisamos antes que a nadie de las fechas y de cómo apuntarte.',
+        submit: 'Me interesa', note: 'Sin compromiso. Solo queremos saber si te gustaría venir.', count: '01/01',
+        toast: 'Gracias. Te avisamos en cuanto abramos el Día cero.' },
       // Sin fechas todavía: lista de espera (las postales «Avísame» del catálogo)
       'tenerife': { top: 'Tenerife&nbsp; / &nbsp;Muy pronto', viaje: 'Campamento Open Water · Tenerife · Sin fechas · Avísame',
         title: 'Tenerife, <strong>muy pronto.</strong>', toast: 'Hecho. Serás de los primeros en saber cuándo abrimos Tenerife.' },

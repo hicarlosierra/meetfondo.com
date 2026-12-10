@@ -46,7 +46,7 @@
   <link rel="icon" href="assets/favicon.svg?v=fe84fd92" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest?v=fe84fd92">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=fe84fd92">
-  <link rel="stylesheet" href="css/styles.css?v=d6419e9d">
+  <link rel="stylesheet" href="css/styles.css?v=cfcde49c">
   <script>
     /* Antes del primer pintado: decide si se ve el loader.
        ONCE = true lo enseña en la primera visita de cada sesión y cada vez que se recarga la página
@@ -63,7 +63,7 @@
     })(document);
   </script>
   <script src="js/loader.js?v=54cb8408" defer></script>
-  <script src="js/main.js?v=1ff8e77a" defer></script>
+  <script src="js/main.js?v=8efc1210" defer></script>
 </head>
 <body>
 
@@ -244,82 +244,125 @@
     </div>
   </section>
 
-  <!-- ============ 03 · Viajes: dos caminos (4 dic 2026) ============
-       El módulo se parte en dos mitades, una por camino: «Aprende a bucear»
-       (campamentos Open Water) y «Sigue explorando» (viajes para buceadores).
-       Con ratón, la mitad en la que estás se enciende (el mar oscuro de fondo,
-       texto en blanco) y la otra se queda en mantequilla y apagada.
-       Cada viaje es una postal (como la de Palmira): al acercarte crece y enseña sus datos; el óvalo
-       «Me interesa» sigue al cursor dentro de la postal y lleva a la página del
-       viaje. Los viajes sin fecha dicen «Avísame» y abren la lista de espera.
-       Para añadir un viaje: copiar una postal dentro de su camino (exp-card;
-       con --soon, data-waitlist y la nota «Estamos trabajando en ello» si aún no tiene fecha, y su texto en WL_TRIPS).
-       En móvil, un solo bloque sobre el mar: arriba un filtro («Aún no buceo» /
-       «Ya buceo») enseña uno de los dos caminos, y sus postales se deslizan en
-       horizontal, todas abiertas.
-       Lógica en js/main.js (3. Viajes). -->
-  <section class="exp" id="viajes" aria-labelledby="exp-title" data-exp>
-    <h2 class="sr-only" id="exp-title">Hay un viaje para ti. Elige tu punto de partida.</h2>
-    <!-- Solo en móvil: un único bloque sobre el mar, la entradilla en dos líneas y un filtro
-         para elegir camino (enseña uno de los dos; js/main.js, 3) -->
-    <img class="exp__sea-m" src="assets/img/mar-azul.webp" width="2576" height="1717" alt="" loading="lazy" decoding="async">
-    <div class="exp__head-m">
-      <p class="exp__intro-m" aria-hidden="true"><strong>Hay un viaje para ti.</strong><br>Elige tu punto de partida.</p>
-      <div class="exp__tabs" role="tablist" aria-label="Elige tu punto de partida">
-        <button class="exp__tab" type="button" role="tab" aria-selected="true" aria-controls="exp-ow" data-exp-tab>Aún no buceo</button>
-        <button class="exp__tab" type="button" role="tab" aria-selected="false" aria-controls="exp-cert" data-exp-tab tabindex="-1">Ya buceo</button>
-      </div>
-    </div>
+  <!-- ============ 03 · Experiencias: Día cero, Campamentos y Viajes (10 dic 2026) ============
+       Sustituye al módulo «dos caminos» del 4 dic, que queda en el historial de git
+       (commit bbee903) y redibujado en Figma, página «Landing Dec 26»:
+       «Catálogo actual · web (10 dic 2026) · referencia».
+       Tres bloques, del primer escalón al segundo nivel:
+       01 Día cero (azul): la primera vez, un día en la Costa Brava. «Me interesa» abre el
+          formulario con su propio texto (WL_TRIPS['dia-cero'] en js/main.js, 11).
+       02 Campamentos (beige): el Open Water en cuatro días. Postales de siempre (exp-card),
+          siempre abiertas, en papel blanco.
+       03 Viajes (mantequilla, segundo nivel): para buceadores con título. Postales más pequeñas.
+       Para añadir una postal: copiar una exp-card dentro de su .xp-cards (con --soon,
+       data-waitlist y la nota si aún no tiene fecha, y su texto en WL_TRIPS).
+       En móvil, cada bloque va a una columna y las postales se deslizan.
+       Por confirmar con Joan: horarios del día, 8 personas, 150 €, fechas del Día cero
+       y la línea del descuento en el Campamento. -->
+  <section class="xp" id="viajes" aria-labelledby="xp-title">
+    <h2 class="sr-only" id="xp-title">Experiencias Fondo: Día cero, Campamentos y Viajes</h2>
 
-    <div class="exp-path exp-path--ow is-active is-shown" id="exp-ow" data-exp-path role="group" aria-labelledby="exp-ow-title">
-      <img class="exp-path__sea" src="assets/img/mar-azul.webp" width="2576" height="1717" alt="" loading="lazy" decoding="async">
-      <p class="exp-path__intro" aria-hidden="true"><strong>Hay un viaje para ti.</strong></p>
-      <h3 class="exp-path__title" id="exp-ow-title">Aprende a bucear</h3>
-      <p class="exp-path__sub">Campamentos para los que quieren empezar.</p>
-      <div class="exp-path__cards" data-exp-cards>
-        <a class="exp-card" href="viajes/costa-brava/" aria-label="Costa Brava. Campamento Open Water, junio de 2027. Me interesa: ver el viaje" data-follow-area>
-          <span class="oval oval--light exp-card__oval" data-follow aria-hidden="true"><span>Me interesa</span></span>
-          <span class="exp-card__photo"><img src="assets/img/cala.webp" width="764" height="955" alt="" loading="lazy" decoding="async" draggable="false"></span>
-          <span class="exp-card__back" aria-hidden="true">
-            <span class="exp-card__left">
-              <span class="exp-card__name">Costa Brava</span>
-              <span class="exp-card__stats"><span class="exp-card__stat"><strong>4 días</strong><span>Duración</span></span><span class="exp-card__stat"><strong>4</strong><span>Inmersiones</span></span><span class="exp-card__stat"><strong>18 m</strong><span>Profundidad</span></span><span class="exp-card__stat"><strong>10-12</strong><span>Personas</span></span></span>
-              <span class="exp-card__addr">Tossa de Mar, Girona</span>
-            </span>
-            <span class="exp-card__right">
-              <span class="exp-card__stamp"><span>Jun<br>2027</span></span>
-              <span class="exp-card__more">Ver el viaje <span aria-hidden="true">↗</span></span>
-            </span>
-          </span>
-        </a>
-        <a class="exp-card exp-card--soon" href="#lista" data-waitlist="tenerife" aria-label="Tenerife. Campamento Open Water, muy pronto. Estamos trabajando en ello: avísame" data-follow-area>
-          <span class="oval oval--light exp-card__oval" data-follow aria-hidden="true"><span>Avísame</span></span>
-          <span class="exp-card__photo"><img src="assets/img/barcas-rocas.webp" width="736" height="981" alt="" loading="lazy" decoding="async" draggable="false"></span>
-          <span class="exp-card__back" aria-hidden="true">
-            <span class="exp-card__left">
-              <span class="exp-card__name">Tenerife</span>
-              <span class="exp-card__note">Estamos trabajando en ello, registra tu interés.</span>
-              <span class="exp-card__addr">Islas Canarias</span>
-            </span>
-            <span class="exp-card__right">
-              <span class="exp-card__stamp"><span>Muy<br>pronto</span></span>
-              <span class="exp-card__more">Avísame</span>
-            </span>
-          </span>
-        </a>
+    <!-- 01 · Día cero -->
+    <article class="xp-dia" id="dia-cero" aria-labelledby="xp-dia-title">
+      <div class="xp-dia__media">
+        <img class="xp-dia__photo" src="assets/img/respirar.webp" width="736" height="1104" alt="Un buceador asoma del agua con las gafas en la frente" loading="lazy" decoding="async">
+        <div class="xp-dia__pair">
+          <img src="assets/img/pescado.webp" width="735" height="971" alt="Pescado con limón listo para el horno" loading="lazy" decoding="async">
+          <img src="assets/img/pimientos.webp" width="736" height="981" alt="Pimientos rellenos servidos en la mesa" loading="lazy" decoding="async">
+        </div>
+        <p class="xp-dia__cap">La mesa, al salir del agua.</p>
       </div>
-      <div class="exp-path__foot">
-        <p class="exp-path__cal" aria-hidden="true">Calendario 2027</p>
+      <div class="xp-dia__body">
+        <p class="xp-kicker">01 · Día cero</p>
+        <h3 class="xp-dia__title" id="xp-dia-title">Tu primera vez.</h3>
+        <p class="xp-dia__lead">Un día en la Costa Brava para respirar bajo el agua por primera vez. No necesitas experiencia ni título, solo ganas. Bajamos al mar por la mañana y, al subir, la mesa ya está puesta.</p>
+        <dl class="xp-facts">
+          <div class="xp-fact"><dt>Día</dt><dd>1</dd></div>
+          <div class="xp-fact"><dt>Experiencia necesaria</dt><dd>0</dd></div>
+          <div class="xp-fact"><dt>Personas por grupo</dt><dd>8</dd></div>
+          <div class="xp-fact"><dt>Todo incluido</dt><dd>150&nbsp;€</dd></div>
+        </dl>
+        <div class="xp-day">
+          <h4 class="xp-day__title">Así es el día</h4>
+          <ol class="xp-day__list">
+            <li><span class="xp-day__h">09:30</span><p><strong>Café y bienvenida.</strong> Nos conocemos antes de mojarnos.</p></li>
+            <li><span class="xp-day__h">10:00</span><p><strong>Lo justo en tierra.</strong> La teoría del bautizo, sin agobios.</p></li>
+            <li><span class="xp-day__h">11:00</span><p><strong>Tu primera inmersión.</strong> Desde la playa, con un instructor a tu lado.</p></li>
+            <li><span class="xp-day__h">14:00</span><p><strong>Mesa puesta.</strong> Cocina de mar con chef y sin prisas.</p></li>
+            <li><span class="xp-day__h">16:00</span><p><strong>Sobremesa.</strong> Música, sol y ganas de repetir.</p></li>
+          </ol>
+        </div>
+        <div class="xp-dia__cta">
+          <a class="oval oval--light xp-dia__oval" href="#lista" data-waitlist="dia-cero"><span>Me interesa</span></a>
+          <p class="xp-dia__when"><strong>Junio 2027 · sábado o domingo</strong><span>Costa Brava · plazas limitadas por grupo</span></p>
+        </div>
+        <p class="xp-dia__bridge"><strong>¿Y si te quedas con ganas?</strong> El Día cero se descuenta del Campamento.</p>
       </div>
-    </div>
+    </article>
 
-    <div class="exp-path exp-path--cert" id="exp-cert" data-exp-path role="group" aria-labelledby="exp-cert-title">
-      <img class="exp-path__sea" src="assets/img/mar-azul.webp" width="2576" height="1717" alt="" loading="lazy" decoding="async">
-      <p class="exp-path__intro" aria-hidden="true">Elige tu punto de partida.</p>
-      <h3 class="exp-path__title" id="exp-cert-title">Sigue explorando</h3>
-      <p class="exp-path__sub">Destinos soñados para buceadores certificados.</p>
-      <div class="exp-path__cards" data-exp-cards>
-        <a class="exp-card" href="viajes/mar-rojo/" aria-label="Mar Rojo. Viaje para buceadores, del 21 al 28 de agosto de 2027. Me interesa: ver el viaje" data-follow-area>
+    <!-- 02 · Campamentos -->
+    <article class="xp-camp" aria-labelledby="xp-camp-title">
+      <div class="xp-camp__head">
+        <div class="xp-camp__intro">
+          <p class="xp-kicker">02 · Campamentos</p>
+          <p class="xp-camp__bridge">¿Te has quedado con ganas?</p>
+          <h3 class="xp-camp__title" id="xp-camp-title">Aprende a bucear.</h3>
+          <p class="xp-camp__lead">Cuatro días en grupo pequeño para sacarte el título Open Water y volver a casa sabiendo bucear. Con la misma forma de hacer: buen mar, buena mesa y buena gente.</p>
+        </div>
+        <dl class="xp-list">
+          <div><dt>Días</dt><dd>4</dd></div>
+          <div><dt>Inmersiones</dt><dd>4</dd></div>
+          <div><dt>Profundidad máxima</dt><dd>18 m</dd></div>
+          <div><dt>Personas por grupo</dt><dd>10-12</dd></div>
+        </dl>
+      </div>
+      <div class="xp-camp__row">
+        <div class="xp-cards">
+          <a class="exp-card is-focus" href="viajes/costa-brava/" aria-label="Costa Brava. Campamento Open Water, junio de 2027. Me interesa: ver el viaje" data-follow-area>
+            <span class="oval oval--light exp-card__oval" data-follow aria-hidden="true"><span>Me interesa</span></span>
+            <span class="exp-card__photo"><img src="assets/img/cala.webp" width="764" height="955" alt="" loading="lazy" decoding="async" draggable="false"></span>
+            <span class="exp-card__back" aria-hidden="true">
+              <span class="exp-card__left">
+                <span class="exp-card__name">Costa Brava</span>
+                <span class="exp-card__stats"><span class="exp-card__stat"><strong>4 días</strong><span>Duración</span></span><span class="exp-card__stat"><strong>4</strong><span>Inmersiones</span></span><span class="exp-card__stat"><strong>18 m</strong><span>Profundidad</span></span><span class="exp-card__stat"><strong>10-12</strong><span>Personas</span></span></span>
+                <span class="exp-card__addr">Tossa de Mar, Girona</span>
+              </span>
+              <span class="exp-card__right">
+                <span class="exp-card__stamp"><span>Jun<br>2027</span></span>
+                <span class="exp-card__more">Ver el viaje <span aria-hidden="true">↗</span></span>
+              </span>
+            </span>
+          </a>
+          <a class="exp-card exp-card--soon is-focus" href="#lista" data-waitlist="tenerife" aria-label="Tenerife. Campamento Open Water, muy pronto. Estamos trabajando en ello: avísame" data-follow-area>
+            <span class="oval oval--light exp-card__oval" data-follow aria-hidden="true"><span>Avísame</span></span>
+            <span class="exp-card__photo"><img src="assets/img/barcas-rocas.webp" width="736" height="981" alt="" loading="lazy" decoding="async" draggable="false"></span>
+            <span class="exp-card__back" aria-hidden="true">
+              <span class="exp-card__left">
+                <span class="exp-card__name">Tenerife</span>
+                <span class="exp-card__note">Estamos trabajando en ello, registra tu interés.</span>
+                <span class="exp-card__addr">Islas Canarias</span>
+              </span>
+              <span class="exp-card__right">
+                <span class="exp-card__stamp"><span>Muy<br>pronto</span></span>
+                <span class="exp-card__more">Avísame</span>
+              </span>
+            </span>
+          </a>
+        </div>
+        <span class="xp-camp__photo"><img src="assets/img/mr-a-bordo.webp" width="1083" height="1452" alt="Una buceadora sonríe en la barca antes de entrar al agua" loading="lazy" decoding="async"></span>
+      </div>
+      <p class="xp-incl"><strong>Incluye</strong><span>Curso y certificación Open Water · Todo el material · 3 noches en una casa para el grupo · Pensión completa con chef</span></p>
+    </article>
+
+    <!-- 03 · Viajes (segundo nivel) -->
+    <article class="xp-trips" aria-labelledby="xp-trips-title">
+      <div class="xp-trips__text">
+        <p class="xp-kicker">03 · Viajes · Cuando ya buceas</p>
+        <h3 class="xp-trips__title" id="xp-trips-title">Bucea en destinos soñados.</h3>
+        <p class="xp-trips__body">Para los que ya tienen título. Una semana de buceo con el mismo ritmo: grupo pequeño, buena mesa y tiempo para respirar.</p>
+      </div>
+      <div class="xp-cards xp-cards--sm">
+        <a class="exp-card is-focus" href="viajes/mar-rojo/" aria-label="Mar Rojo. Viaje para buceadores, del 21 al 28 de agosto de 2027. Me interesa: ver el viaje" data-follow-area>
           <span class="oval oval--light exp-card__oval" data-follow aria-hidden="true"><span>Me interesa</span></span>
           <span class="exp-card__photo"><img src="assets/img/mr-hero-1440.webp" width="1440" height="1152" alt="" loading="lazy" decoding="async" draggable="false"></span>
           <span class="exp-card__back" aria-hidden="true">
@@ -334,7 +377,7 @@
             </span>
           </span>
         </a>
-        <a class="exp-card exp-card--soon" href="#lista" data-waitlist="baja-california" aria-label="Baja California. Viaje para buceadores, muy pronto. Estamos trabajando en ello: avísame" data-follow-area>
+        <a class="exp-card exp-card--soon is-focus" href="#lista" data-waitlist="baja-california" aria-label="Baja California. Viaje para buceadores, muy pronto. Estamos trabajando en ello: avísame" data-follow-area>
           <span class="oval oval--light exp-card__oval" data-follow aria-hidden="true"><span>Avísame</span></span>
           <span class="exp-card__photo"><img src="assets/img/baja-california.webp" width="900" height="1200" alt="" loading="lazy" decoding="async" draggable="false"></span>
           <span class="exp-card__back" aria-hidden="true">
@@ -350,7 +393,7 @@
           </span>
         </a>
       </div>
-    </div>
+    </article>
   </section>
 
   <!-- ============ 04 · Manifiesto ============
