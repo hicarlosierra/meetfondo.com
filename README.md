@@ -44,10 +44,10 @@ Es la **Inter 3.19**, la misma que usa Figma, autoalojada en la carpeta de fuent
 - **Mínimos.** Ningún texto baja de 12 px, tampoco en portátiles (entre 900 y 1600 de ancho todo va al 90 % de Figma, así que los tamaños de 12 y 13 llevan un `max(12px, …)`). El texto de lectura va a 18 px en escritorio y a 17 en móvil.
 - **Alturas según la pantalla.** Las secciones que deben verse enteras se ajustan al alto visible:
   - Hero: 100 % de la pantalla.
-  - Experiencias: cada bloque mide lo que pide su contenido.
+  - Viajes (dos caminos): el módulo mide lo que pide su contenido (diseño a 1400 de ancho, unos 850 px a 1440).
   - Campamento: entre 520 y 852 px, y nunca más que la pantalla.
 - **Hero.** Regla fija: el hero de la home ocupa siempre exactamente la pantalla visible (100svh) en cualquier pantalla y navegador. Nunca asoma la sección siguiente ni hay que hacer scroll para verlo entero. El wordmark va de margen a margen y se hunde por abajo siempre un 5 %, como en Figma (nunca más). Como mucho ocupa la mitad del alto: en pantallas bajas y anchas se reduce y se centra en vez de cortarse. El claim va justo encima del wordmark.
-- **Experiencias (10 dic 2026).** El catálogo de la home son tres bloques seguidos: Día cero (azul), Campamentos (beige) y Viajes (mantequilla, segundo nivel). Ver «Experiencias: Día cero, Campamentos y Viajes» más abajo. Sustituye a «Viajes: dos caminos» (4 dic).
+- **Viajes: dos caminos (4 dic 2026).** Un solo módulo en la home, partido en dos mitades: «Aprende a bucear» (campamentos Open Water: Costa Brava y Tenerife) y «Sigue explorando» (viajes para buceadores: Mar Rojo y Baja California). La mitad en la que está el ratón se enciende con el mar azul oscuro (`mar-azul.webp`, una sola foto repartida entre las dos mitades) y la otra se queda en mantequilla, apagada. Cada viaje es una postal beige que crece al acercarte y enseña sus datos; el óvalo blanco sigue al cursor dentro de la postal: «Me interesa» lleva a la página del viaje y «Avísame» (viajes sin fecha) abre la lista de espera. En móvil, los dos caminos van uno debajo del otro y las postales se deslizan, todas abiertas.
 
 Rangos probados: 360, 390 y 430 (móvil), 844 × 390 (móvil en horizontal), 768 y 1024 (tablet), 1280 × 720, 1366 × 657, 1440 × 780, 1536 × 864, 1920 × 1080 y 2560 × 1440.
 
@@ -167,19 +167,6 @@ Tres versiones de la home para probar otra forma de contar Fondo, a partir de la
 - **Por validar (texto de ejemplo).** 150 €, 8 personas, «desde la playa», 6 m y 35 min, junio 2027, Baja California en noviembre, los 30 m de Viajes (simbólicos) y las notas a mano.
 - **Fotos.** Las de `assets/img`. Las de Figma que no están en el repositorio (buceador con capucha, campamento en la barca) se han sustituido por `dentro-risa`, `respirar` y `costa-brava-hero`.
 - **Para borrarlas:** quitar las carpetas `home1`, `home2` y `home3`, `css/labs.css` y la fuente.
-
-## Experiencias: Día cero, Campamentos y Viajes (10 dic 2026)
-
-Del Figma «Home · Catálogo extendido · Desktop (dic 2026)» y «Catálogo extendido · Móvil» (página «Landing Dec 26»). Sustituye al módulo «dos caminos» del 4 dic, que queda en el historial de git (commit bbee903) y redibujado en capas editables en Figma: «Catálogo actual · web (10 dic 2026) · referencia», con sus estados. El resto de la home no cambia.
-
-- **Arquitectura.** Todo bajo «Experiencias Fondo», como una escalera: 01 Día cero · Tu primera vez; 02 Campamentos · Aprende a bucear; 03 Viajes · Bucea en destinos soñados. Los dos primeros son el primer nivel; Viajes va en segundo nivel (más pequeño y en mantequilla).
-- **01 Día cero (azul).** Foto grande y dos de la mesa a la izquierda; a la derecha, «Tu primera vez.», la entradilla, cuatro datos (1 día, 0 experiencia necesaria, 8 personas por grupo, 150 € todo incluido), «Así es el día» con cinco momentos, el óvalo blanco «Me interesa» y la línea puente al campamento. «Me interesa» abre el formulario con su propio texto (`WL_TRIPS['dia-cero']` en js/main.js, 11).
-- **02 Campamentos (beige).** «¿Te has quedado con ganas?», «Aprende a bucear.», los datos del Open Water, las postales de siempre (Costa Brava y Tenerife, siempre abiertas y en papel blanco), una foto y lo que incluye (lo mismo que dice la página de Costa Brava).
-- **03 Viajes (mantequilla).** Texto a la izquierda y las postales de Mar Rojo y Baja California, más pequeñas.
-- **Postales.** Son las `exp-card` del módulo anterior, con su óvalo que sigue al cursor y «Avísame» para los viajes sin fecha. Aquí van siempre abiertas (`is-focus`). En móvil se deslizan.
-- **Móvil.** Cada bloque a una columna. En Día cero el orden es: título, foto, entradilla, datos, el día, fotos de la mesa, «Me interesa» y la línea puente.
-- **Provisional (por confirmar con Joan):** horarios del día, 8 personas, 150 €, fechas del Día cero (junio 2027, sábado o domingo) y la línea «El Día cero se descuenta del Campamento».
-- CSS al final de `styles.css` («Experiencias: Día cero, Campamentos y Viajes»). El JS del módulo anterior (3. Viajes) sigue ahí, pero no hace nada si no hay `[data-exp]`.
 
 ## Resumen de los viajes con los pesos de la home y menú sin «MENÚ» (7 dic 2026)
 
