@@ -1,0 +1,74 @@
+/* =========================================================================
+   FONDO · Landing v2 · base común de los tres experimentos (/home1, /home2, /home3)
+   Páginas ocultas: no las enlaza ninguna otra página y llevan noindex.
+   Usa los tokens de styles.css (colores, --pad-x, --g, --r, --zw, Inter 3.19, DM Mono)
+   y añade lo que comparten los tres: la letra a mano, los enlaces con ↗, el papel,
+   los sellos y la escala de títulos de estas pruebas.
+   Figma: «fondo 🤿» › página «Landing versión 2».
+   ========================================================================= */
+
+/* Letra a mano (prueba): Reenie Beanie, autoalojada. Se puede cambiar por la letra
+   de alguno de vosotros escaneada: basta con sustituir este archivo. */
+@font-face { font-family: "Fondo Mano"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/reenie-beanie-latin-400-normal.woff2") format("woff2"); }
+
+.lab { background: var(--beige); }
+.lab {
+  /* Escala de estas pruebas: desktop 1440 / móvil 390 (con el 90 % de --zw en portátiles) */
+  --lab-h1: clamp(44px, calc(32.1px + 3.05cqi), calc(76 * var(--zw)));
+  --lab-h2: clamp(32px, calc(23.1px + 2.29cqi), calc(56 * var(--zw)));
+  --lab-lead: clamp(17px, calc(15.1px + 0.48cqi), calc(22 * var(--zw)));
+  --lab-body: clamp(16px, calc(15.3px + 0.19cqi), calc(18 * var(--zw)));
+  --lab-sec: clamp(64px, calc(42.6px + 5.5cqi), calc(120 * var(--zw)));   /* aire vertical de sección */
+  --tinta: var(--azul);
+}
+
+.hand { font-family: "Fondo Mano", "Bradley Hand", "Segoe Print", cursive; font-weight: 400; letter-spacing: 0.01em; line-height: 1.05; color: var(--tinta); }
+
+.lab-kicker { font-family: var(--font-mono); font-size: max(12px, calc(12 * var(--zu))); line-height: 1.35; letter-spacing: 0.02em; text-transform: uppercase; }
+.lab-h1 { font-weight: 700; font-size: var(--lab-h1); line-height: 0.98; letter-spacing: -0.045em; color: var(--azul); text-wrap: balance; }
+.lab-h2 { font-weight: 700; font-size: var(--lab-h2); line-height: 1.02; letter-spacing: -0.04em; color: var(--azul); text-wrap: balance; }
+.lab-lead { font-size: var(--lab-lead); line-height: 1.38; letter-spacing: -0.01em; }
+.lab-sub { font-size: var(--lab-body); line-height: 1.45; }
+
+/* Enlace de contenido: palabra subrayada + ↗ sin subrayar */
+.lnk { display: inline-flex; align-items: baseline; gap: 0.32em; font-weight: 600; font-size: max(15px, calc(16 * var(--zu))); line-height: 1.2; color: inherit; }
+.lnk > span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.lnk > i { font-style: normal; transition: transform 0.25s var(--ease-out); }
+.lnk:hover > i { transform: translate(2px, -2px); }
+.lnk--light { color: var(--blanco); }
+
+/* Óvalo «Me interesa» blanco sobre fondo claro: con el filete azul del Figma */
+.oval--ring { box-shadow: inset 0 0 0 1.5px var(--azul); }
+a.oval { text-decoration: none; transition: transform 0.2s var(--ease-out), background-color 0.25s var(--ease-out), color 0.25s var(--ease-out); }
+a.oval:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { a.oval--light:hover { background: var(--azul); color: var(--blanco); } }
+
+/* Papel: grano fino y vetas suaves (los mismos SVG de ruido que las postales de la home) */
+.paper { position: relative; background-color: #fffdf7; }
+.paper::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.27 0 0 0 0 0.2 1.25 0 0 0 -0.58'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.03' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.28 0.7 0 0 0 -0.27'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  background-size: 220px 220px, 600px 600px; mix-blend-mode: multiply; opacity: 0.32;
+  box-shadow: inset 0 0 28px rgb(110 90 60 / 0.10); }
+.lift { box-shadow: 0 1px 2px rgb(40 30 20 / 0.10), 0 14px 36px rgb(40 30 20 / 0.16); }
+
+/* Etiqueta escrita a mano pegada sobre una foto */
+.tag { position: absolute; z-index: 4; display: inline-block; padding: 0.1em 0.45em 0.04em; background: #fffdf7; color: var(--azul); rotate: -3deg;
+  box-shadow: 0 1px 2px rgb(40 30 20 / 0.18), 0 4px 10px rgb(40 30 20 / 0.10); white-space: nowrap; }
+
+/* Matasellos: círculo con lugar y fecha */
+.pmark { display: grid; place-content: center; justify-items: center; gap: 0.15em; aspect-ratio: 1; border: 2px solid var(--azul); border-radius: 50%; color: var(--azul); text-align: center; font-family: var(--font-mono); line-height: 1; }
+.pmark b { font-weight: 400; font-size: 0.5em; letter-spacing: 0.04em; text-transform: uppercase; }
+.pmark strong { font-weight: 400; font-size: 1em; text-transform: uppercase; }
+/* Sello de correos con borde de puntos */
+.stamp { display: flex; flex-direction: column; gap: 0.35em; padding: 0.5em; background: var(--blanco); outline: 2px dashed var(--azul); outline-offset: -2px; color: var(--azul); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; }
+.stamp img { width: 100%; aspect-ratio: 94 / 100; object-fit: cover; }
+.stamp b { font-weight: 400; }
+
+/* Aparición suave al entrar en pantalla (la activa el JS de cada página con .is-in) */
+.js .rise { opacity: 0; translate: 0 24px; transition: opacity 0.7s var(--ease-out), translate 0.8s var(--ease-out); }
+.js .rise.is-in { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .rise { opacity: 1; translate: none; transition: none; }
+}

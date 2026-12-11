@@ -20,6 +20,8 @@ sobre-nosotros/index.html     Sobre nosotros
 cartas/index.html             Cartas desde el fondo: archivo de la newsletter
 cartas/<carta>/index.html     Una página de lectura por carta
 404.html                      Página de error: sale en cualquier dirección que no exista
+home1/ home2/ home3/          Landing v2: tres experimentos ocultos (sin enlaces y con noindex)
+css/labs.css                  Base común de los tres experimentos
 css/styles.css                Estilos de las tres páginas (mobile first; desktop desde 900 px)
 js/loader.js                  Loader («fondo» → ánfora → telón), solo en la home
 js/main.js                    Interacciones, sin dependencias
@@ -149,6 +151,22 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - `.nojekyll` evita que GitHub procese la web con Jekyll: sirve los archivos tal cual.
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
+
+## Landing v2: tres experimentos ocultos (11 dic 2026)
+
+Tres versiones de la home para probar otra forma de contar Fondo, a partir de la reflexión de Owi sobre la landing de Tuyo: primero la historia (qué es, por qué es distinto, por qué es seguro y cómo empezar), solo dos momentos wow, un objeto que nadie más tiene y gestos que explican. Mismo sistema: Inter 3.19, azul y beige, óvalos, enlaces con ↗, fotos sueltas con radio 10, la cabecera, el menú, el footer y el formulario de la web. Figma: «fondo 🤿» › «Landing versión 2».
+
+- **Ocultas.** Solo se llega escribiendo la dirección: [meetfondo.com/home1](https://meetfondo.com/home1/), [/home2](https://meetfondo.com/home2/) y [/home3](https://meetfondo.com/home3/). Ninguna otra página las enlaza y llevan `noindex, nofollow, noarchive, nosnippet`. El repositorio es público, así que los archivos sí se ven en GitHub.
+- **/home1 · Postales desde el fondo.** El alma es la postal. Wow 1: la pila del hero se queda fija y la postal de arriba viaja al centro, crece y se da la vuelta; el reverso, escrito a mano, cuenta el Día cero y cae el matasellos. En móvil el reverso se pone en vertical mientras gira. Wow 2: la newsletter es una postal; al enviarla vuela y entra por la ranura del buzón. Las tres postales del catálogo se enderezan con el ratón y se dan la vuelta al tocarlas.
+- **/home2 · Tu cuaderno de inmersiones.** El alma es el logbook. Wow 1: la página 001 se escribe sola (al cargar, el número, la fecha y el lugar; el resto con el scroll, con el perfil y la firma dibujados) y al final cae el sello «Día cero». Wow 2: el formulario es la página 001 en blanco y al apuntarte cae el sello «Llegaste al fondo» en su hueco. En calma: sellos de las tres páginas, rotulador amarillo en la columna NOTAS y checks a mano.
+- **/home3 · Perfil de inmersión.** La página es una inmersión: 0 m, 6 m, 18 m, parada a 5 m y vuelta a 0 m, con el fondo cada vez más oscuro. Wow 1: la línea de flotación corta el wordmark; al bajar, el agua sube y cubre el hero (debajo, el mismo contenido en blanco y el wordmark refractado). Wow 2: la parada de seguridad, una cuenta atrás de 3:00 a 0:00 con el scroll que va enseñando los puntos de seguridad. Un profundímetro fijo marca los metros y el tiempo bajo el agua (en móvil, abajo a la derecha).
+- **Archivos.** `homeN/index.html` sale de la plantilla de Sobre nosotros (cabecera, menú y footer) más el formulario de la home; cada experimento tiene su CSS y su JS en su carpeta (`postales.*`, `cuaderno.*`, `perfil.*`). Lo común (letra a mano, enlaces, papel, sellos, títulos) va en `css/labs.css`. No tocan `styles.css` ni `main.js`.
+- **Letra a mano.** Reenie Beanie, autoalojada (`assets/fonts/reenie-beanie-latin-400-normal.woff2`) con el nombre «Fondo Mano». Es una prueba: se puede cambiar por una letra vuestra escaneada sustituyendo ese archivo.
+- **Movimiento.** Con «reducir movimiento» nada se fija ni vuela: el reverso de la postal va en su propia sección, la página 001 sale ya escrita y la parada de seguridad se ve entera.
+- **Formularios.** «Me interesa» abre el cajón de siempre (`dia-cero`, `baja-california`). El buzón de /home1 y la página 001 de /home2 validan y hacen su animación, pero no envían nada todavía (igual que el resto de la web, ver `FONDO.formEndpoint`).
+- **Por validar (texto de ejemplo).** 150 €, 8 personas, «desde la playa», 6 m y 35 min, junio 2027, Baja California en noviembre, los 30 m de Viajes (simbólicos) y las notas a mano.
+- **Fotos.** Las de `assets/img`. Las de Figma que no están en el repositorio (buceador con capucha, campamento en la barca) se han sustituido por `dentro-risa`, `respirar` y `costa-brava-hero`.
+- **Para borrarlas:** quitar las carpetas `home1`, `home2` y `home3`, `css/labs.css` y la fuente.
 
 ## Experiencias: Día cero, Campamentos y Viajes (10 dic 2026)
 
