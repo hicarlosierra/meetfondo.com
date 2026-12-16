@@ -116,6 +116,7 @@
     hit.setAttribute('aria-label', on ? 'Quitar el sonido del teaser de Fondo' : 'Activar el sonido del teaser de Fondo');
   };
   hit.addEventListener('click', () => {
+    if (film.classList.contains('is-reset')) { restart(); return; }   // el óvalo azul encajado reinicia
     load();
     setSound(!sound);
     if (video.paused) playSafe();
@@ -127,16 +128,29 @@
   });
 
   /* ---------- 3. Reiniciar: desde el segundo 0, con el sonido como esté ---------- */
-  reset.addEventListener('click', () => {
+  const restart = () => {
     load();
     video.currentTime = 0;
     playSafe();
     reset.classList.remove('is-spin'); void reset.offsetWidth; reset.classList.add('is-spin');
-  });
+  };
+  reset.addEventListener('click', restart);
   const resetOn = () => { film.style.setProperty('--tz-fh', `${film.offsetHeight}px`); film.classList.add('is-reset'); };
   const resetOff = () => film.classList.remove('is-reset');
-  reset.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') resetOn(); });
-  reset.addEventListener('pointerleave', resetOff);
+  // Imán: entra solo muy cerca del icono y no suelta hasta salir del óvalo azul (con un poco de margen)
+  const IMAN_IN = 34, IMAN_OUT = 10;
+  film.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || !film.classList.contains('is-big')) return;
+    const f = film.getBoundingClientRect(), cs = getComputedStyle(film);
+    const m = parseFloat(cs.getPropertyValue('--rz-m')), w = parseFloat(cs.getPropertyValue('--rz-w')), h = w * 119 / 303;
+    const x = e.clientX - f.left, y = f.bottom - e.clientY;   // desde la esquina de abajo a la izquierda
+    if (!film.classList.contains('is-reset')) {
+      if (Math.hypot(x - (m + w / 2), y - (m + h / 2)) < IMAN_IN) resetOn();
+    } else if (x > m + w + IMAN_OUT || y > m + h + IMAN_OUT) {
+      resetOff();
+    }
+  });
+  film.addEventListener('pointerleave', resetOff);
   reset.addEventListener('focus', () => { if (reset.matches(':focus-visible')) resetOn(); });
   reset.addEventListener('blur', resetOff);
 
