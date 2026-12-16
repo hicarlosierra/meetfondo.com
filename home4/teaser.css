@@ -11,8 +11,8 @@
 .tz__stage { position: relative; display: grid; place-items: center; padding: var(--header-h) var(--pad-x) 0; }
 .tz.is-live .tz__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; padding: 0; }
 
-/* La frase: teaser.js la coloca siempre a la misma distancia del hero que del borde de abajo
-   (sube despacio mientras se va el hero) y, cuando la sección se fija, la deja centrada. */
+/* La frase: teaser.js la coloca a una distancia fija del hero (sube con la página) y, al llegar
+   al centro de la pantalla, la deja quieta ahí mientras el hero termina de irse. */
 .tz__text { display: grid; justify-items: center; gap: clamp(18px, 2cqi, 28px); text-align: center; }
 .tz.is-live .tz__text { position: absolute; left: 0; right: 0; top: 0; padding-inline: var(--pad-x); will-change: transform; }
 .tz__title { width: 100%; min-width: 0; max-width: 13ch; font-weight: 600; font-size: clamp(32px, min(9.6cqi, 6.4svh), 64px); line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }

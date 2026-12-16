@@ -2,9 +2,9 @@
    /home4 · Teaser que crece desde dentro de la frase (como vranded.haus)
    1. El vídeo es el teaser entero y se reproduce siempre, en bucle y sin
       sonido, desde que te acercas a la sección.
-   2. La frase va siempre a la misma distancia del hero que del borde de
-      abajo (sube despacio mientras se va el hero) y, cuando la sección se
-      fija, queda centrada. Al bajar, solo crece el vídeo: sale del hueco
+   2. La frase va a una distancia fija del hero (sube con la página) hasta
+      llegar al centro de la pantalla; ahí se queda quieta mientras el hero
+      termina de irse y la sección se fija. Al bajar, solo crece el vídeo: sale del hueco
       entre «algo más» y «que inmersiones», tapa la frase (que se apaga
       debajo) y llega a casi toda la pantalla (recortado para llenar, como
       object-fit: cover). Luego sube con la sección y entra «Dentro y fuera».
@@ -59,7 +59,6 @@
   };
 
   /* ---------- 1. La frase centrada en el blanco y el vídeo creciendo encima ---------- */
-  const GAP_MIN = 48;   // al entrar la sección, la frase nunca se pega al hero
   const measure = () => {
     S0 = { w: slot.offsetWidth, h: slot.offsetHeight };   // el hueco (2,3 × 0,74 em)
     const W = stage.clientWidth, H = stage.clientHeight;
@@ -82,9 +81,10 @@
     const top = sec.getBoundingClientRect().top;   // = borde de abajo del hero
     const p = growth();
     const g = p < 0.85 ? p : 0.85 + (1 - Math.pow(1 - (p - 0.85) / 0.15, 2)) * 0.15;   // casi lineal, frena al final
-    // La frase no se mueve con el vídeo: centrada a medio camino entre el hero y el borde de abajo
+    // La frase va a una distancia fija del hero (G) hasta llegar al centro de la pantalla; ahí se queda
     const o = offsetIn(slot), bh = text.offsetHeight;
-    const C = top > 0 ? Math.max((H - top) / 2, bh / 2 + GAP_MIN) : H / 2;
+    const G = clamp(H * 0.18, 96, 190);
+    const C = top > 0 ? Math.max(H / 2 - top, G + bh / 2) : Math.max(H / 2, top + G + bh / 2);
     const ty = C - bh / 2;
     text.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0)`;
     text.style.setProperty('--tz-fade', (1 - clamp((g - 0.55) / 0.35, 0, 1)).toFixed(3));   // la frase se apaga bajo el vídeo
