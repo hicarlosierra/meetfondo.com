@@ -10,6 +10,8 @@
 .tz.is-live { height: 200svh; }
 .tz__stage { position: relative; display: grid; place-items: center; padding: var(--header-h) var(--pad-x) 0; }
 .tz.is-live .tz__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+/* La frase no va centrada en la pantalla: arriba, para que no quede medio pantallazo en blanco bajo el hero */
+.tz.is-live .tz__stage { place-items: start center; align-content: start; padding-top: clamp(64px, 15svh, 170px); }
 
 .tz__text { display: grid; justify-items: center; gap: clamp(18px, 2cqi, 28px); text-align: center; }
 .tz__title { max-width: 13ch; font-weight: 600; font-size: clamp(32px, min(9.6cqi, 6.4svh), 64px); line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }
