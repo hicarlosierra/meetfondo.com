@@ -30,7 +30,12 @@
     const name = tall ? (w * dpr > 800 ? 'movil' : 'movil-sd') : (w * dpr > 1400 ? '1920' : '1280');
     return `${base}-${name}${hevc ? '-hevc' : ''}.mp4`;
   };
-  const fullSrc = () => (tall && video.dataset.fullMovil) || video.dataset.full;
+  const fullSrc = () => {
+    const d = video.dataset, w = (B ? B.w : innerWidth) * Math.min(devicePixelRatio || 1, 2);
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (tall) return ((w < 800 || saveData) && d.fullMovilSd) || d.fullMovil || d.full;
+    return ((w < 1400 || saveData) && d.fullSd) || d.full;
+  };
   const setPoster = () => { video.poster = (tall && video.dataset.posterMovil) || video.dataset.poster; film.classList.toggle('is-tall', tall); };
   setPoster();
 

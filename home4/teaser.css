@@ -18,7 +18,7 @@
   .tz__ln { display: block; white-space: nowrap; }
 }
 .tz__slot { display: inline-block; width: 2.3em; height: 0.74em; margin: 0 0.05em; border-radius: var(--r); vertical-align: baseline;
-  background: var(--negro) url("../assets/video/hero-buzo-poster.webp") center / cover no-repeat; }
+  background: var(--negro) url("../assets/video/teaser-poster.webp") center / cover no-repeat; }
 .tz__sub { max-width: 30ch; font-size: clamp(16px, 1.4cqi, 21px); line-height: 1.4; opacity: 0.7; }
 
 /* El vídeo: teaser.js le pone posición y tamaño en cada momento, del hueco a la pantalla */

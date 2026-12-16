@@ -65,8 +65,8 @@
   </script>
   <script src="../js/loader.js?v=54cb8408" defer></script>
   <script src="../js/main.js?v=8efc1210" defer></script>
-  <link rel="stylesheet" href="teaser.css?v=7f65cb23">
-  <script src="teaser.js?v=5a50b039" defer></script>
+  <link rel="stylesheet" href="teaser.css?v=cfe41f1c">
+  <script src="teaser.js?v=85e02b3b" defer></script>
 </head>
 <body>
 
@@ -227,9 +227,9 @@
        Como en vranded.haus: una frase grande con un vídeo pequeño metido entre las palabras.
        Al bajar, la sección se queda fija y el vídeo crece hasta ocupar la pantalla (teaser.js).
        Sin sonido y en bucle mientras crece; al tocarlo, el teaser entero con sonido desde el principio.
-       Vídeos: data-preview (bucle mudo, se carga al acercarse) y data-full (con sonido, solo al tocar).
-       En móvil en vertical acaba en 9:16 y usa el corte vertical (-movil, data-full-movil).
-       HOY SON PROVISIONALES (el buzo del hero): cambiar por el teaser cuando esté en assets/video. -->
+       Vídeos: data-preview (bucle mudo de 10 s, del 0:37 al 0:47 del teaser, se carga al acercarse) y
+       data-full (el teaser entero con sonido, solo al tocar; data-full-sd en pantallas pequeñas).
+       En móvil en vertical acaba en 9:16 y usa el corte de Reels (-movil, data-full-movil). -->
   <section class="tz" id="teaser" aria-labelledby="tz-title" data-tz>
     <div class="tz__stage" data-tz-stage>
       <div class="tz__text">
@@ -238,8 +238,10 @@
       </div>
       <button class="tz__film" type="button" aria-label="Ver el teaser de Fondo con sonido" data-tz-film data-follow-area>
         <video class="tz__video" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
-          data-poster="../assets/video/hero-buzo-poster.webp" data-poster-movil="../assets/video/hero-buzo-poster-movil.webp"
-          data-preview="../assets/video/hero-buzo" data-full="../assets/video/hero-buzo-1920.mp4" data-full-movil="../assets/video/hero-buzo-movil.mp4"
+          data-poster="../assets/video/teaser-poster.webp" data-poster-movil="../assets/video/teaser-poster-movil.webp"
+          data-preview="../assets/video/teaser-loop" data-full="../assets/video/teaser-1920.mp4"
+          data-full-sd="../assets/video/teaser-1280.mp4"
+          data-full-movil="../assets/video/teaser-movil.mp4" data-full-movil-sd="../assets/video/teaser-movil-sd.mp4"
           data-tz-video></video>
         <span class="oval oval--light tz__oval" data-follow aria-hidden="true"><span><b class="tz__l tz__l--play">Ver con sonido</b><b class="tz__l tz__l--pause">Pausa</b><b class="tz__l tz__l--resume">Seguir</b></span></span>
         <span class="tz__time" aria-hidden="true" data-tz-time></span>
