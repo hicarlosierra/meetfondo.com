@@ -32,14 +32,22 @@
 /* Todo el vídeo es el botón del sonido */
 .tz__hit { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
-/* Reiniciar: icono abajo a la izquierda. Con ratón, al pasar por encima el óvalo se pone azul */
-.tz__reset { position: absolute; z-index: 2; left: clamp(12px, 1.4cqi, 22px); bottom: clamp(12px, 1.4cqi, 22px); display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
-  border: 1.5px solid var(--blanco-72); border-radius: 50%; background: rgb(0 0 0 / 0.18); color: var(--blanco); cursor: pointer;
-  opacity: 0; pointer-events: none; transition: opacity 0.25s linear, border-color 0.2s; -webkit-tap-highlight-color: transparent; }
-.tz__reset svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Reiniciar: la flecha en círculo abajo a la izquierda, sin nada alrededor.
+   Con ratón, la zona de la esquina es más grande: al acercarte, el óvalo del sonido se pone azul,
+   se encaja en la esquina, más pequeño, y lleva el mismo icono. */
+.tz__film { --rz-m: 16px; --rz-w: 132px; --rz-h: calc(var(--rz-w) * 119 / 303); }
+.tz__reset { position: absolute; z-index: 2; left: 0; bottom: 0; width: calc(var(--rz-m) * 2 + var(--rz-w) + 24px); height: calc(var(--rz-m) * 2 + var(--rz-h) + 24px);
+  padding: 0; border: 0; background: none; color: var(--blanco); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.25s linear; -webkit-tap-highlight-color: transparent; }
+.tz__reset svg { position: absolute; left: calc(var(--rz-m) + var(--rz-w) / 2 - 12px); bottom: calc(var(--rz-m) + var(--rz-h) / 2 - 12px); width: 24px; height: 24px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.45)); transition: opacity 0.2s linear; }
 .tz__film.is-big .tz__reset { opacity: 1; pointer-events: auto; }
-.tz__reset:hover, .tz__reset:focus-visible { border-color: var(--blanco); }
+.tz__film.is-reset .tz__reset svg { opacity: 0; }   /* debajo del óvalo azul */
 .tz__reset.is-spin svg { animation: tz-spin 0.6s var(--ease-out); }
+@media (hover: none), (pointer: coarse) {
+  /* En táctil solo cuenta el icono (con su margen para el dedo) */
+  .tz__reset { left: calc(var(--rz-m) + var(--rz-w) / 2 - 24px); bottom: calc(var(--rz-m) + var(--rz-h) / 2 - 24px); width: 48px; height: 48px; }
+  .tz__reset svg { left: 12px; bottom: 12px; }
+}
 @keyframes tz-spin { from { rotate: 0deg; } to { rotate: -360deg; } }
 
 /* Óvalo: activa y quita el sonido. Con ratón sigue al puntero dentro del vídeo (main.js §4);
@@ -47,13 +55,17 @@
 .tz .tz__oval { position: absolute; z-index: 4; transition: opacity 0.2s linear, scale 0.35s var(--ease-out), background-color 0.2s linear, color 0.2s linear; left: 0; top: 0; width: clamp(170px, 15cqi, calc(236 * var(--zw))); opacity: 0; scale: 0.4; }
 .tz .tz__oval > span { white-space: nowrap; }
 .tz__l { display: none; font-weight: inherit; }
-.tz__film:not(.is-sound):not(.is-reset) .tz__l--on, .tz__film.is-sound:not(.is-reset) .tz__l--off, .tz__film.is-reset .tz__l--reset { display: inline; }
+.tz__film:not(.is-sound):not(.is-reset) .tz__l--on, .tz__film.is-sound:not(.is-reset) .tz__l--off { display: inline; }
+.tz__film.is-reset .tz__l--reset { display: block; }
+.tz__l--reset svg { display: block; width: 2.9em; height: 2.9em; margin: -0.3em auto -0.2em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .tz .tz__film.is-reset .tz__oval { background: var(--azul); color: var(--blanco); }
 @media (hover: hover) and (pointer: fine) {
-  /* Sobre el icono, el óvalo se aparta arriba a la derecha para verse entero (el icono queda a la vista) */
-  .tz .tz__oval { transform: translate(0, 0); transition: opacity 0.2s linear, scale 0.35s var(--ease-out), background-color 0.2s linear, color 0.2s linear, transform 0.3s var(--ease-out); }
-  .tz .tz__film.is-reset .tz__oval { transform: translate(calc(50% + 6px), calc(-50% - 6px)); }
+  /* Cerca del icono, el óvalo deja de seguir al cursor y se encaja en la esquina, encima del icono */
+  .tz .tz__oval { transition: opacity 0.2s linear, scale 0.35s var(--ease-out), background-color 0.2s linear, color 0.2s linear, width 0.3s var(--ease-out); }
+  .tz .tz__film.is-reset .tz__oval { width: var(--rz-w); translate: var(--rz-m) calc(var(--tz-fh, 0px) - var(--rz-m) - var(--rz-h)) !important;
+    transition: opacity 0.2s linear, scale 0.35s var(--ease-out), background-color 0.2s linear, color 0.2s linear, width 0.3s var(--ease-out), translate 0.35s var(--ease-out); }
 }
+
 @media (hover: hover) and (pointer: fine) {
   .tz .tz__film.is-big.has-cursor .tz__oval { opacity: 1; scale: 1; }
   /* Pequeño, el óvalo no se ve: el cursor normal sigue ahí */

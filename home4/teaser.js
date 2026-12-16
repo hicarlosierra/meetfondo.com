@@ -9,8 +9,9 @@
    3. El óvalo (o tocar el vídeo) activa y quita el sonido. El vídeo no se
       para ni vuelve al principio. Al salir de la sección se queda en pausa y
       sin sonido; al volver sigue sin sonido.
-   4. El icono de abajo a la izquierda vuelve a empezar el teaser. Con ratón,
-      al pasar por encima el óvalo se pone azul y dice «Reiniciar».
+   4. La flecha en círculo de abajo a la izquierda vuelve a empezar el
+      teaser. Con ratón, al acercarte el óvalo se pone azul, se encaja en la
+      esquina y lleva ese mismo icono.
    ========================================================================= */
 (() => {
   'use strict';
@@ -77,6 +78,7 @@
     const g = p < 0.85 ? p : 0.85 + (1 - Math.pow(1 - (p - 0.85) / 0.15, 2)) * 0.15;   // casi lineal, frena al final
     film.style.width = `${lerp(A.w, B.w, g)}px`;
     film.style.height = `${lerp(A.h, B.h, g)}px`;
+    film.style.setProperty('--tz-fh', `${lerp(A.h, B.h, g)}px`);   // para encajar el óvalo azul en la esquina
     film.style.transform = `translate3d(${lerp(A.x, B.x, g)}px, ${lerp(A.y, B.y, g)}px, 0)`;
     film.classList.toggle('is-big', g > 0.6);
     text.style.opacity = (1 - clamp((g - 0.55) / 0.35, 0, 1)).toFixed(3);   // la frase se apaga bajo el vídeo
@@ -131,7 +133,7 @@
     playSafe();
     reset.classList.remove('is-spin'); void reset.offsetWidth; reset.classList.add('is-spin');
   });
-  const resetOn = () => film.classList.add('is-reset');
+  const resetOn = () => { film.style.setProperty('--tz-fh', `${film.offsetHeight}px`); film.classList.add('is-reset'); };
   const resetOff = () => film.classList.remove('is-reset');
   reset.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') resetOn(); });
   reset.addEventListener('pointerleave', resetOff);
