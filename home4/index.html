@@ -65,8 +65,8 @@
   </script>
   <script src="../js/loader.js?v=54cb8408" defer></script>
   <script src="../js/main.js?v=8efc1210" defer></script>
-  <link rel="stylesheet" href="teaser.css?v=e6727eae">
-  <script src="teaser.js?v=8358f284" defer></script>
+  <link rel="stylesheet" href="teaser.css?v=191b5692">
+  <script src="teaser.js?v=7e277482" defer></script>
 </head>
 <body>
 
@@ -227,7 +227,8 @@
        Como en vranded.haus: una frase grande con el teaser metido en un hueco entre las palabras.
        El vídeo se reproduce siempre, en bucle y sin sonido. Al bajar, la sección se queda fija una
        pantalla y el vídeo solo crece, hasta ocupar casi toda la pantalla; luego sube y entra
-       «Dentro y fuera» en crema. El óvalo (o tocar el vídeo) activa y quita el sonido (teaser.js).
+       «Dentro y fuera» en crema. El óvalo (o tocar el vídeo) activa y quita el sonido; el icono de
+       abajo a la izquierda vuelve a empezar el teaser (al pasar por encima, el óvalo se pone azul).
        Vídeos: el teaser v16 entero (1:05). data-h / data-h-hd en horizontal, data-v / data-v-hd con
        el corte vertical de Reels para el móvil en vertical. Se carga al acercarse. -->
   <section class="tz" id="teaser" aria-labelledby="tz-title" data-tz>
@@ -236,14 +237,18 @@
         <h2 class="tz__title" id="tz-title"><span class="tz__ln">Experiencias de buceo</span> <span class="tz__ln">para los que quieren</span> <span class="tz__ln">algo más <span class="tz__slot" data-tz-slot aria-hidden="true"></span> que inmersiones.</span></h2>
         <p class="tz__sub">Fondo, en un minuto. Mejor con sonido.</p>
       </div>
-      <button class="tz__film" type="button" aria-pressed="false" aria-label="Activar el sonido del teaser de Fondo" data-tz-film data-follow-area>
+      <div class="tz__film" data-tz-film data-follow-area>
         <video class="tz__video" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
           data-poster="../assets/video/teaser-poster.webp" data-poster-movil="../assets/video/teaser-poster-movil.webp"
           data-h="../assets/video/teaser-1280.mp4" data-h-hd="../assets/video/teaser-1920.mp4"
           data-v="../assets/video/teaser-movil-sd.mp4" data-v-hd="../assets/video/teaser-movil.mp4"
           data-tz-video></video>
-        <span class="oval oval--light tz__oval" data-follow aria-hidden="true"><span><b class="tz__l tz__l--on">Activar sonido</b><b class="tz__l tz__l--off">Quitar sonido</b></span></span>
-      </button>
+        <button class="tz__hit" type="button" aria-pressed="false" aria-label="Activar el sonido del teaser de Fondo" data-tz-sound></button>
+        <button class="tz__reset" type="button" aria-label="Ver el teaser desde el principio" data-tz-reset>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <span class="oval oval--light tz__oval" data-follow aria-hidden="true"><span><b class="tz__l tz__l--on">Activar sonido</b><b class="tz__l tz__l--off">Quitar sonido</b><b class="tz__l tz__l--reset">Reiniciar</b></span></span>
+      </div>
     </div>
   </section>
 

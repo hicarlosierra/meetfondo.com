@@ -9,6 +9,8 @@
    3. El óvalo (o tocar el vídeo) activa y quita el sonido. El vídeo no se
       para ni vuelve al principio. Al salir de la sección se queda en pausa y
       sin sonido; al volver sigue sin sonido.
+   4. El icono de abajo a la izquierda vuelve a empezar el teaser. Con ratón,
+      al pasar por encima el óvalo se pone azul y dice «Reiniciar».
    ========================================================================= */
 (() => {
   'use strict';
@@ -16,6 +18,7 @@
   if (!sec) return;
   const $ = (s) => sec.querySelector(s);
   const stage = $('[data-tz-stage]'), slot = $('[data-tz-slot]'), film = $('[data-tz-film]'), video = $('[data-tz-video]'), text = $('.tz__text');
+  const hit = $('[data-tz-sound]'), reset = $('[data-tz-reset]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -57,7 +60,7 @@
     const s = stage.getBoundingClientRect(), r = slot.getBoundingClientRect();
     A = { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
     const W = stage.clientWidth, H = stage.clientHeight;
-    const m = Math.max(parseFloat(getComputedStyle(stage).paddingLeft) || 0, 16);
+    const m = clamp(Math.min(W, H) * 0.04, 16, 40);   // casi a sangre, como vranded (33 px en un portátil)
     let w = W - 2 * m, h = H - 2 * m;
     if (w / h > MAX_RATIO) w = h * MAX_RATIO;
     B = { x: (W - w) / 2, y: (H - h) / 2, w, h };
@@ -107,10 +110,10 @@
     sound = on;
     video.muted = !on;
     film.classList.toggle('is-sound', on);
-    film.setAttribute('aria-pressed', String(on));
-    film.setAttribute('aria-label', on ? 'Quitar el sonido del teaser de Fondo' : 'Activar el sonido del teaser de Fondo');
+    hit.setAttribute('aria-pressed', String(on));
+    hit.setAttribute('aria-label', on ? 'Quitar el sonido del teaser de Fondo' : 'Activar el sonido del teaser de Fondo');
   };
-  film.addEventListener('click', () => {
+  hit.addEventListener('click', () => {
     load();
     setSound(!sound);
     if (video.paused) playSafe();
@@ -121,7 +124,21 @@
     }
   });
 
-  /* ---------- 3. Siempre en bucle: se carga al acercarse y se para fuera de pantalla ---------- */
+  /* ---------- 3. Reiniciar: desde el segundo 0, con el sonido como esté ---------- */
+  reset.addEventListener('click', () => {
+    load();
+    video.currentTime = 0;
+    playSafe();
+    reset.classList.remove('is-spin'); void reset.offsetWidth; reset.classList.add('is-spin');
+  });
+  const resetOn = () => film.classList.add('is-reset');
+  const resetOff = () => film.classList.remove('is-reset');
+  reset.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') resetOn(); });
+  reset.addEventListener('pointerleave', resetOff);
+  reset.addEventListener('focus', () => { if (reset.matches(':focus-visible')) resetOn(); });
+  reset.addEventListener('blur', resetOff);
+
+  /* ---------- 4. Siempre en bucle: se carga al acercarse y se para fuera de pantalla ---------- */
   let visible = false;
   new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: '50% 0px 50% 0px' }).observe(sec);
   new IntersectionObserver(([e]) => {

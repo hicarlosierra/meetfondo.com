@@ -23,19 +23,37 @@
 .tz__sub { max-width: 30ch; font-size: clamp(16px, 1.4cqi, 21px); line-height: 1.4; opacity: 0.7; }
 
 /* El vídeo: teaser.js le pone posición y tamaño en cada momento, del hueco a casi toda la pantalla */
-.tz__film { position: absolute; z-index: 3; left: 0; top: 0; width: 100px; height: 40px; padding: 0; border: 0; overflow: clip; border-radius: var(--r);
-  background: var(--negro) center / cover no-repeat; color: var(--blanco); cursor: pointer; visibility: hidden; will-change: transform, width, height; -webkit-tap-highlight-color: transparent; }
+.tz__film { position: absolute; z-index: 3; left: 0; top: 0; width: 100px; height: 40px; overflow: clip; border-radius: var(--r);
+  background: var(--negro) center / cover no-repeat; color: var(--blanco); visibility: hidden; will-change: transform, width, height; -webkit-tap-highlight-color: transparent; }
 .tz.is-ready .tz__film { visibility: visible; }
 .tz.is-ready .tz__slot { background: transparent; }
 .tz__video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity 0.3s linear; }
 .tz__film.is-on .tz__video { opacity: 1; }
+/* Todo el vídeo es el botón del sonido */
+.tz__hit { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* Reiniciar: icono abajo a la izquierda. Con ratón, al pasar por encima el óvalo se pone azul */
+.tz__reset { position: absolute; z-index: 2; left: clamp(12px, 1.4cqi, 22px); bottom: clamp(12px, 1.4cqi, 22px); display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1.5px solid var(--blanco-72); border-radius: 50%; background: rgb(0 0 0 / 0.18); color: var(--blanco); cursor: pointer;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s linear, border-color 0.2s; -webkit-tap-highlight-color: transparent; }
+.tz__reset svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tz__film.is-big .tz__reset { opacity: 1; pointer-events: auto; }
+.tz__reset:hover, .tz__reset:focus-visible { border-color: var(--blanco); }
+.tz__reset.is-spin svg { animation: tz-spin 0.6s var(--ease-out); }
+@keyframes tz-spin { from { rotate: 0deg; } to { rotate: -360deg; } }
 
 /* Óvalo: activa y quita el sonido. Con ratón sigue al puntero dentro del vídeo (main.js §4);
    en táctil es un sello fijo arriba a la derecha del vídeo */
-.tz .tz__oval { position: absolute; z-index: 4; left: 0; top: 0; width: clamp(170px, 15cqi, calc(236 * var(--zw))); opacity: 0; scale: 0.4; transition: opacity 0.2s linear, scale 0.35s var(--ease-out); }
+.tz .tz__oval { position: absolute; z-index: 4; transition: opacity 0.2s linear, scale 0.35s var(--ease-out), background-color 0.2s linear, color 0.2s linear; left: 0; top: 0; width: clamp(170px, 15cqi, calc(236 * var(--zw))); opacity: 0; scale: 0.4; }
 .tz .tz__oval > span { white-space: nowrap; }
 .tz__l { display: none; font-weight: inherit; }
-.tz__film:not(.is-sound) .tz__l--on, .tz__film.is-sound .tz__l--off { display: inline; }
+.tz__film:not(.is-sound):not(.is-reset) .tz__l--on, .tz__film.is-sound:not(.is-reset) .tz__l--off, .tz__film.is-reset .tz__l--reset { display: inline; }
+.tz .tz__film.is-reset .tz__oval { background: var(--azul); color: var(--blanco); }
+@media (hover: hover) and (pointer: fine) {
+  /* Sobre el icono, el óvalo se aparta arriba a la derecha para verse entero (el icono queda a la vista) */
+  .tz .tz__oval { transform: translate(0, 0); transition: opacity 0.2s linear, scale 0.35s var(--ease-out), background-color 0.2s linear, color 0.2s linear, transform 0.3s var(--ease-out); }
+  .tz .tz__film.is-reset .tz__oval { transform: translate(calc(50% + 6px), calc(-50% - 6px)); }
+}
 @media (hover: hover) and (pointer: fine) {
   .tz .tz__film.is-big.has-cursor .tz__oval { opacity: 1; scale: 1; }
   /* Pequeño, el óvalo no se ve: el cursor normal sigue ahí */
