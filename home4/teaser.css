@@ -9,20 +9,29 @@
 .tz { position: relative; }
 .tz.is-live { height: 200svh; }
 .tz__stage { position: relative; display: grid; place-items: center; padding: var(--header-h) var(--pad-x) 0; }
-.tz.is-live .tz__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-/* La frase no va centrada en la pantalla: arriba, para que no quede medio pantallazo en blanco bajo el hero */
-.tz.is-live .tz__stage { place-items: start center; align-content: start; padding-top: clamp(64px, 15svh, 170px); }
+.tz.is-live .tz__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; padding: 0; }
 
+/* La frase: teaser.js la coloca siempre a la misma distancia del hero que del borde de abajo
+   (sube despacio mientras se va el hero) y, cuando la sección se fija, la deja centrada. */
 .tz__text { display: grid; justify-items: center; gap: clamp(18px, 2cqi, 28px); text-align: center; }
-.tz__title { max-width: 13ch; font-weight: 600; font-size: clamp(32px, min(9.6cqi, 6.4svh), 64px); line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }
+.tz.is-live .tz__text { position: absolute; left: 0; right: 0; top: 0; padding-inline: var(--pad-x); will-change: transform; }
+.tz__title { width: 100%; min-width: 0; max-width: 13ch; font-weight: 600; font-size: clamp(32px, min(9.6cqi, 6.4svh), 64px); line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }
+/* El vídeo se abre paso: crece dentro de la línea y empuja «algo más» y «que inmersiones.» a los lados
+   y las otras líneas arriba y abajo. Las palabras se apagan al final, cuando ya casi no se ven. */
+.tz__ln--v { display: flex; flex-direction: column; align-items: center; will-change: transform; }
+.tz__grp { display: flex; align-items: center; justify-content: center; column-gap: 0.26em; width: 100%; white-space: nowrap; }
+.tz__w, .tz__ln:not(.tz__ln--v) { opacity: var(--tz-fade, 1); }
 @media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
   /* Tres líneas fijas; el vídeo vive en la última, entre «algo más» y «que inmersiones» */
   .tz__title { max-width: none; font-size: max(28px, min(5.3cqi, 9.4svh, calc(104 * var(--zw)))); }
   .tz__ln { display: block; white-space: nowrap; }
+  .tz__ln--v { display: flex; flex-direction: row; justify-content: center; column-gap: 0.26em; }
+  .tz__grp { width: auto; flex: none; }
 }
-.tz__slot { display: inline-block; width: 2.3em; height: 0.74em; margin: 0 0.05em; border-radius: var(--r); vertical-align: baseline;
+.tz__w { flex: none; }
+.tz__slot { display: block; flex: none; width: 2.3em; height: 0.74em; border-radius: var(--r);
   background: var(--negro) url("../assets/video/teaser-poster.webp") center / cover no-repeat; }
-.tz__sub { max-width: 30ch; font-size: clamp(16px, 1.4cqi, 21px); line-height: 1.4; opacity: 0.7; }
+.tz__sub { max-width: 30ch; font-size: clamp(16px, 1.4cqi, 21px); line-height: 1.4; opacity: calc(0.7 * var(--tz-fade, 1)); }
 
 /* El vídeo: teaser.js le pone posición y tamaño en cada momento, del hueco a casi toda la pantalla */
 .tz__film { position: absolute; z-index: 3; left: 0; top: 0; width: 100px; height: 40px; overflow: clip; border-radius: var(--r);
