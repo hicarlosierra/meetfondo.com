@@ -21,7 +21,7 @@ cartas/index.html             Cartas desde el fondo: archivo de la newsletter
 cartas/<carta>/index.html     Una página de lectura por carta
 404.html                      Página de error: sale en cualquier dirección que no exista
 home1/ home2/ home3/          Landing v2: tres experimentos ocultos (sin enlaces y con noindex)
-home4/                        La home con el teaser que crece desde la frase (oculta, como las anteriores)
+home4/                        La home con el teaser que crece desde la frase y «Dentro y fuera» en crema (oculta)
 css/labs.css                  Base común de los tres experimentos
 css/styles.css                Estilos de las tres páginas (mobile first; desktop desde 900 px)
 js/loader.js                  Loader («fondo» → ánfora → telón), solo en la home
@@ -157,12 +157,13 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 
 Prueba oculta, como /home1, /home2 y /home3: solo se llega escribiendo [meetfondo.com/home4](https://meetfondo.com/home4/), con `noindex, nofollow, noarchive, nosnippet`. Es la home tal cual con una sección nueva entre el hero y «Dentro y fuera». La idea viene de vranded.haus.
 
-- **Qué hace.** Una frase grande, «Experiencias de buceo para los que quieren algo más [vídeo] que inmersiones.», con el vídeo metido en un hueco entre las palabras. Al bajar, la sección se queda fija y el vídeo crece hasta ocupar la pantalla (el mayor 16:9 que cabe; en móvil en vertical, 9:16 con el corte vertical). La frase se apaga debajo. Mientras crece es un bucle sin sonido; al tocarlo (óvalo «Ver con sonido», que sigue al ratón) suena el teaser entero desde el principio, con tiempo abajo a la izquierda; otro toque pausa y sigue. Si se toca cuando aún es pequeño, la página baja hasta que ocupa la pantalla. En móvil se abre a pantalla completa. Al salir de la sección se pausa; al acabar vuelve al bucle mudo.
-- **«Dentro y fuera».** Pierde su primera frase en negrita, porque ahora la dice el teaser.
-- **Vídeos.** Salen del teaser v16 (1:05) y de su corte vertical para Reels. El bucle mudo es el tramo del 0:37 al 0:47 (barca, buzos, grupo entrando al mar, aletas, sombrilla y la ráfaga): `assets/video/teaser-loop-{1920,1280,movil,movil-sd}[-hevc].mp4`, de 2 a 6 MB. En horizontal va recortado un poco por abajo para quitar los subtítulos; en vertical los subtítulos están en medio de la imagen y se quedan. Con sonido: `teaser-1920.mp4` (28 MB) y `teaser-1280.mp4` (14 MB) en horizontal, y `teaser-movil.mp4` (27 MB) y `teaser-movil-sd.mp4` (14 MB) en vertical; se elige según la pantalla y solo se descarga al tocar. Pósters: `teaser-poster.webp` y `teaser-poster-movil.webp`. Para cambiar el vídeo, se cambian esos archivos o los `data-*` del `<video>` de `home4/index.html`.
+- **Qué hace.** Una frase grande, «Experiencias de buceo para los que quieren algo más [vídeo] que inmersiones.», con el teaser metido en un hueco entre las palabras. El vídeo se reproduce siempre, en bucle y sin sonido. Al bajar, la sección se queda fija una pantalla y el vídeo solo crece, hasta ocupar casi toda la pantalla (recortado para llenarla; en horizontal recorta antes por arriba para no comerse los subtítulos). La frase se apaga debajo. Después la sección sube y entra «Dentro y fuera».
+- **Sonido.** El óvalo «Activar sonido / Quitar sonido» (con ratón sigue al cursor; en el móvil es un sello arriba a la derecha) o tocar el vídeo activa y quita el sonido. El vídeo no se para ni vuelve al principio. Si se toca cuando aún es pequeño, la página baja hasta que está grande. Al salir de la sección se pausa y se queda sin sonido.
+- **Colores.** Hero con foto, debajo blanco con la frase y el vídeo, y después «Dentro y fuera» como bloque sólido en crema (`--beige`), como el bloque de color que viene después del vídeo en vranded. «Dentro y fuera» pierde su primera frase en negrita, porque ahora la dice el teaser.
+- **Vídeos.** El teaser v16 entero (1:05) con su audio: `assets/video/teaser-1280.mp4` (14 MB) y `teaser-1920.mp4` (28 MB) en horizontal, y el corte vertical de Reels `teaser-movil-sd.mp4` (14 MB) y `teaser-movil.mp4` (27 MB) para el móvil en vertical. Se elige según la pantalla (casi siempre el ligero) y se carga al acercarse a la sección. Empieza en el segundo 1, saltándose el negro del principio. Pósters: `teaser-poster.webp` y `teaser-poster-movil.webp` (el ojo abierto, del segundo 3). Para cambiar el vídeo, se cambian esos archivos o los `data-*` del `<video>` de `home4/index.html`.
 - **Archivos.** `home4/index.html` es una copia de `index.html` con las rutas corregidas (`../`), generada por script; `home4/teaser.css` y `home4/teaser.js`. No tocan `styles.css` ni `main.js` (usa su óvalo que sigue al ratón).
-- **Reducir movimiento.** Nada se fija ni crece: la frase arriba y el vídeo debajo, a su tamaño, sin reproducirse solo.
-- **Para pasarlo a la home:** meter la sección y los dos archivos en la home (rutas sin `../`) y quitar la negrita de «Dentro y fuera». Para borrarlo: quitar la carpeta `home4`.
+- **Reducir movimiento.** Nada se fija ni crece y el vídeo no arranca solo: la frase arriba y el vídeo debajo; al tocarlo suena.
+- **Para pasarlo a la home:** meter la sección y los dos archivos en la home (rutas sin `../`), el crema de «Dentro y fuera» y quitar su negrita. Para borrarlo: quitar la carpeta `home4` y los `teaser-*` de `assets/video`.
 
 ## Landing v2: tres experimentos ocultos (11 dic 2026)
 

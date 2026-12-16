@@ -1,12 +1,13 @@
 /* =========================================================================
    /home4 · La home + el teaser (prueba oculta)
-   Como en vranded.haus: una frase grande con un vídeo pequeño entre las palabras.
-   Al bajar, la sección se queda fija y el vídeo crece hasta ocupar la pantalla.
+   Como en vranded.haus: una frase grande con el teaser, en bucle, metido entre las palabras.
+   Al bajar, la sección se queda fija una pantalla y el vídeo crece hasta ocupar casi toda
+   la pantalla. Después, «Dentro y fuera» entra en un bloque crema.
    Usa los tokens de styles.css (Inter 3.19, --pad-x, --header-h, --r, --zw, óvalos).
    ========================================================================= */
 
 .tz { position: relative; }
-.tz.is-live { height: 230svh; }
+.tz.is-live { height: 200svh; }
 .tz__stage { position: relative; display: grid; place-items: center; padding: var(--header-h) var(--pad-x) 0; }
 .tz.is-live .tz__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 
@@ -21,31 +22,32 @@
   background: var(--negro) url("../assets/video/teaser-poster.webp") center / cover no-repeat; }
 .tz__sub { max-width: 30ch; font-size: clamp(16px, 1.4cqi, 21px); line-height: 1.4; opacity: 0.7; }
 
-/* El vídeo: teaser.js le pone posición y tamaño en cada momento, del hueco a la pantalla */
+/* El vídeo: teaser.js le pone posición y tamaño en cada momento, del hueco a casi toda la pantalla */
 .tz__film { position: absolute; z-index: 3; left: 0; top: 0; width: 100px; height: 40px; padding: 0; border: 0; overflow: clip; border-radius: var(--r);
-  background: var(--negro); color: var(--blanco); cursor: pointer; visibility: hidden; will-change: transform, width, height; -webkit-tap-highlight-color: transparent; }
+  background: var(--negro) center / cover no-repeat; color: var(--blanco); cursor: pointer; visibility: hidden; will-change: transform, width, height; -webkit-tap-highlight-color: transparent; }
 .tz.is-ready .tz__film { visibility: visible; }
 .tz.is-ready .tz__slot { background: transparent; }
-.tz__video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.tz__video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity 0.3s linear; }
+.tz__film.is-on .tz__video { opacity: 1; }
 
-/* Óvalo: con ratón sigue al puntero dentro del vídeo (main.js §4); en táctil, sello en el centro */
+/* Óvalo: activa y quita el sonido. Con ratón sigue al puntero dentro del vídeo (main.js §4);
+   en táctil es un sello fijo arriba a la derecha del vídeo */
 .tz .tz__oval { position: absolute; z-index: 4; left: 0; top: 0; width: clamp(170px, 15cqi, calc(236 * var(--zw))); opacity: 0; scale: 0.4; transition: opacity 0.2s linear, scale 0.35s var(--ease-out); }
 .tz .tz__oval > span { white-space: nowrap; }
 .tz__l { display: none; font-weight: inherit; }
-.tz__film:not(.is-sound) .tz__l--play, .tz__film.is-sound:not(.is-paused) .tz__l--pause, .tz__film.is-sound.is-paused .tz__l--resume { display: inline; }
+.tz__film:not(.is-sound) .tz__l--on, .tz__film.is-sound .tz__l--off { display: inline; }
 @media (hover: hover) and (pointer: fine) {
   .tz .tz__film.is-big.has-cursor .tz__oval { opacity: 1; scale: 1; }
   /* Pequeño, el óvalo no se ve: el cursor normal sigue ahí */
   .tz__film.has-cursor:not(.is-big), .tz__film.has-cursor:not(.is-big) * { cursor: pointer !important; }
 }
 @media (hover: none), (pointer: coarse) {
-  .tz .tz__oval { left: 50%; top: 50%; translate: -50% -50%; width: 168px; }
-  .tz .tz__film.is-big:not(.is-sound) .tz__oval, .tz .tz__film.is-big.is-paused .tz__oval { opacity: 1; scale: 1; }
+  .tz .tz__oval { left: auto; right: 14px; top: 14px; width: 152px; translate: none; }
+  .tz .tz__film.is-big .tz__oval { opacity: 1; scale: 1; }
 }
 
-/* Mientras suena: el tiempo abajo a la izquierda */
-.tz__time { position: absolute; z-index: 4; left: clamp(12px, 1.4cqi, 20px); bottom: clamp(10px, 1.2cqi, 18px); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--blanco); opacity: 0; transition: opacity 0.3s; text-shadow: 0 1px 6px rgb(0 0 0 / 0.35); }
-.tz__film.is-sound .tz__time { opacity: 0.85; }
+/* Después del vídeo, «Dentro y fuera» es un bloque sólido en crema (como el bloque de color de vranded) */
+.tz + .dentro { background: var(--beige); }
 
 /* Sin animación (reducir movimiento): frase arriba y vídeo debajo, a su tamaño */
 .tz:not(.is-live) .tz__stage { gap: 40px; padding-block: var(--sec, 96px); }
