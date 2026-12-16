@@ -21,6 +21,7 @@ cartas/index.html             Cartas desde el fondo: archivo de la newsletter
 cartas/<carta>/index.html     Una página de lectura por carta
 404.html                      Página de error: sale en cualquier dirección que no exista
 home1/ home2/ home3/          Landing v2: tres experimentos ocultos (sin enlaces y con noindex)
+home4/                        La home con el teaser que crece desde la frase (oculta, como las anteriores)
 css/labs.css                  Base común de los tres experimentos
 css/styles.css                Estilos de las tres páginas (mobile first; desktop desde 900 px)
 js/loader.js                  Loader («fondo» → ánfora → telón), solo en la home
@@ -151,6 +152,17 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - `.nojekyll` evita que GitHub procese la web con Jekyll: sirve los archivos tal cual.
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
+
+## /home4: el teaser que crece desde la frase (16 dic 2026)
+
+Prueba oculta, como /home1, /home2 y /home3: solo se llega escribiendo [meetfondo.com/home4](https://meetfondo.com/home4/), con `noindex, nofollow, noarchive, nosnippet`. Es la home tal cual con una sección nueva entre el hero y «Dentro y fuera». La idea viene de vranded.haus.
+
+- **Qué hace.** Una frase grande, «Experiencias de buceo para los que quieren algo más [vídeo] que inmersiones.», con el vídeo metido en un hueco entre las palabras. Al bajar, la sección se queda fija y el vídeo crece hasta ocupar la pantalla (el mayor 16:9 que cabe; en móvil en vertical, 9:16 con el corte vertical). La frase se apaga debajo. Mientras crece es un bucle sin sonido; al tocarlo (óvalo «Ver con sonido», que sigue al ratón) suena el teaser entero desde el principio, con tiempo abajo a la izquierda; otro toque pausa y sigue. Si se toca cuando aún es pequeño, la página baja hasta que ocupa la pantalla. En móvil se abre a pantalla completa. Al salir de la sección se pausa; al acabar vuelve al bucle mudo.
+- **«Dentro y fuera».** Pierde su primera frase en negrita, porque ahora la dice el teaser.
+- **Vídeos (provisionales).** Hoy usa el buzo del hero. Cuando esté el teaser: bucle mudo de 6 a 10 s en `assets/video/teaser-loop-{1920,1280,movil,movil-sd}[-hevc].mp4`, teaser con sonido en `teaser-1920.mp4` y vertical en `teaser-movil.mp4`, y los pósters. Se cambian en los `data-*` del `<video>` de `home4/index.html`.
+- **Archivos.** `home4/index.html` es una copia de `index.html` con las rutas corregidas (`../`), generada por script; `home4/teaser.css` y `home4/teaser.js`. No tocan `styles.css` ni `main.js` (usa su óvalo que sigue al ratón).
+- **Reducir movimiento.** Nada se fija ni crece: la frase arriba y el vídeo debajo, a su tamaño, sin reproducirse solo.
+- **Para pasarlo a la home:** meter la sección y los dos archivos en la home (rutas sin `../`) y quitar la negrita de «Dentro y fuera». Para borrarlo: quitar la carpeta `home4`.
 
 ## Landing v2: tres experimentos ocultos (11 dic 2026)
 
