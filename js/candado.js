@@ -5,8 +5,9 @@
 
    - Cada página lleva en el <head> tres líneas que comprueban si este
      navegador ya entró. Si no, ocultan la página (clase pw-lock en <html>).
-   - Este archivo pinta la pantalla de la contraseña y, si es la buena, la
-     recuerda en este navegador (localStorage) y enseña la página.
+   - Este archivo pinta la pantalla de la contraseña (minimal: el wordmark
+     pequeño y el campo) y, si es la buena, la recuerda en este navegador
+     (localStorage) y enseña la página.
    - La contraseña no está escrita: se compara su huella SHA-256. No
      distingue mayúsculas y minúsculas.
    - ?cerrar en cualquier dirección olvida la contraseña en ese navegador.
@@ -34,19 +35,18 @@
 .pw { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; padding: 24px var(--pad-x, 24px);
   background: var(--azul, #1e57b1); color: var(--beige, #faf3eb); transition: opacity 0.6s var(--ease-out, ease), visibility 0s linear 0.6s; }
 .pw.is-out { opacity: 0; visibility: hidden; }
-.pw__in { display: grid; justify-items: center; gap: clamp(28px, 5svh, 44px); width: min(100%, 400px); text-align: center; }
-.pw__mark { display: block; width: min(62vw, 300px); height: auto; color: inherit; }
-.pw__mark--txt { font-weight: 700; font-size: clamp(64px, 18vw, 112px); line-height: 0.8; letter-spacing: -0.05em; }
-.pw__txt { margin: 0; font-size: max(16px, calc(18 * var(--zu, 1px))); line-height: 1.4; }
-.pw__txt span { display: block; opacity: 0.75; }
+.pw__in { display: grid; justify-items: center; gap: 36px; width: min(100%, 240px); text-align: center; }
+.pw__mark { display: block; width: 92px; height: auto; color: inherit; }
+.pw__mark--txt { margin: 0; font-weight: 700; font-size: 32px; line-height: 0.8; letter-spacing: -0.05em; }
 .pw form { width: 100%; }
-.pw .field { border-color: var(--beige, #faf3eb); }
-.pw .field input { color: inherit; font-size: max(16px, calc(16 * var(--zu, 1px))); text-align: left; }
-.pw .field__send { color: inherit; }
-.pw .field__send svg { width: max(22px, calc(24 * var(--zu, 1px))); height: max(22px, calc(24 * var(--zu, 1px))); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.pw .field__msg { width: 100%; text-align: left; }
+.pw .field { border-color: rgb(250 243 235 / 0.45); transition: border-color 0.2s linear; }
+.pw .field:focus-within { border-color: var(--beige, #faf3eb); box-shadow: none; }
+.pw .field input { height: 40px; color: inherit; font-size: 16px; text-align: left; }
+.pw .field input::placeholder { opacity: 0.55; }
+.pw .field__send { width: 40px; height: 40px; margin-right: -10px; color: inherit; }
+.pw .field__send svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pw .field__msg { width: 100%; top: calc(100% + 10px); font-size: 12px; text-align: center; opacity: 0.8; }
 .pw .field.is-error { animation: pw-shake 0.42s var(--ease-out, ease); }
-.pw__tag { position: absolute; left: 0; right: 0; text-align: center; bottom: max(20px, env(safe-area-inset-bottom)); margin: 0; font-family: var(--font-mono, monospace); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; }
 @keyframes pw-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 @media (prefers-reduced-motion: reduce) { .pw, .pw .field.is-error { transition: none; animation: none; } }
 `;
@@ -68,15 +68,14 @@
     pw.innerHTML = `
       <div class="pw__in">
         ${mark}
-        <p class="pw__txt" id="pw-txt">Todavía estamos preparando la web.<span>Si tienes la contraseña, adelante.</span></p>
+        <p class="sr-only" id="pw-txt">Todavía estamos preparando la web. Si tienes la contraseña, adelante.</p>
         <form class="field field--dark" novalidate>
           <label class="sr-only" for="pw-input">Contraseña</label>
           <input id="pw-input" name="password" type="password" autocomplete="current-password" placeholder="Contraseña" required>
           <button type="submit" class="field__send" aria-label="Entrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></button>
           <p class="field__msg" role="status" aria-live="polite"></p>
         </form>
-      </div>
-      <p class="pw__tag">Good things take depth.</p>`;
+      </div>`;
     document.body.appendChild(pw);
 
     const form = pw.querySelector('form'), input = pw.querySelector('input'), msg = pw.querySelector('.field__msg');
