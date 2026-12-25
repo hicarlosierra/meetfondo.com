@@ -153,6 +153,15 @@ Calidad: sin limpieza de grano. El original del buzo es 1280×720; las versiones
 - Versión en pruebas: lleva `<meta name="robots" content="noindex, nofollow">` para que no salga en Google. Quitarlo al lanzar.
 - La imagen para compartir (WhatsApp, LinkedIn, X) es `assets/img/og-fondo.jpg` (y `og-costa-brava.jpg` en la página del viaje), 1200×630. `og:image` y `og:url` llevan la URL completa (https://meetfondo.com/). Si cambia el dominio, hay que cambiarlas también. El archivo `CNAME` es el del dominio propio: no borrarlo.
 
+## Candado provisional (25 dic 2026)
+
+Mientras preparamos el lanzamiento, toda la web (todas las páginas, también /home1 a /home4 y la 404) pide una contraseña para entrar. Es solo para evitar curiosos: no es seguridad de verdad, porque el contenido sigue en el código de cada página y los archivos (fotos, vídeos) se pueden abrir con su dirección.
+
+- **Cómo funciona.** Cada página lleva en el `<head>`, justo después del `viewport`, cuatro líneas que empiezan por «Candado provisional»: comprueban si este navegador ya entró y, si no, ocultan la página (clase `pw-lock` en `<html>`, fondo azul sin parpadeo). `js/candado.js` pinta la pantalla: azul, el wordmark, «Todavía estamos preparando la web. Si tienes la contraseña, adelante.», el campo con la flecha y «Good things take depth.» abajo. Si la contraseña es buena, se recuerda en ese navegador (`localStorage`, clave `fondo-pase`) y no se vuelve a pedir en ninguna página.
+- **La contraseña** no está escrita en el código: se compara su huella SHA-256 y no distingue mayúsculas y minúsculas. Para cambiarla, cambiar la huella en `js/candado.js` y en las cuatro líneas de cada página.
+- **Probarlo otra vez:** añadir `?cerrar` a cualquier dirección (por ejemplo meetfondo.com/?cerrar) olvida la contraseña en ese navegador.
+- **Quitarlo:** borrar las cuatro líneas del `<head>` de cada página y `js/candado.js`.
+
 ## /home4: el teaser que crece desde la frase (16 dic 2026)
 
 Prueba oculta, como /home1, /home2 y /home3: solo se llega escribiendo [meetfondo.com/home4](https://meetfondo.com/home4/), con `noindex, nofollow, noarchive, nosnippet`. Es la home tal cual con una sección nueva entre el hero y «Dentro y fuera». La idea viene de vranded.haus.
